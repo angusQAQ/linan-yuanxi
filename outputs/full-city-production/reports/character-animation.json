@@ -1,0 +1,1212 @@
+[
+  {
+    "id": "C01",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.8000000715255737,
+    "handBounds": {
+      "L": [
+        [
+          0.1729206499952482,
+          -0.008672793506504687,
+          0.4221726660394934
+        ],
+        [
+          0.2547185376067213,
+          0.08429169419242166,
+          0.5605121197761912
+        ]
+      ],
+      "R": [
+        [
+          -0.256492924101104,
+          -0.021122463698289247,
+          0.42404509124311773
+        ],
+        [
+          -0.1734291676642166,
+          0.08407611463164828,
+          0.5686262322018054
+        ]
+      ]
+    },
+    "vertices": 21062,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C02",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7958862781524658,
+    "handBounds": {
+      "L": [
+        [
+          0.24578377304831214,
+          -0.0638441099779316,
+          0.4252430216662664
+        ],
+        [
+          0.359741466072388,
+          0.06879045957958407,
+          0.5684457230826501
+        ]
+      ],
+      "R": [
+        [
+          -0.3580435819854065,
+          -0.10442651576310791,
+          0.4248876280402783
+        ],
+        [
+          -0.21989969788222838,
+          0.06799696647577366,
+          0.569508818660701
+        ]
+      ]
+    },
+    "vertices": 10412,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C03",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7992902994155884,
+    "handBounds": {
+      "L": [
+        [
+          0.2760532316439197,
+          -0.034944995503374585,
+          0.4110297582257205
+        ],
+        [
+          0.3741584579125601,
+          0.06437377409482638,
+          0.526107452850196
+        ]
+      ],
+      "R": [
+        [
+          -0.3739786892949773,
+          -0.03531566316181206,
+          0.4117393332684491
+        ],
+        [
+          -0.2709673316553087,
+          0.06931421364277607,
+          0.5300294284820242
+        ]
+      ]
+    },
+    "vertices": 10346,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C04",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7988409996032715,
+    "handBounds": {
+      "L": [
+        [
+          0.2686775187855721,
+          -0.021451021120464906,
+          0.4864565041804475
+        ],
+        [
+          0.3540963441992364,
+          0.07043589001874913,
+          0.5658238056877202
+        ]
+      ],
+      "R": [
+        [
+          -0.3536192793370238,
+          -0.02219850507847302,
+          0.4862967270810984
+        ],
+        [
+          -0.2683942938302845,
+          0.07432006484259669,
+          0.5670594877112789
+        ]
+      ]
+    },
+    "vertices": 10883,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C05",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.219653844833374,
+    "handBounds": {
+      "L": [
+        [
+          0.18437330603903865,
+          -0.0865797865509005,
+          0.40245434835685906
+        ],
+        [
+          0.3605960367495576,
+          0.06303216534368702,
+          0.5686616054151235
+        ]
+      ],
+      "R": [
+        [
+          -0.3650765149887628,
+          -0.08397468473388943,
+          0.401857857115071
+        ],
+        [
+          -0.19330635083007874,
+          0.06393300877375253,
+          0.5659224794593947
+        ]
+      ]
+    },
+    "vertices": 14125,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C06",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.2192779779434204,
+    "handBounds": {
+      "L": [
+        [
+          0.23395105076287795,
+          -0.04678758232878326,
+          0.44419529440865774
+        ],
+        [
+          0.34854203564806374,
+          0.06912911668358909,
+          0.5674719802269154
+        ]
+      ],
+      "R": [
+        [
+          -0.34851379955798006,
+          -0.05034936362472006,
+          0.4442684413296969
+        ],
+        [
+          -0.23072980466941626,
+          0.06955496694382944,
+          0.5600133212163224
+        ]
+      ]
+    },
+    "vertices": 13116,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C07",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7985153198242188,
+    "handBounds": {
+      "L": [
+        [
+          0.25292928367658596,
+          -0.020128990697479424,
+          0.4799201513351857
+        ],
+        [
+          0.3364468113029461,
+          0.06011820227824678,
+          0.5473346249496257
+        ]
+      ],
+      "R": [
+        [
+          -0.336086899749719,
+          -0.01777117406106499,
+          0.4800567255074554
+        ],
+        [
+          -0.25785061615797394,
+          0.05903464620959446,
+          0.5475646250026512
+        ]
+      ]
+    },
+    "vertices": 12757,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C08",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7886817455291748,
+    "handBounds": {
+      "L": [
+        [
+          0.2528893902183004,
+          0.013641560393347355,
+          0.4803308263160175
+        ],
+        [
+          0.3159562099496486,
+          0.0869276127907868,
+          0.5398392687551442
+        ]
+      ],
+      "R": [
+        [
+          -0.3158355798741049,
+          0.010142667557507559,
+          0.4804349947182688
+        ],
+        [
+          -0.24741318466731757,
+          0.08681616326380998,
+          0.5470240360424005
+        ]
+      ]
+    },
+    "vertices": 14051,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C09",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.796568512916565,
+    "handBounds": {
+      "L": [
+        [
+          0.21483912850417325,
+          -0.05143939185276551,
+          0.4487859593732451
+        ],
+        [
+          0.3449713430867785,
+          0.07175708418893896,
+          0.5693188900402761
+        ]
+      ],
+      "R": [
+        [
+          -0.345081839547164,
+          -0.02645940210908458,
+          0.4624995102751967
+        ],
+        [
+          -0.24889231920011198,
+          0.0685846337421816,
+          0.5640190776691395
+        ]
+      ]
+    },
+    "vertices": 18175,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C10",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7965373992919922,
+    "handBounds": {
+      "L": [
+        [
+          0.2216575701664609,
+          -0.019326174706493462,
+          0.4441116895795002
+        ],
+        [
+          0.30672520153349125,
+          0.08083355428451762,
+          0.554076924587776
+        ]
+      ],
+      "R": [
+        [
+          -0.30626794007716296,
+          -0.01586652263765234,
+          0.4441088937103927
+        ],
+        [
+          -0.23494900748803219,
+          0.08016022124060279,
+          0.5260831980575494
+        ]
+      ]
+    },
+    "vertices": 11414,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C11",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7966115474700928,
+    "handBounds": {
+      "L": [
+        [
+          0.24507285481389177,
+          -0.04541346309518833,
+          0.45084311598313853
+        ],
+        [
+          0.3642529793836801,
+          0.09797893480688498,
+          0.5677307384279948
+        ]
+      ],
+      "R": [
+        [
+          -0.36553066570588555,
+          -0.03302699169667449,
+          0.45012797100670354
+        ],
+        [
+          -0.26688863166317983,
+          0.09745659299571961,
+          0.5675388476067061
+        ]
+      ]
+    },
+    "vertices": 12889,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C12",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7999417781829834,
+    "handBounds": {
+      "L": [
+        [
+          0.29005711303114917,
+          -0.027476121919466086,
+          0.45102686084103816
+        ],
+        [
+          0.3891100453897429,
+          0.0696864915644116,
+          0.5287840514137157
+        ]
+      ],
+      "R": [
+        [
+          -0.3883744612062543,
+          -0.02594331676535528,
+          0.4513622074194818
+        ],
+        [
+          -0.28652257638681644,
+          0.07835817308106241,
+          0.5305442662914367
+        ]
+      ]
+    },
+    "vertices": 12006,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C13",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7995558977127075,
+    "handBounds": {
+      "L": [
+        [
+          0.18425219178963326,
+          -0.08594328844724639,
+          0.441932085208776
+        ],
+        [
+          0.37192130092875697,
+          0.06300947566831473,
+          0.5688689784534992
+        ]
+      ],
+      "R": [
+        [
+          -0.37255887030332807,
+          -0.08851867943925215,
+          0.4426458348693597
+        ],
+        [
+          -0.19393144363828038,
+          0.0639342822316637,
+          0.5684564350448129
+        ]
+      ]
+    },
+    "vertices": 12089,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C14",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7995412349700928,
+    "handBounds": {
+      "L": [
+        [
+          0.20807035021886444,
+          -0.027826004837752553,
+          0.4672255661003179
+        ],
+        [
+          0.30506240243047567,
+          0.08691005608504598,
+          0.5696440854535142
+        ]
+      ],
+      "R": [
+        [
+          -0.30495910211460975,
+          -0.027159274924372232,
+          0.4674744789325346
+        ],
+        [
+          -0.21220301535952818,
+          0.08703104295768462,
+          0.5687118961321695
+        ]
+      ]
+    },
+    "vertices": 11613,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C15",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7966002225875854,
+    "handBounds": {
+      "L": [
+        [
+          0.23591094205915678,
+          -0.01865295703952465,
+          0.44125465008070147
+        ],
+        [
+          0.3150015427004557,
+          0.07551973163647342,
+          0.5555156351861774
+        ]
+      ],
+      "R": [
+        [
+          -0.3166464568483459,
+          -0.013194114846584244,
+          0.4413351319340653
+        ],
+        [
+          -0.24354677617075207,
+          0.07737740599065422,
+          0.5219878222875428
+        ]
+      ]
+    },
+    "vertices": 12099,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C16",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7962960004806519,
+    "handBounds": {
+      "L": [
+        [
+          0.23289883586358043,
+          -0.0021775571006999207,
+          0.49094340688471516
+        ],
+        [
+          0.3068835454778513,
+          0.07117090829611035,
+          0.5651556058653251
+        ]
+      ],
+      "R": [
+        [
+          -0.306100185467318,
+          -0.0064565029217058725,
+          0.4909330541092455
+        ],
+        [
+          -0.23442022930999482,
+          0.07154547345465415,
+          0.563572507222554
+        ]
+      ]
+    },
+    "vertices": 13061,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C17",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7905218601226807,
+    "handBounds": {
+      "L": [
+        [
+          0.2610307925719771,
+          -0.023437312096196358,
+          0.4628072335087396
+        ],
+        [
+          0.3618767454243966,
+          0.09452856667110077,
+          0.5697101089175449
+        ]
+      ],
+      "R": [
+        [
+          -0.3619091688900376,
+          -0.022548049553774548,
+          0.46352284669240035
+        ],
+        [
+          -0.27217288018777114,
+          0.09104692228075313,
+          0.5508803310469131
+        ]
+      ]
+    },
+    "vertices": 14387,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C18",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7990074157714844,
+    "handBounds": {
+      "L": [
+        [
+          0.23832155204951663,
+          -0.012143444053667681,
+          0.45876627866047215
+        ],
+        [
+          0.311957930625383,
+          0.08360475885630589,
+          0.5391526374896893
+        ]
+      ],
+      "R": [
+        [
+          -0.3110346859832188,
+          -0.013226136779141282,
+          0.45874036946643226
+        ],
+        [
+          -0.23957584330119444,
+          0.08277699820848856,
+          0.5410843007645266
+        ]
+      ]
+    },
+    "vertices": 12546,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C19",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7995340824127197,
+    "handBounds": {
+      "L": [
+        [
+          0.27877836938559386,
+          -0.0571349045674676,
+          0.4097529879264044
+        ],
+        [
+          0.3753418042201211,
+          0.04684226451195733,
+          0.544538500857138
+        ]
+      ],
+      "R": [
+        [
+          -0.3776416927438259,
+          -0.0565434358096466,
+          0.41048373133709415
+        ],
+        [
+          -0.27576224400960647,
+          0.04630829571637696,
+          0.5382767757409351
+        ]
+      ]
+    },
+    "vertices": 12353,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C20",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7991875410079956,
+    "handBounds": {
+      "L": [
+        [
+          0.23682633795497807,
+          -0.01585751554921926,
+          0.4500864526436957
+        ],
+        [
+          0.3066866707361894,
+          0.08462748541859269,
+          0.5322610246994586
+        ]
+      ],
+      "R": [
+        [
+          -0.30591611568761257,
+          -0.015233976610448018,
+          0.4498812206898457
+        ],
+        [
+          -0.234022636074086,
+          0.08473710810386943,
+          0.5487951111926518
+        ]
+      ]
+    },
+    "vertices": 11640,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C21",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.7948664426803589,
+    "handBounds": {
+      "L": [
+        [
+          0.23842657167558498,
+          -0.01612869621957554,
+          0.4748983559251193
+        ],
+        [
+          0.3141742073536551,
+          0.060795965391798365,
+          0.5490558160828419
+        ]
+      ],
+      "R": [
+        [
+          -0.3140126723922821,
+          -0.014867434306393725,
+          0.4749480476482109
+        ],
+        [
+          -0.23976505288670338,
+          0.06191355627372783,
+          0.5399946913049979
+        ]
+      ]
+    },
+    "vertices": 13033,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  },
+  {
+    "id": "C22",
+    "bones": 46,
+    "clips": {
+      "Idle": 1.3333333333333333,
+      "Walk": 1.0,
+      "Run": 0.6,
+      "HoldLantern": 3.2,
+      "CarryWalk": 1.0,
+      "Chat": 4.0,
+      "Craft": 3.2,
+      "SellFood": 4.0,
+      "PourTea": 4.0,
+      "Eat": 4.0,
+      "Drink": 4.0,
+      "PlayFlute": 3.2,
+      "Drum": 1.6,
+      "DragonDance": 2.4,
+      "StageDance": 3.2,
+      "ReleaseLotus": 4.8,
+      "SitPicnic": 4.0,
+      "Drive": 3.2,
+      "Watch": 4.0
+    },
+    "height": 1.798683524131775,
+    "handBounds": {
+      "L": [
+        [
+          0.21619503718440017,
+          -0.012852419404872969,
+          0.4377057053769138
+        ],
+        [
+          0.2828810442503343,
+          0.07033610461405217,
+          0.5159822575557955
+        ]
+      ],
+      "R": [
+        [
+          -0.2823971145215636,
+          -0.011956612843403994,
+          0.4381347421282675
+        ],
+        [
+          -0.21959455778462614,
+          0.07097057994886287,
+          0.5120662276730726
+        ]
+      ]
+    },
+    "vertices": 12549,
+    "motionSource": "Mannequiny CC BY 4.0 – GDQuest, Luciano Muñoz and contributors; rest-axis retargeting and target-length leg IK",
+    "method": "Continuous four-influence weights, skirt controls and baked two-bone IK. Finger guides are non-deforming: the supplied dense generated meshes do not reliably isolate individual fingers. Long robes use dedicated skirt panels rather than leg weights."
+  }
+]

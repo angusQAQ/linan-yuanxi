@@ -1,0 +1,7304 @@
+{
+  "date": "2026-10-25",
+  "scope": "92 original assets inspected in Blender; calibrated derivative gallery; one formal Lantern Street art slice; original assets immutable.",
+  "items": [
+    {
+      "id": "B01",
+      "stem": "B01-lantern-shop",
+      "name": "燈具店",
+      "originalBytes": 83273244,
+      "originalTriangles": 1489982,
+      "uniformSourceScale": 11.364656738373316,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        9.961280345916748,
+        7.27368832095533,
+        7.895744562149048
+      ],
+      "floorErrorMeters": -4.610114956449252e-09,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9863180,
+          "triangles": 80000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3411132,
+          "triangles": 32000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 924406,
+        "triangles": 1489982,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "78dabd5fa925e9e0cc100a789fd8e8245624f2ec603f474431ad9a1d285456f9",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "B02",
+      "stem": "B02-tea-house",
+      "name": "兩層茶肆",
+      "originalBytes": 91924944,
+      "originalTriangles": 1473650,
+      "uniformSourceScale": 16.05424587523882,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        10.98261308670044,
+        11.46931571762127,
+        11.37244462966919
+      ],
+      "floorErrorMeters": -1.887516418719315e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 11918928,
+          "triangles": 79999,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 5399680,
+          "triangles": 53359,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 961064,
+        "triangles": 1473650,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 6,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 3
+      },
+      "sourceSHA256": "bd0d8e96604a991df2cabac4e046781f616fd29fba0f96b894f45dc5ad2f95e9",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔位置焊接後有邊界；需依用途判斷"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "B03",
+      "stem": "B03-accessory-shop",
+      "name": "簪花店",
+      "originalBytes": 80375716,
+      "originalTriangles": 1478122,
+      "uniformSourceScale": 11.593436804766398,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        9.99757719039917,
+        8.633483831707736,
+        7.676410675048828
+      ],
+      "floorErrorMeters": -8.98663301995839e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 8171988,
+          "triangles": 60000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3018088,
+          "triangles": 27782,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 919128,
+        "triangles": 1478122,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "1d88b5d006ce3234535defd74f191529e4ce4a279acb7f49c572745cade904b5",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "B04",
+      "stem": "B04-timber-house",
+      "name": "兩層街屋",
+      "originalBytes": 89041428,
+      "originalTriangles": 1479918,
+      "uniformSourceScale": 10.668487435719825,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        7.980679512023926,
+        8.580197353344715,
+        7.343057870864868
+      ],
+      "floorErrorMeters": -1.9055164557357784e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 10181748,
+          "triangles": 60000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 4205904,
+          "triangles": 40882,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 946937,
+        "triangles": 1479918,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "ee1c09ab250193ff07a426da7de623c106f8d2173499a873d536e78c76cadddf",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "B05",
+      "stem": "B05-alley-house",
+      "name": "幽巷民居",
+      "originalBytes": 83844220,
+      "originalTriangles": 1483648,
+      "uniformSourceScale": 9.725095685707295,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        7.994991779327393,
+        7.538293048216616,
+        7.318992376327515
+      ],
+      "floorErrorMeters": -1.6338995578735194e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9041696,
+          "triangles": 60000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3116372,
+          "triangles": 25836,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 909184,
+        "triangles": 1483648,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "44df94c2d85d79c83ba88b8413803f425261152e1d73445fe7291ee9923a940b",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "B06",
+      "stem": "B06-roof-stall",
+      "name": "瓦頂市集攤亭",
+      "originalBytes": 83602832,
+      "originalTriangles": 1490136,
+      "uniformSourceScale": 4.402987875766456,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        3.9897234439849854,
+        3.4027398815875927,
+        3.212900757789612
+      ],
+      "floorErrorMeters": -3.567462840692315e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9069552,
+          "triangles": 60000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3082064,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 905264,
+        "triangles": 1490136,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 6,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 3
+      },
+      "sourceSHA256": "777f99479d1e50a94420dd7535ba186ec0de8e72ae619cb264dd6b1309a3282b",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔位置焊接後有邊界；需依用途判斷"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "B07",
+      "stem": "B07-awning-stall",
+      "name": "布篷市集攤檔",
+      "originalBytes": 84409380,
+      "originalTriangles": 1496231,
+      "uniformSourceScale": 4.805514885336118,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        3.9968186616897583,
+        3.7504213545883545,
+        2.6755720376968384
+      ],
+      "floorErrorMeters": -3.07377661101782e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 8786960,
+          "triangles": 60000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2902724,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 902774,
+        "triangles": 1496231,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 19,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 7
+      },
+      "sourceSHA256": "18c9cd126e2f11daf373120a54fe57397f469b48b3cbe2760bda06ce5dd01a39",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔位置焊接後有邊界；需依用途判斷"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "B08",
+      "stem": "B08-music-stage",
+      "name": "魚龍舞樂臺",
+      "originalBytes": 86548640,
+      "originalTriangles": 1479806,
+      "uniformSourceScale": 19.518669206182267,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        15.973434448242188,
+        12.64413836140477,
+        13.896495819091797
+      ],
+      "floorErrorMeters": -2.522313025110634e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 10134844,
+          "triangles": 60000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3560268,
+          "triangles": 28344,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 936119,
+        "triangles": 1479806,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 9
+      },
+      "sourceSHA256": "460b3409bb5ef337f30a351f2223e390759025854498fedc28cade3bc2835cb4",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "B09",
+      "stem": "B09-market-gate",
+      "name": "入市牌樓",
+      "originalBytes": 85205616,
+      "originalTriangles": 1497474,
+      "uniformSourceScale": 11.337015597801994,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        10.99001169204712,
+        10.361942606456523,
+        5.214144468307495
+      ],
+      "floorErrorMeters": -3.1519675758318044e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9612180,
+          "triangles": 60000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3246776,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 915633,
+        "triangles": 1497474,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "3241fbea96e6d0eb27c75af9dec413ef15ec4ba9da49abdbc74f4f023409d95f",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "B10",
+      "stem": "B10-city-gate",
+      "name": "臨安城門",
+      "originalBytes": 89395168,
+      "originalTriangles": 1468362,
+      "uniformSourceScale": 17.37923647563821,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        13.993361473083496,
+        13.783736296734332,
+        9.524137496948242
+      ],
+      "floorErrorMeters": -1.0214657777396496e-06,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 10511028,
+          "triangles": 60000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 4289552,
+          "triangles": 39945,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 947858,
+        "triangles": 1468362,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 37,
+        "nonManifoldEdgesAfterPositionWeld": 1,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "a00947bfc0f718db8418837e73cde6fd34d11a2f388e39df8094ad9a94945436",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔位置焊接後有邊界；需依用途判斷",
+        "原檔有局部非流形或繞序警示"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "B11",
+      "stem": "B11-pagoda",
+      "name": "遠景樓塔",
+      "originalBytes": 97340628,
+      "originalTriangles": 1494100,
+      "uniformSourceScale": 23.402690612656503,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        13.20454740524292,
+        23.96634657711388,
+        13.378879070281982
+      ],
+      "floorErrorMeters": -1.7437398582842434e-06,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 15358280,
+          "triangles": 80000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 6287108,
+          "triangles": 54258,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 1004474,
+        "triangles": 1494100,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "dc0eecd4aa99ef394dfe05f2a7b8c1b247895c4e6c72992ac8439109e945a379",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "B12",
+      "stem": "B12-riverside-pavilion",
+      "name": "河畔亭",
+      "originalBytes": 90257264,
+      "originalTriangles": 1489482,
+      "uniformSourceScale": 10.386899036773316,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        8.0,
+        8.505178516673027,
+        6.896944284439087
+      ],
+      "floorErrorMeters": -6.513494099635864e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 11048304,
+          "triangles": 59998,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3763332,
+          "triangles": 26966,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 922534,
+        "triangles": 1489482,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "a678ca05d12579b97569b181b31d88e3b578de52fc011d72cd250ca09647cf90",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "B13",
+      "stem": "B13-stone-bridge",
+      "name": "石拱橋",
+      "originalBytes": 79965200,
+      "originalTriangles": 1492784,
+      "uniformSourceScale": 21.174592766342254,
+      "sourceYawToCanonical": 1.5707963267948966,
+      "finalMobileDimensionsXYZ": [
+        6.794629335403442,
+        3.9964356151328957,
+        21.99138355255127
+      ],
+      "floorErrorMeters": -4.497276222537039e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9708964,
+          "triangles": 80000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3216720,
+          "triangles": 32000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 910700,
+        "triangles": 1492784,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "20fcb8dba41264985cd55ce95261e5b03e0085bc34598ca76bfd77b43ee2530d",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": "Travel axis corrected; arch proportions flattened in derivative. Full-city navigation must be adapted to final bridge surface.",
+      "sourcePreserved": true
+    },
+    {
+      "id": "C01",
+      "stem": "C01-hero",
+      "name": "辛棄疾",
+      "originalBytes": 30634088,
+      "originalTriangles": 49998,
+      "uniformSourceScale": 1.5847900131294015,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.9210735857486725,
+        1.8000001907348633,
+        0.5471158027648926
+      ],
+      "floorErrorMeters": 0.0,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 5961896,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 1975220,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 35723,
+        "triangles": 49998,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "2aca2e0e0030427d56d40fad3bde86d33b309538f3b5763b3ec0b2de2720f9fc",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C02",
+      "stem": "C02-lantern-artisan",
+      "name": "製燈老人",
+      "originalBytes": 32717112,
+      "originalTriangles": 100000,
+      "uniformSourceScale": 1.5797758163938351,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.20661062002182,
+        1.7958864475995142,
+        0.5478602647781372
+      ],
+      "floorErrorMeters": -5.023775884183124e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6832056,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2223960,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 64890,
+        "triangles": 100000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "05b0100c60f0844ab3558b5b45807a9d845a605a049400def19c2e7712c9887c",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C03",
+      "stem": "C03-tea-vendor",
+      "name": "茶攤攤販",
+      "originalBytes": 32888016,
+      "originalTriangles": 100000,
+      "uniformSourceScale": 1.5879259475499807,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.2577659487724304,
+        1.7992903152314952,
+        0.4301646500825882
+      ],
+      "floorErrorMeters": -1.581590680643785e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6719336,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2204988,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 65447,
+        "triangles": 100000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "2246eac4ee96ff24b725d47a1c3cfffa79737913a91e133bcfbbc2c8d24d8b31",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C04",
+      "stem": "C04-accessory-vendor",
+      "name": "簪花女攤販",
+      "originalBytes": 30441804,
+      "originalTriangles": 99904,
+      "uniformSourceScale": 1.562040171746041,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.1840717792510986,
+        1.7988411596875515,
+        0.5390510559082031
+      ],
+      "floorErrorMeters": -4.087499050342558e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 5685992,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 1922936,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 65539,
+        "triangles": 99904,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "eda50cf096bc3af2b73a7f6fb730dc5e373d88f3539924ba0a8d29346db22ba8",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C05",
+      "stem": "C05-boy",
+      "name": "提燈男童",
+      "originalBytes": 79740996,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.0785206160161227,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.830512672662735,
+        1.219653880979088,
+        0.3793676942586899
+      ],
+      "floorErrorMeters": -3.614571397747568e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7064316,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2406052,
+          "triangles": 10152,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 898766,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "749888548ec6a4e9e88263933a43eae6bfb250d84ed662140402ced3b1a69ef4",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C06",
+      "stem": "C06-girl",
+      "name": "賞燈女童",
+      "originalBytes": 77526428,
+      "originalTriangles": 1499788,
+      "uniformSourceScale": 1.0525705724790253,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.7890090346336365,
+        1.2192779897149943,
+        0.34366028010845184
+      ],
+      "floorErrorMeters": -1.1771573937835456e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6497612,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2204588,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 881427,
+        "triangles": 1499788,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "a9f4cf8ae2fa8502abd010f5d9ae5ad064572a0586cfa2579961d173c05df88e",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C07",
+      "stem": "C07-green-woman",
+      "name": "青衣婦人",
+      "originalBytes": 76408504,
+      "originalTriangles": 1499992,
+      "uniformSourceScale": 1.5449461489782643,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.1196364164352417,
+        1.798515353972384,
+        0.5505295693874359
+      ],
+      "floorErrorMeters": -3.414816518443331e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6294716,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2147148,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 884120,
+        "triangles": 1499992,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "4566161613f2b19259c14bfa30e026df4c9e4a5dc381f2be37f6022b2e10eb3a",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C08",
+      "stem": "C08-lavender-woman",
+      "name": "淡紫衣仕女",
+      "originalBytes": 79313740,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.5525712164537684,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.0406403541564941,
+        1.7886817911961082,
+        0.566005676984787
+      ],
+      "floorErrorMeters": -4.566693334595584e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6991944,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2382256,
+          "triangles": 10078,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 879731,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "d6ef7812d0a07374126ce19ee2b52fcfa2ce0ea68dfac2591d843752e20005e6",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C09",
+      "stem": "C09-pink-woman",
+      "name": "粉衣仕女",
+      "originalBytes": 79322688,
+      "originalTriangles": 1498952,
+      "uniformSourceScale": 1.5520745780080543,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.1501136422157288,
+        1.7965685536204283,
+        0.5455141663551331
+      ],
+      "floorErrorMeters": -4.0703863390945116e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6818280,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2458940,
+          "triangles": 12786,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 894078,
+        "triangles": 1498952,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 4
+      },
+      "sourceSHA256": "5adf37f727b24dbec3e192002f75165373b8e2df7aea0fa791d6dbdb6b8467ef",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C10",
+      "stem": "C10-town-man",
+      "name": "街坊男子",
+      "originalBytes": 73742608,
+      "originalTriangles": 1499976,
+      "uniformSourceScale": 1.5690156388316272,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.0114784836769104,
+        1.7965374258665872,
+        0.4240173399448395
+      ],
+      "floorErrorMeters": -2.6574594969019927e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6275372,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2107324,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 859884,
+        "triangles": 1499976,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "3a260be439a28125740f2ab2fbaf55387d7d1db0820c40870c6f085478ccb841",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C11",
+      "stem": "C11-town-elder",
+      "name": "白髮長者",
+      "originalBytes": 78690176,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.5745756675596154,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.2237066626548767,
+        1.7966115777749785,
+        0.5281287431716919
+      ],
+      "floorErrorMeters": -3.030488571198475e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6873292,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2278040,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 895757,
+        "triangles": 1500000,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "b619d4ccb061a6361d667e4123e7113b8989ad160251273c9edd1ae1a0dc319a",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C12",
+      "stem": "C12-dragon-dancer",
+      "name": "持桿舞龍者",
+      "originalBytes": 77307680,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.6193805058564266,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.3095703721046448,
+        1.799941817786756,
+        0.5170393586158752
+      ],
+      "floorErrorMeters": -3.96037727057319e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6707628,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2264876,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 868097,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "bb24deaf884e4d2c36a9130abc6b24c7577deb47567cf6a21d3bc5a7ed2a4e27",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C13",
+      "stem": "C13-drummer",
+      "name": "擊鼓表演者",
+      "originalBytes": 75766964,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.5972793837407042,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.2508534789085388,
+        1.7995559397856375,
+        0.5057693123817444
+      ],
+      "floorErrorMeters": -4.207293002878032e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6395624,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2150380,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 864578,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "aa857499f16b4834301682d896c93bedd73f470a896707c1614f1cbbaf40ea4a",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C14",
+      "stem": "C14-flutist",
+      "name": "吹笛表演者",
+      "originalBytes": 76117900,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.5663313922651887,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.009455144405365,
+        1.79954127412622,
+        0.48400455713272095
+      ],
+      "floorErrorMeters": -3.915612722948936e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6433536,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2156800,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 866009,
+        "triangles": 1500000,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "859be414c977e1b9e624265ff738d0d508e3aacd8a41b98de1f95a2951668592",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C15",
+      "stem": "C15-coachman",
+      "name": "馬車車伕",
+      "originalBytes": 74858776,
+      "originalTriangles": 1499776,
+      "uniformSourceScale": 1.59391594871221,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.0463054180145264,
+        1.796600245941569,
+        0.48285961151123047
+      ],
+      "floorErrorMeters": -2.335398363584318e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6552400,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2192200,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 868109,
+        "triangles": 1499776,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 16
+      },
+      "sourceSHA256": "39f467670d3ed904974f65142fa488f64695a8261831b4ae91910697c9b9dd5c",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": "Source standing pose; separate basic Sit clip supplies seated preview.",
+      "sourcePreserved": true
+    },
+    {
+      "id": "C16",
+      "stem": "C16-distant-person",
+      "name": "那人（素衣女子）",
+      "originalBytes": 78125084,
+      "originalTriangles": 1499980,
+      "uniformSourceScale": 1.544602728705711,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.011285424232483,
+        1.796296044880151,
+        0.5458274185657501
+      ],
+      "floorErrorMeters": -4.439949918833008e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6839536,
+          "triangles": 23998,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2303180,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 868366,
+        "triangles": 1499980,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "5d790e2a84ffa99437dae4d4e7cb9c8ecaf09ad6bc06744a8cd571563c0052d8",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C17",
+      "stem": "C17-lantern-stall-vendor",
+      "name": "燈籠攤老闆",
+      "originalBytes": 78980736,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.5702651799287861,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.2064284086227417,
+        1.7905220009454332,
+        0.5039832293987274
+      ],
+      "floorErrorMeters": -2.161346301932099e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7110880,
+          "triangles": 24584,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2408908,
+          "triangles": 10414,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 900066,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "ae9c4ba421b380dd651439e0e9b2ad64a052546d857181ca4732f5515c3337c2",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C18",
+      "stem": "C18-riceball-vendor",
+      "name": "圓子攤婆婆",
+      "originalBytes": 78403004,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.5511944286350179,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.0313085317611694,
+        1.7990074397339875,
+        0.5930902063846588
+      ],
+      "floorErrorMeters": -2.3962503092889165e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6933160,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2299452,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 881249,
+        "triangles": 1500000,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "6e66091d26a8f3a10cac2a2c0071c59bba3a24daec28b790675163c0154ec8ba",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C19",
+      "stem": "C19-bun-vendor",
+      "name": "包子攤老闆",
+      "originalBytes": 78402472,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.6234862963792882,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.2667527198791504,
+        1.7995340996477651,
+        0.5796352624893188
+      ],
+      "floorErrorMeters": -1.723504539086207e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7073180,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2350108,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 877264,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "1ffbe19473558f35929b329722173ec4d764dfd4dddd0e7d569b600d60edc8fd",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C20",
+      "stem": "C20-flatbread-vendor",
+      "name": "炊餅攤老闆",
+      "originalBytes": 75467504,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.577867622869244,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.0140324234962463,
+        1.7991876909377318,
+        0.4382404386997223
+      ],
+      "floorErrorMeters": -3.072044663099405e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6660572,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2235056,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 859333,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "2b8adf3f1eb65d10106eab99e016b72b2875237ebd66090c27353d28a0bb6c49",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C21",
+      "stem": "C21-confection-vendor",
+      "name": "蜜餞攤女攤販",
+      "originalBytes": 78581140,
+      "originalTriangles": 1499166,
+      "uniformSourceScale": 1.5467317767325715,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.0379003882408142,
+        1.7948665958152255,
+        0.5072015225887299
+      ],
+      "floorErrorMeters": -3.392557701431542e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6616964,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2245284,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 894180,
+        "triangles": 1499166,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 6
+      },
+      "sourceSHA256": "ac45fba33b1a3b9de6c4eafb517c0a324094ca0add05f0981aba26c6880da095",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "C22",
+      "stem": "C22-tea-stall-vendor",
+      "name": "茶湯攤女攤販",
+      "originalBytes": 76579392,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.5654513948398079,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.9286085367202759,
+        1.7986835623604485,
+        0.4986623227596283
+      ],
+      "floorErrorMeters": -3.822867356007009e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6517028,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2191656,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 871491,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "d4d95dc9181dae06006ff0f3753a61ba2b49bb3fa3eb4639f8c6364593990516",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔無骨架；另提供基礎骨架測試版"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "E01",
+      "stem": "E01-stone-road",
+      "name": "青石道路模組",
+      "originalBytes": 73800540,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 11.687048730088621,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        9.996143341064453,
+        0.7952699833192582,
+        9.993491172790527
+      ],
+      "floorErrorMeters": -1.7193769963341765e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6082856,
+          "triangles": 23940,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 1693784,
+          "triangles": 4800,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 859059,
+        "triangles": 1500000,
+        "degenerateTriangles": 2,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "9f05a389e9cb681b73cd1f0e2d2eb3612288a89d893866b29b0a765a9a903943",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "E02",
+      "stem": "E02-curb",
+      "name": "路緣石模組",
+      "originalBytes": 79516192,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 0.7576023081847356,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.8695373237133026,
+        0.14969848145340237,
+        0.23557423055171967
+      ],
+      "floorErrorMeters": -4.896953953448246e-10,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 8054816,
+          "triangles": 16610,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2389772,
+          "triangles": 4800,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 832541,
+        "triangles": 1500000,
+        "degenerateTriangles": 7,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 3
+      },
+      "sourceSHA256": "fb06bd258eed9895d1f6fb4292ebd385cb4aedb946c72733b15a3a3d159e4ee2",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "E03",
+      "stem": "E03-stone-steps",
+      "name": "石階模組",
+      "originalBytes": 83560940,
+      "originalTriangles": 1485592,
+      "uniformSourceScale": 7.669412249835869,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        6.7969629764556885,
+        3.451275127126223,
+        5.36924147605896
+      ],
+      "floorErrorMeters": -1.6881472220120486e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9096504,
+          "triangles": 16042,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2571896,
+          "triangles": 4898,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 833325,
+        "triangles": 1485592,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "68ff0713d76ed6a62c94eb3cce9fa64d7913c40bcd49a66c14830c1b5ecbbfc3",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": "Hollow back/underside is intentional, not intended for exposed reverse placement.",
+      "sourcePreserved": true
+    },
+    {
+      "id": "E04",
+      "stem": "E04-embankment",
+      "name": "河岸石牆",
+      "originalBytes": 85510080,
+      "originalTriangles": 1496290,
+      "uniformSourceScale": 3.8665196708252054,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        4.069059610366821,
+        2.080509068842815,
+        0.9330998659133911
+      ],
+      "floorErrorMeters": -1.2147037864451704e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9798020,
+          "triangles": 24482,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3236044,
+          "triangles": 13302,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 884703,
+        "triangles": 1496290,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 12
+      },
+      "sourceSHA256": "22a6d97cdf07485f05d86f6836d51d4cf90095d1f99abd74b277c3d540c533d8",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "E05",
+      "stem": "E05-wood-railing",
+      "name": "木欄杆",
+      "originalBytes": 81114656,
+      "originalTriangles": 1496543,
+      "uniformSourceScale": 1.5565799456640959,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.5668471455574036,
+        0.9997074069442533,
+        0.34795184433460236
+      ],
+      "floorErrorMeters": -6.145455699879676e-09,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 8068348,
+          "triangles": 22171,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2467088,
+          "triangles": 6791,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 855115,
+        "triangles": 1496543,
+        "degenerateTriangles": 3,
+        "boundaryEdgesAfterPositionWeld": 137,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 3
+      },
+      "sourceSHA256": "cee91a6ca44c2681dfdc32c02228fc93ff16b4d36d236d61f8c5202dea17c7c1",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔位置焊接後有邊界；需依用途判斷",
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "E06",
+      "stem": "E06-stone-railing",
+      "name": "石欄杆",
+      "originalBytes": 81978820,
+      "originalTriangles": 1499522,
+      "uniformSourceScale": 1.7014956279272062,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.6890849471092224,
+        1.0997022697969356,
+        0.41243766248226166
+      ],
+      "floorErrorMeters": -3.0760375580030086e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7851888,
+          "triangles": 12730,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2297316,
+          "triangles": 4800,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 822813,
+        "triangles": 1499522,
+        "degenerateTriangles": 6,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "e2ec78d9ad5b90b1e9fdceca2016c2c1cc76ae6dad7460f51fd0dd9aaeaede87",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "E07",
+      "stem": "E07-plaster-wall",
+      "name": "木構粉牆",
+      "originalBytes": 84755912,
+      "originalTriangles": 1496984,
+      "uniformSourceScale": 7.782245129332006,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        7.994965076446533,
+        5.78642663795798,
+        1.0534212589263916
+      ],
+      "floorErrorMeters": -9.376852716513895e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9364996,
+          "triangles": 14306,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2744432,
+          "triangles": 4906,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 834950,
+        "triangles": 1496984,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "a40336092a679215da54306596d8eac8e7bce1b910ac94052ba80ea4fcfca9ba",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "E08",
+      "stem": "E08-lattice-wall",
+      "name": "格窗牆面",
+      "originalBytes": 83433144,
+      "originalTriangles": 1496076,
+      "uniformSourceScale": 2.128366239398733,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        2.0078091621398926,
+        1.7996274447588103,
+        0.32410573959350586
+      ],
+      "floorErrorMeters": -2.1472372324637945e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7826824,
+          "triangles": 16876,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2401984,
+          "triangles": 7258,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 850502,
+        "triangles": 1496076,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "c31d202ec47101be109d7906849691699ff9ca08920ccd8f368454358cefb753",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "E09",
+      "stem": "E09-tile-roof",
+      "name": "青瓦屋頂模組",
+      "originalBytes": 81996976,
+      "originalTriangles": 1494262,
+      "uniformSourceScale": 11.361428496882993,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        10.567718505859375,
+        5.981816031148924,
+        9.724679946899414
+      ],
+      "floorErrorMeters": -2.1617699985654326e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7786948,
+          "triangles": 25072,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2616688,
+          "triangles": 13080,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 895060,
+        "triangles": 1494262,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "c0f7713849de3594d03c3038ebf83c5981cf70e484ec092d1bfed5758981c504",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "E10",
+      "stem": "E10-shop-awning",
+      "name": "店鋪布簷",
+      "originalBytes": 83199772,
+      "originalTriangles": 1496823,
+      "uniformSourceScale": 4.025894540894177,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        3.9995652437210083,
+        2.587161306304779,
+        1.9824035167694092
+      ],
+      "floorErrorMeters": -2.421568296995247e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7986640,
+          "triangles": 24864,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2543332,
+          "triangles": 8968,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 880580,
+        "triangles": 1496823,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 2,
+        "nonManifoldEdgesAfterPositionWeld": 1,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 4
+      },
+      "sourceSHA256": "da804bbec0b7131e4663e1b0c0a778b6ca991f55b162e1aa58682cfc8932f932",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔位置焊接後有邊界；需依用途判斷",
+        "原檔有局部非流形或繞序警示",
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": "Includes support poles: grounded module rather than a paper-thin awning.",
+      "sourcePreserved": true
+    },
+    {
+      "id": "E11",
+      "stem": "E11-wood-pier",
+      "name": "木棧橋",
+      "originalBytes": 83050796,
+      "originalTriangles": 1495679,
+      "uniformSourceScale": 10.000109971778976,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        9.983059406280518,
+        5.3192201969870325,
+        6.775615692138672
+      ],
+      "floorErrorMeters": -1.3091647588225896e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7972364,
+          "triangles": 17668,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2489464,
+          "triangles": 7834,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 855291,
+        "triangles": 1495679,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 2,
+        "nonManifoldEdgesAfterPositionWeld": 1,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 6
+      },
+      "sourceSHA256": "5581f852279cd2008ac4612affa6363be9260ae882cf9431e9d28adda808d691",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔位置焊接後有邊界；需依用途判斷",
+        "原檔有局部非流形或繞序警示",
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "L01",
+      "stem": "L01-round-lantern",
+      "name": "圓形紅燈籠",
+      "originalBytes": 83481676,
+      "originalTriangles": 1499804,
+      "uniformSourceScale": 0.5852577862452999,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.37344419956207275,
+        0.6986152798372967,
+        0.3654578924179077
+      ],
+      "floorErrorMeters": -2.686564748444198e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7858524,
+          "triangles": 32660,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2488996,
+          "triangles": 9618,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 918549,
+        "triangles": 1499804,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "6f65245992815f8f09fdfd606de0d2a8132b8e5d0a4c0f61cac67158947727ea",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "L02",
+      "stem": "L02-square-lantern",
+      "name": "方形花卉燈",
+      "originalBytes": 73408396,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 0.584972633153719,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.22828439623117447,
+        0.6984492052112206,
+        0.1984245777130127
+      ],
+      "floorErrorMeters": -1.0779915626812908e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6281796,
+          "triangles": 9898,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2017088,
+          "triangles": 4510,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 835094,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 3
+      },
+      "sourceSHA256": "7c729ab7a2e1a540507b16f862c2b01db98e2505b44adb3d56fb5a6700fa9254",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "L03",
+      "stem": "L03-fish-lantern",
+      "name": "鯉魚燈",
+      "originalBytes": 91746628,
+      "originalTriangles": 1493236,
+      "uniformSourceScale": 0.8061996925722591,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.7693563401699066,
+        0.6981497601013835,
+        0.8602346181869507
+      ],
+      "floorErrorMeters": -1.9405430151664405e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9867308,
+          "triangles": 36072,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3448544,
+          "triangles": 18756,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 943380,
+        "triangles": 1493236,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 5
+      },
+      "sourceSHA256": "47995aa86b4cc283cd9ec4d80028a012f03876dffcdf64ba0fd8808caeb5b452",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "L04",
+      "stem": "L04-rabbit-lantern",
+      "name": "兔子燈",
+      "originalBytes": 84492256,
+      "originalTriangles": 1499924,
+      "uniformSourceScale": 0.7317994349465358,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.41533276438713074,
+        0.6995850415470386,
+        0.6443993151187897
+      ],
+      "floorErrorMeters": -2.10048938242835e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7923268,
+          "triangles": 23712,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2643040,
+          "triangles": 10302,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 894282,
+        "triangles": 1499924,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "c4c075f8ee54fef001226ee5c48cc7c57f4372bbf8d975754eb34a044b2b1b8f",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "L05",
+      "stem": "L05-lotus-lantern",
+      "name": "蓮花燈",
+      "originalBytes": 79955148,
+      "originalTriangles": 1499240,
+      "uniformSourceScale": 0.2980950493949592,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.2874467968940735,
+        0.25900736451148987,
+        0.24164242297410965
+      ],
+      "floorErrorMeters": 0.0,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6276056,
+          "triangles": 24825,
+          "materials": 2,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2120688,
+          "triangles": 11277,
+          "materials": 2,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 893427,
+        "triangles": 1499240,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "f34eac0e5c7879f868e4cac080f5cf933e6d5ad2169f7ac03a1e38cc56d18d98",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": "Hanging tassel removed, cut capped, floating bamboo base added.",
+      "sourcePreserved": true
+    },
+    {
+      "id": "L06",
+      "stem": "L06-star-lantern",
+      "name": "花星燈",
+      "originalBytes": 85258372,
+      "originalTriangles": 1496944,
+      "uniformSourceScale": 0.5845481794971775,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.3396815359592438,
+        0.6987022807606147,
+        0.09911433607339859
+      ],
+      "floorErrorMeters": -5.007593451011871e-09,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 10552012,
+          "triangles": 17198,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3287944,
+          "triangles": 6982,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 854256,
+        "triangles": 1496944,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "6aa567868e1ed3086ff595ee98be1f0ce6e4e837e3c9769dfd4e4ffab4012dc5",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "L07",
+      "stem": "L07-hex-lantern",
+      "name": "六角宮燈",
+      "originalBytes": 89004436,
+      "originalTriangles": 1499972,
+      "uniformSourceScale": 0.5851677426197014,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.2800010144710541,
+        0.6990643331457314,
+        0.24091075360774994
+      ],
+      "floorErrorMeters": -1.878034439073417e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 10775828,
+          "triangles": 20958,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3296164,
+          "triangles": 7500,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 877160,
+        "triangles": 1499972,
+        "degenerateTriangles": 2,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 6
+      },
+      "sourceSHA256": "c55d7dbd4a7890abfed88f45da53cc90dd99379b10276667edeab23ccc929211",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "L08",
+      "stem": "L08-sky-lantern",
+      "name": "天燈",
+      "originalBytes": 66823156,
+      "originalTriangles": 1498566,
+      "uniformSourceScale": 0.963579442363428,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.8230664134025574,
+        0.9941723625541456,
+        0.8169508278369904
+      ],
+      "floorErrorMeters": -2.788312514212521e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 3487476,
+          "triangles": 8672,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 1037424,
+          "triangles": 3030,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 813662,
+        "triangles": 1498566,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "90cc7cc276ad7538c45fe8bd8dbd6b32977deb2e16f96f96486125d62fbfa08b",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "L09",
+      "stem": "L09-dragon-head",
+      "name": "舞龍龍頭",
+      "originalBytes": 91297764,
+      "originalTriangles": 1498660,
+      "uniformSourceScale": 1.9442845311972148,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.5516382455825806,
+        1.648032316844649,
+        1.503039300441742
+      ],
+      "floorErrorMeters": -1.2842912155974773e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 12628152,
+          "triangles": 29312,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 4026496,
+          "triangles": 16236,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 904225,
+        "triangles": 1498660,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "dbf8c78d09c6bdeb38c05201c25abcbbee06db11d127b979ab0480ee055d06c4",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": "Head has a downward neck opening: assembly uses a curved fabric collar.",
+      "sourcePreserved": true
+    },
+    {
+      "id": "L10",
+      "stem": "L10-dragon-body",
+      "name": "舞龍龍身節",
+      "originalBytes": 81189556,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 2.4201746099581714,
+      "sourceYawToCanonical": 1.5707963267948966,
+      "finalMobileDimensionsXYZ": [
+        0.9761079847812653,
+        1.4612023297243013,
+        2.697493076324463
+      ],
+      "floorErrorMeters": -6.589220902242232e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7069332,
+          "triangles": 27678,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2183420,
+          "triangles": 7378,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 894112,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 3
+      },
+      "sourceSHA256": "ce7bb99539dabb7a4af796b20223c8a34f45592bba5356d64fa033be48febef1",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": "Long axis corrected to Z. Hollow openings are intentional.",
+      "sourcePreserved": true
+    },
+    {
+      "id": "L11",
+      "stem": "L11-dragon-tail",
+      "name": "舞龍龍尾",
+      "originalBytes": 80783444,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 2.4739978867090584,
+      "sourceYawToCanonical": 1.5707963267948966,
+      "finalMobileDimensionsXYZ": [
+        0.7392311692237854,
+        1.2621696468562185,
+        2.6978578567504883
+      ],
+      "floorErrorMeters": -4.732313740873906e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7621352,
+          "triangles": 22904,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2414996,
+          "triangles": 6988,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 888063,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "68079fabdf6972cf90ec3f32a6c89e5f4fc1e5d407a597d9f86fed22b570c84e",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": "Join opening faces -Z; tail points +Z.",
+      "sourcePreserved": true
+    },
+    {
+      "id": "N01",
+      "stem": "N01-willow",
+      "name": "垂柳",
+      "originalBytes": 80473252,
+      "originalTriangles": 1478952,
+      "uniformSourceScale": 5.779486939925702,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        5.7156758308410645,
+        5.786961014463998,
+        5.910729169845581
+      ],
+      "floorErrorMeters": -4.126573571738845e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 11003980,
+          "triangles": 107218,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 6586280,
+          "triangles": 86276,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 1033217,
+        "triangles": 1478952,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "7c5162cb8014eaa1a2739d20c165bffeb256180d4bb5625671d92c29ae92c94c",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "N02",
+      "stem": "N02-street-tree",
+      "name": "街邊喬木",
+      "originalBytes": 81158388,
+      "originalTriangles": 1494592,
+      "uniformSourceScale": 6.712237579494637,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        6.7113916873931885,
+        6.9839640081387415,
+        6.974707841873169
+      ],
+      "floorErrorMeters": -5.186062708162353e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9159996,
+          "triangles": 77034,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 5077176,
+          "triangles": 60530,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 992128,
+        "triangles": 1494592,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "f0d765057d59fb361cee0e37e0936e4f35529394ec4601572788e4b7055b202f",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "N03",
+      "stem": "N03-blossom-tree",
+      "name": "花樹",
+      "originalBytes": 86685564,
+      "originalTriangles": 1488770,
+      "uniformSourceScale": 4.736128065479946,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        4.927382230758667,
+        5.498862989487037,
+        3.6729345321655273
+      ],
+      "floorErrorMeters": -2.4610935156488267e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9798856,
+          "triangles": 55000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 4405996,
+          "triangles": 44374,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 975831,
+        "triangles": 1488770,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "f2334c6ce2016a438573255e73264514ca353c8607435d291d594a9e544a8e28",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "N04",
+      "stem": "N04-potted-shrub",
+      "name": "盆栽灌木",
+      "originalBytes": 76201776,
+      "originalTriangles": 1499898,
+      "uniformSourceScale": 1.1499578961840635,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.0936478972434998,
+        1.2975092385319726,
+        0.856255441904068
+      ],
+      "floorErrorMeters": -4.511156248554471e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6988332,
+          "triangles": 26836,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2692404,
+          "triangles": 18518,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 898086,
+        "triangles": 1499898,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "4ae2f9c3f86985d77181338f69bce9538f563971ceb31a1d66432a98dc4d214c",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "N05",
+      "stem": "N05-vine",
+      "name": "牆邊藤蔓",
+      "originalBytes": 70647948,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 2.5160182797233044,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.0487620830535889,
+        2.9967291656807795,
+        0.5396964848041534
+      ],
+      "floorErrorMeters": -3.016747385231611e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 5844844,
+          "triangles": 15702,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2272028,
+          "triangles": 11936,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 877636,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "33609757b66f220c0bc8d6ec206358c457165e966c74afa9fd340a91ce6011a0",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P01",
+      "stem": "P01-craft-table",
+      "name": "製燈工作桌",
+      "originalBytes": 81363500,
+      "originalTriangles": 1499330,
+      "uniformSourceScale": 2.093477403253218,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        2.1292320489883423,
+        0.999644161863074,
+        1.0759010910987854
+      ],
+      "floorErrorMeters": -1.208016726650385e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7136624,
+          "triangles": 22202,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2175092,
+          "triangles": 7190,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 864255,
+        "triangles": 1499330,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "af22a68a3935d51ac0191ef7ee1230a18819272faf7ad46f2632f90d16d3ed73",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P02",
+      "stem": "P02-display-rack",
+      "name": "燈具陳列架",
+      "originalBytes": 79632664,
+      "originalTriangles": 1497704,
+      "uniformSourceScale": 2.679282615663864,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        2.0980149507522583,
+        2.3989040960278913,
+        0.8526954650878906
+      ],
+      "floorErrorMeters": -1.086858958387893e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 8855844,
+          "triangles": 15136,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2668152,
+          "triangles": 5320,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 839304,
+        "triangles": 1497704,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "689098fda3d6ca1cc9ea8e77abcedf6848ee2129cb0aacff3ed5422c7290781f",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P03",
+      "stem": "P03-bamboo-frame",
+      "name": "竹製燈架",
+      "originalBytes": 83360600,
+      "originalTriangles": 1499950,
+      "uniformSourceScale": 0.5129835276602355,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.43684186041355133,
+        0.5997260578831138,
+        0.42966024577617645
+      ],
+      "floorErrorMeters": -3.6593288399444646e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7449272,
+          "triangles": 27862,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2582080,
+          "triangles": 14536,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 921870,
+        "triangles": 1499950,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "dd0865d9db7c43ab2010ec27700023fcbc93e55db06b65895162ecae2a830952",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P04",
+      "stem": "P04-tool-basket",
+      "name": "竹篾工具筒",
+      "originalBytes": 75241144,
+      "originalTriangles": 1498646,
+      "uniformSourceScale": 0.4469605693924106,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.32017259299755096,
+        0.4494390833858617,
+        0.3175588995218277
+      ],
+      "floorErrorMeters": -3.461877184918194e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 5386624,
+          "triangles": 19766,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 1904300,
+          "triangles": 9800,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 869659,
+        "triangles": 1498646,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "023bd529cde26ec9ad4203701f10f5b4bea5bc75e4609d2447516e81eb573ae2",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P05",
+      "stem": "P05-tea-pot",
+      "name": "宋式茶壺",
+      "originalBytes": 75847640,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 0.21529007182283066,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.24903421849012375,
+        0.17980083540679903,
+        0.1620607152581215
+      ],
+      "floorErrorMeters": -1.207591981966516e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7248420,
+          "triangles": 9658,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2065636,
+          "triangles": 2120,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 808570,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "467425b905bf42b7618d480cbde81396516166345f29afc57fedcc97d9b5925f",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P06",
+      "stem": "P06-tea-cup",
+      "name": "茶盞",
+      "originalBytes": 68597556,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 0.23341166581967857,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.24960297346115112,
+        0.1262066693081536,
+        0.24923469871282578
+      ],
+      "floorErrorMeters": -1.7978159405629413e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 3325824,
+          "triangles": 7724,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 886432,
+          "triangles": 2076,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 802777,
+        "triangles": 1500000,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "f43da80a18ede32636eb422c59e86a05558d18a9c9763fbbd86797fbbab52ede",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P07",
+      "stem": "P07-ceramic-jar",
+      "name": "陶甕",
+      "originalBytes": 81619180,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 0.8290611579947582,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.7892197668552399,
+        0.894160018694663,
+        0.756957083940506
+      ],
+      "floorErrorMeters": -4.602696890287916e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 8443508,
+          "triangles": 15940,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2456984,
+          "triangles": 5870,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 850455,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "5d92d0d1b3d7a1d68ea260570ee8d7d23c06ece195b8a50862fee654d8e99bbc",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P08",
+      "stem": "P08-woven-basket",
+      "name": "提籃",
+      "originalBytes": 88146212,
+      "originalTriangles": 1499624,
+      "uniformSourceScale": 0.7269059767273148,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.5845392942428589,
+        0.5990695195054627,
+        0.387372687458992
+      ],
+      "floorErrorMeters": -4.3377838210290065e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9995956,
+          "triangles": 25302,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3146564,
+          "triangles": 12210,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 895499,
+        "triangles": 1499624,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "68f0263d305188139d83951c7ad6ebbd8f2106e6e4174dc9e457382dcddcfc15",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P09",
+      "stem": "P09-wood-crate",
+      "name": "木箱",
+      "originalBytes": 82980640,
+      "originalTriangles": 1497682,
+      "uniformSourceScale": 1.1748438980882938,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.8865219354629517,
+        0.7796959414899796,
+        0.8994536399841309
+      ],
+      "floorErrorMeters": -1.3393208320167105e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6943776,
+          "triangles": 25780,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2058580,
+          "triangles": 7788,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 870504,
+        "triangles": 1497682,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "40d72b7c651a9eda55b9510d7a6ff15e29b6d1d12c55d49ec6ade461c140b140",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P10",
+      "stem": "P10-wood-bench",
+      "name": "木長凳",
+      "originalBytes": 81243168,
+      "originalTriangles": 1499492,
+      "uniformSourceScale": 1.7614534339264247,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.999837875366211,
+        0.6153814781835862,
+        0.559918612241745
+      ],
+      "floorErrorMeters": -5.852492535041165e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 8588760,
+          "triangles": 25938,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2606932,
+          "triangles": 7178,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 877314,
+        "triangles": 1499492,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 17
+      },
+      "sourceSHA256": "cc4772786c0f7f0434b8ff3222de914738408ff0ea1d726f1d16dfcc39a7cdb7",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P11",
+      "stem": "P11-festival-drum",
+      "name": "表演大鼓",
+      "originalBytes": 92588628,
+      "originalTriangles": 1499496,
+      "uniformSourceScale": 1.4207820869683245,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.9929590225219727,
+        1.1976116618784687,
+        0.7495252788066864
+      ],
+      "floorErrorMeters": -9.152019231351005e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 12494816,
+          "triangles": 22802,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3669736,
+          "triangles": 9214,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 884554,
+        "triangles": 1499496,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "6fd0046005a35b196f19b0baf34c019f4e8be298ddf42d642e13cc76c1f33072",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P12",
+      "stem": "P12-bamboo-flute",
+      "name": "竹笛",
+      "originalBytes": 73172804,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 0.6684989086528245,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.7997761070728302,
+        0.07365990149430512,
+        0.06915690377354622
+      ],
+      "floorErrorMeters": -4.643719186958606e-09,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 6105772,
+          "triangles": 14320,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 1988784,
+          "triangles": 3080,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 828134,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 2,
+        "inconsistentWindingEdges": 1,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "dd0a5ef6a2a07a769c9bea849907c185aa3837b1cb821a7c5cd54142b9c91e25",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔有局部非流形或繞序警示",
+        "桌面減面版未達初訂軟性預算",
+        "橫吹竹笛與鳳簫的正式美術詮釋仍須校正"
+      ],
+      "visualNote": "Bamboo transverse flute source; poem instrument interpretation still needs final art review.",
+      "sourcePreserved": true
+    },
+    {
+      "id": "P13",
+      "stem": "P13-round-fan",
+      "name": "團扇",
+      "originalBytes": 76583956,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 0.3754827688490679,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.2221735268831253,
+        0.44908794822415143,
+        0.023771501146256924
+      ],
+      "floorErrorMeters": -6.171110289443504e-10,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7194072,
+          "triangles": 15226,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2288652,
+          "triangles": 4114,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 832974,
+        "triangles": 1500000,
+        "degenerateTriangles": 2,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "b0e096deab229a84bfb6e0511525721899aa4f1ff50698e8fbe401ffb76bbc86",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P14",
+      "stem": "P14-flower-hairpin",
+      "name": "簪花飾物",
+      "originalBytes": 70845024,
+      "originalTriangles": 1499420,
+      "uniformSourceScale": 0.20324735847201905,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.08520637080073357,
+        0.23965102851307796,
+        0.036746956408023834
+      ],
+      "floorErrorMeters": -4.1714947052184925e-09,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 5923796,
+          "triangles": 9916,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2102696,
+          "triangles": 6178,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 837287,
+        "triangles": 1499420,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 6
+      },
+      "sourceSHA256": "566a2d42298f6bacc8033e017ffe1a90ae87d7e00bf52205ce2b6587496f90c4",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P15",
+      "stem": "P15-shop-banner",
+      "name": "店招布幡",
+      "originalBytes": 80031432,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.2171635824688634,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.4792618006467819,
+        1.3973854858143264,
+        0.12569911032915115
+      ],
+      "floorErrorMeters": -7.794612066902573e-09,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7870600,
+          "triangles": 19624,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2437228,
+          "triangles": 4324,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 848889,
+        "triangles": 1500000,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 3
+      },
+      "sourceSHA256": "d591e63a8616389c173dd428a960f47b9e5c07f556976a4e4eb31abdab1fea0f",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P16",
+      "stem": "P16-dragon-pole",
+      "name": "舞龍竹桿",
+      "originalBytes": 54555764,
+      "originalTriangles": 926696,
+      "uniformSourceScale": 2.214589363934278,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.20293832570314407,
+        2.642206928323329,
+        0.21626389026641846
+      ],
+      "floorErrorMeters": -2.1050990284265936e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 5865992,
+          "triangles": 14022,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 1949420,
+          "triangles": 3160,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 528941,
+        "triangles": 926696,
+        "degenerateTriangles": 10,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 12,
+        "inconsistentWindingEdges": 6,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 8
+      },
+      "sourceSHA256": "722fe18ecf5ef8c83e26c751eff323de23bbd7d69dfda359887eee1973910a46",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔有局部非流形或繞序警示",
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": "Tiny non-manifold / winding issues in source require localized cleanup before close-up final use.",
+      "sourcePreserved": true
+    },
+    {
+      "id": "P17",
+      "stem": "P17-market-tray",
+      "name": "商鋪貨盤",
+      "originalBytes": 87524840,
+      "originalTriangles": 1490901,
+      "uniformSourceScale": 1.7925890170713263,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.6983042359352112,
+        0.17888449557258923,
+        1.5387461185455322
+      ],
+      "floorErrorMeters": -1.5325977642532962e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 10118860,
+          "triangles": 12043,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2993240,
+          "triangles": 5143,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 817191,
+        "triangles": 1490901,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 6,
+        "nonManifoldEdgesAfterPositionWeld": 1,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "c2a82c327273c9fe9b523b942a5a3c33ec586c7df321f38d9bd937e9351c49e2",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "原檔位置焊接後有邊界；需依用途判斷",
+        "原檔有局部非流形或繞序警示",
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "S01",
+      "stem": "S01-stocked-lantern-stall",
+      "name": "燈籠銷售攤位",
+      "originalBytes": 81949856,
+      "originalTriangles": 1491426,
+      "uniformSourceScale": 4.396911512989866,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        3.7157422304153442,
+        3.4871340585015815,
+        2.3492002487182617
+      ],
+      "floorErrorMeters": -7.870421825373342e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7764756,
+          "triangles": 46246,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3374928,
+          "triangles": 33004,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 931771,
+        "triangles": 1491426,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "5be39fe05f7c6adb5111aab88addc78fd3d68829fcc67cab01bf98556599fa8d",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "S02",
+      "stem": "S02-stocked-riceball-stall",
+      "name": "圓子湯團攤位",
+      "originalBytes": 84190852,
+      "originalTriangles": 1495322,
+      "uniformSourceScale": 4.527194091629255,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        3.797170400619507,
+        3.8002360318835713,
+        1.9670844674110413
+      ],
+      "floorErrorMeters": -4.5173976559453877e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9445996,
+          "triangles": 22700,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3122752,
+          "triangles": 13950,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 879011,
+        "triangles": 1495322,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 3
+      },
+      "sourceSHA256": "7b61d4d714e41e36c54037ed5a6bf975435ebbf5c5e111cbe1b1c4ae986e26f6",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "S03",
+      "stem": "S03-stocked-bun-stall",
+      "name": "蒸餅包子攤位",
+      "originalBytes": 81553044,
+      "originalTriangles": 1496780,
+      "uniformSourceScale": 4.885028184333984,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        3.790796637535095,
+        4.114737882923549,
+        3.1735204458236694
+      ],
+      "floorErrorMeters": -3.722423969065858e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7406944,
+          "triangles": 39128,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2945148,
+          "triangles": 24266,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 928211,
+        "triangles": 1496780,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "d28faa88ad3d1447599e75c11037c66e5752961fc8b138c1a04b4e454910ef09",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "S04",
+      "stem": "S04-stocked-flatbread-stall",
+      "name": "炊餅酥餅攤位",
+      "originalBytes": 82126384,
+      "originalTriangles": 1487658,
+      "uniformSourceScale": 5.023159327561514,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        3.7916064262390137,
+        3.741847519199041,
+        3.695820450782776
+      ],
+      "floorErrorMeters": -4.809299980479409e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7726696,
+          "triangles": 38556,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3080388,
+          "triangles": 25498,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 908478,
+        "triangles": 1487658,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "2202be03a9ea21a3f75292632d05067122abf20c882d6222f5d1072d8ab5470f",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "S05",
+      "stem": "S05-stocked-confection-stall",
+      "name": "蜜餞糖食攤位",
+      "originalBytes": 87001284,
+      "originalTriangles": 1478902,
+      "uniformSourceScale": 4.844627698749781,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        3.7967833280563354,
+        3.808735948702463,
+        2.80717670917511
+      ],
+      "floorErrorMeters": -3.3964789736273815e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 10252380,
+          "triangles": 35232,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3664732,
+          "triangles": 23050,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 898550,
+        "triangles": 1478902,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 5
+      },
+      "sourceSHA256": "eb9231200d86e9182776e65c183f507a8460b801c77529cbcbaf147c879580b3",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "S06",
+      "stem": "S06-stocked-tea-stall",
+      "name": "茶湯攤位",
+      "originalBytes": 83634076,
+      "originalTriangles": 1499190,
+      "uniformSourceScale": 4.277766603620803,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        3.785382866859436,
+        3.320920928169656,
+        1.9967039227485657
+      ],
+      "floorErrorMeters": -2.2237436780869757e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9103632,
+          "triangles": 30796,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3237216,
+          "triangles": 19570,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 915276,
+        "triangles": 1499190,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 1
+      },
+      "sourceSHA256": "51f686b42de3fb90da28d982ae9aaad6b938eaf751b04a3eeea1bc55fe08c98b",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "V01",
+      "stem": "V01-carriage",
+      "name": "木製馬車車廂",
+      "originalBytes": 95109580,
+      "originalTriangles": 1497102,
+      "uniformSourceScale": 2.977565117421884,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.6446669697761536,
+        1.9657413345056511,
+        3.0924816131591797
+      ],
+      "floorErrorMeters": -2.9618320240842877e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 13263748,
+          "triangles": 31980,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 4459200,
+          "triangles": 21354,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 931524,
+        "triangles": 1497102,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "9d2d341cda9f2c89183de01fa11b8aacd640e235978eab96fe1f2a3720faa1b0",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": "Shafts now point -Z; built-in wheels retained.",
+      "sourcePreserved": true
+    },
+    {
+      "id": "V02",
+      "stem": "V02-cart-wheel",
+      "name": "馬車車輪",
+      "originalBytes": 91570292,
+      "originalTriangles": 1496002,
+      "uniformSourceScale": 0.9257053195106155,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.0954462885856628,
+        1.0995437172809694,
+        0.3758356124162674
+      ],
+      "floorErrorMeters": -2.6599511926406194e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 11470760,
+          "triangles": 42360,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3426160,
+          "triangles": 13970,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 946562,
+        "triangles": 1496002,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 10
+      },
+      "sourceSHA256": "692d87542f2e9e88205afed2ba35bdd9dd920b4db474bd0746d284e070f83494",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "V03",
+      "stem": "V03-horse",
+      "name": "棕色挽馬",
+      "originalBytes": 85837284,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 1.9260067380098882,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.6863498389720917,
+        1.6992238407813574,
+        2.050735354423523
+      ],
+      "floorErrorMeters": -8.399119622026774e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 10322852,
+          "triangles": 24522,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3296616,
+          "triangles": 12888,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 906407,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 3
+      },
+      "sourceSHA256": "43f69fdd9010ad3064ccedcd8660954f893655e6d2e1e36eca0e1eec4d5e8595",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "V04",
+      "stem": "V04-painted-boat",
+      "name": "畫舫",
+      "originalBytes": 87695672,
+      "originalTriangles": 1499782,
+      "uniformSourceScale": 6.8525411017747215,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        2.600000023841858,
+        2.199999963949665,
+        8.0
+      ],
+      "floorErrorMeters": -1.5468452829736634e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9504456,
+          "triangles": 31400,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 3334320,
+          "triangles": 17322,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 937321,
+        "triangles": 1499782,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 0
+      },
+      "sourceSHA256": "4bc3c4b893e4d416558299547cfe76292a5ada97434260b4349cebe9e4cf3745",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "V05",
+      "stem": "V05-small-boat",
+      "name": "小木舟",
+      "originalBytes": 80190528,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 3.539243176649776,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        1.9900670051574707,
+        1.6087176978088849,
+        3.995236396789551
+      ],
+      "floorErrorMeters": -2.5625004695939424e-07,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 7327004,
+          "triangles": 24000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2297488,
+          "triangles": 9600,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 875403,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 4
+      },
+      "sourceSHA256": "2db8fc29248a9a7831ff8e81f2b5e2eedaee8067ffecf4ce9e13bb2d185af232",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "P18",
+      "stem": "P18-woven-ground-mat",
+      "name": "塔下小園地席",
+      "originalBytes": 85859012,
+      "originalTriangles": 1499878,
+      "uniformSourceScale": 3.6136016091595664,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        3.193618059158325,
+        0.16406157489875284,
+        3.19582998752594
+      ],
+      "floorErrorMeters": -1.3671908050127968e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 9578276,
+          "triangles": 13360,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 2823136,
+          "triangles": 4798,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 834060,
+        "triangles": 1499878,
+        "degenerateTriangles": 1,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "6cbc7ad5549e2e465ccca3c6d1f8c386347a3942d1801b11a007c8f1fe252f4f",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    },
+    {
+      "id": "Q01",
+      "stem": "Q01-quest-exclamation",
+      "name": "漂浮見聞感嘆號",
+      "originalBytes": 67006212,
+      "originalTriangles": 1500000,
+      "uniformSourceScale": 0.9293121770466942,
+      "sourceYawToCanonical": 3.141592653589793,
+      "finalMobileDimensionsXYZ": [
+        0.3389015644788742,
+        1.0990512519038251,
+        0.24713123589754105
+      ],
+      "floorErrorMeters": -1.4797501890484455e-08,
+      "frontAxisGLTF": "-Z",
+      "upAxisGLTF": "+Y",
+      "frontAxisBlender": "+Y",
+      "upAxisBlender": "+Z",
+      "levels": {
+        "desktop": {
+          "bytes": 4009604,
+          "triangles": 7968,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        },
+        "mobile": {
+          "bytes": 1205928,
+          "triangles": 2000,
+          "materials": 1,
+          "images": 3,
+          "skins": 0,
+          "animations": 0
+        }
+      },
+      "geometry": {
+        "vertices": 796549,
+        "triangles": 1500000,
+        "degenerateTriangles": 0,
+        "boundaryEdgesAfterPositionWeld": 0,
+        "nonManifoldEdgesAfterPositionWeld": 0,
+        "inconsistentWindingEdges": 0,
+        "nonFinitePositions": 0,
+        "nonFiniteNormals": 0,
+        "missingUVObjects": 0,
+        "looseVertices": 0,
+        "zeroAreaUVTriangles": 2
+      },
+      "sourceSHA256": "8cc6e6fec003a2c931a040ec4a21baed52aa4d725255e167218a57cb6f1a7137",
+      "import": "PASS",
+      "reimport": "PASS",
+      "floor": "PASS",
+      "exteriorVisual": "PASS",
+      "watertightness": "UNKNOWN",
+      "selfIntersection": "NOT_CHECKED",
+      "notes": [
+        "桌面減面版未達初訂軟性預算"
+      ],
+      "visualNote": null,
+      "sourcePreserved": true
+    }
+  ],
+  "sourceIntegrity": [
+    {
+      "id": "B01",
+      "unchanged": true
+    },
+    {
+      "id": "B02",
+      "unchanged": true
+    },
+    {
+      "id": "B03",
+      "unchanged": true
+    },
+    {
+      "id": "B04",
+      "unchanged": true
+    },
+    {
+      "id": "B05",
+      "unchanged": true
+    },
+    {
+      "id": "B06",
+      "unchanged": true
+    },
+    {
+      "id": "B07",
+      "unchanged": true
+    },
+    {
+      "id": "B08",
+      "unchanged": true
+    },
+    {
+      "id": "B09",
+      "unchanged": true
+    },
+    {
+      "id": "B10",
+      "unchanged": true
+    },
+    {
+      "id": "B11",
+      "unchanged": true
+    },
+    {
+      "id": "B12",
+      "unchanged": true
+    },
+    {
+      "id": "B13",
+      "unchanged": true
+    },
+    {
+      "id": "C01",
+      "unchanged": true
+    },
+    {
+      "id": "C02",
+      "unchanged": true
+    },
+    {
+      "id": "C03",
+      "unchanged": true
+    },
+    {
+      "id": "C04",
+      "unchanged": true
+    },
+    {
+      "id": "C05",
+      "unchanged": true
+    },
+    {
+      "id": "C06",
+      "unchanged": true
+    },
+    {
+      "id": "C07",
+      "unchanged": true
+    },
+    {
+      "id": "C08",
+      "unchanged": true
+    },
+    {
+      "id": "C09",
+      "unchanged": true
+    },
+    {
+      "id": "C10",
+      "unchanged": true
+    },
+    {
+      "id": "C11",
+      "unchanged": true
+    },
+    {
+      "id": "C12",
+      "unchanged": true
+    },
+    {
+      "id": "C13",
+      "unchanged": true
+    },
+    {
+      "id": "C14",
+      "unchanged": true
+    },
+    {
+      "id": "C15",
+      "unchanged": true
+    },
+    {
+      "id": "C16",
+      "unchanged": true
+    },
+    {
+      "id": "C17",
+      "unchanged": true
+    },
+    {
+      "id": "C18",
+      "unchanged": true
+    },
+    {
+      "id": "C19",
+      "unchanged": true
+    },
+    {
+      "id": "C20",
+      "unchanged": true
+    },
+    {
+      "id": "C21",
+      "unchanged": true
+    },
+    {
+      "id": "C22",
+      "unchanged": true
+    },
+    {
+      "id": "E01",
+      "unchanged": true
+    },
+    {
+      "id": "E02",
+      "unchanged": true
+    },
+    {
+      "id": "E03",
+      "unchanged": true
+    },
+    {
+      "id": "E04",
+      "unchanged": true
+    },
+    {
+      "id": "E05",
+      "unchanged": true
+    },
+    {
+      "id": "E06",
+      "unchanged": true
+    },
+    {
+      "id": "E07",
+      "unchanged": true
+    },
+    {
+      "id": "E08",
+      "unchanged": true
+    },
+    {
+      "id": "E09",
+      "unchanged": true
+    },
+    {
+      "id": "E10",
+      "unchanged": true
+    },
+    {
+      "id": "E11",
+      "unchanged": true
+    },
+    {
+      "id": "L01",
+      "unchanged": true
+    },
+    {
+      "id": "L02",
+      "unchanged": true
+    },
+    {
+      "id": "L03",
+      "unchanged": true
+    },
+    {
+      "id": "L04",
+      "unchanged": true
+    },
+    {
+      "id": "L05",
+      "unchanged": true
+    },
+    {
+      "id": "L06",
+      "unchanged": true
+    },
+    {
+      "id": "L07",
+      "unchanged": true
+    },
+    {
+      "id": "L08",
+      "unchanged": true
+    },
+    {
+      "id": "L09",
+      "unchanged": true
+    },
+    {
+      "id": "L10",
+      "unchanged": true
+    },
+    {
+      "id": "L11",
+      "unchanged": true
+    },
+    {
+      "id": "N01",
+      "unchanged": true
+    },
+    {
+      "id": "N02",
+      "unchanged": true
+    },
+    {
+      "id": "N03",
+      "unchanged": true
+    },
+    {
+      "id": "N04",
+      "unchanged": true
+    },
+    {
+      "id": "N05",
+      "unchanged": true
+    },
+    {
+      "id": "P01",
+      "unchanged": true
+    },
+    {
+      "id": "P02",
+      "unchanged": true
+    },
+    {
+      "id": "P03",
+      "unchanged": true
+    },
+    {
+      "id": "P04",
+      "unchanged": true
+    },
+    {
+      "id": "P05",
+      "unchanged": true
+    },
+    {
+      "id": "P06",
+      "unchanged": true
+    },
+    {
+      "id": "P07",
+      "unchanged": true
+    },
+    {
+      "id": "P08",
+      "unchanged": true
+    },
+    {
+      "id": "P09",
+      "unchanged": true
+    },
+    {
+      "id": "P10",
+      "unchanged": true
+    },
+    {
+      "id": "P11",
+      "unchanged": true
+    },
+    {
+      "id": "P12",
+      "unchanged": true
+    },
+    {
+      "id": "P13",
+      "unchanged": true
+    },
+    {
+      "id": "P14",
+      "unchanged": true
+    },
+    {
+      "id": "P15",
+      "unchanged": true
+    },
+    {
+      "id": "P16",
+      "unchanged": true
+    },
+    {
+      "id": "P17",
+      "unchanged": true
+    },
+    {
+      "id": "P18",
+      "unchanged": true
+    },
+    {
+      "id": "Q01",
+      "unchanged": true
+    },
+    {
+      "id": "S01",
+      "unchanged": true
+    },
+    {
+      "id": "S02",
+      "unchanged": true
+    },
+    {
+      "id": "S03",
+      "unchanged": true
+    },
+    {
+      "id": "S04",
+      "unchanged": true
+    },
+    {
+      "id": "S05",
+      "unchanged": true
+    },
+    {
+      "id": "S06",
+      "unchanged": true
+    },
+    {
+      "id": "V01",
+      "unchanged": true
+    },
+    {
+      "id": "V02",
+      "unchanged": true
+    },
+    {
+      "id": "V03",
+      "unchanged": true
+    },
+    {
+      "id": "V04",
+      "unchanged": true
+    },
+    {
+      "id": "V05",
+      "unchanged": true
+    }
+  ],
+  "validation": {
+    "originalFiles": 92,
+    "originalErrors": 0,
+    "derivativeFiles": 301,
+    "derivativeErrors": 0
+  },
+  "totals": {
+    "desktop": {
+      "count": 92,
+      "triangles": 2830528,
+      "bytes": 748415908
+    },
+    "mobile": {
+      "count": 92,
+      "triangles": 1385821,
+      "bytes": 256308076
+    },
+    "runtime": {
+      "count": 92,
+      "triangles": 755174,
+      "bytes": 112657884
+    },
+    "rigged": {
+      "count": 22,
+      "triangles": 230623,
+      "bytes": 59567504
+    },
+    "web-lod": {
+      "count": 3,
+      "triangles": 38316,
+      "bytes": 2070820
+    }
+  },
+  "handheldResponsibilities": [
+    {
+      "instance": "P05-001",
+      "asset": "P05",
+      "position": [
+        -52.66,
+        0.9,
+        -25.25
+      ],
+      "yaw": 0,
+      "zone": "avenue",
+      "role": "C03 茶攤攤販右手持茶壺；斟茶動作預留",
+      "size": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "collidable": false,
+      "usedBy": "C20-006",
+      "heldBy": "C03-001",
+      "socket": "rightHand",
+      "localOffset": [
+        0.34,
+        0.9,
+        -0.25
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P06-001",
+      "asset": "P06",
+      "position": [
+        31.32,
+        0.92,
+        21.77
+      ],
+      "yaw": 0,
+      "zone": "moon",
+      "role": "C11 長者手持茶盞，位於月下橋市",
+      "size": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "collidable": false,
+      "usedBy": "C20-006",
+      "heldBy": "C11-001",
+      "socket": "rightHand",
+      "localOffset": [
+        0.32,
+        0.92,
+        -0.23
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P16-001",
+      "asset": "P16",
+      "position": [
+        -9.163621,
+        0.88,
+        -40.577135
+      ],
+      "yaw": 1.5707963267948966,
+      "zone": "dance",
+      "role": "舞龍者 C12 右手持竹桿；頂端承托魚龍燈",
+      "size": [
+        0.1,
+        2.65,
+        0.1
+      ],
+      "collidable": false,
+      "heldBy": "C12-001",
+      "socket": "rightHand",
+      "localOffset": [
+        0.34,
+        0.88,
+        -0.18
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L09-001",
+      "asset": "L09",
+      "position": [
+        -9.163621,
+        3.35,
+        -40.577135
+      ],
+      "yaw": 1.5707963267948966,
+      "zone": "dance",
+      "role": "竹桿頂端的龍燈；前接點朝龍頭，後接點朝龍尾，接點共用且套環重疊",
+      "size": [
+        1.05,
+        1,
+        2.7
+      ],
+      "assembly": {
+        "id": "festival-dragon",
+        "index": 0,
+        "front": [
+          0,
+          0.5,
+          -1.35
+        ],
+        "rear": [
+          0,
+          0.5,
+          1.35
+        ],
+        "jointRadius": 0.48,
+        "overlap": 0.12
+      },
+      "heldBy": "C12-001",
+      "socket": "poleTop",
+      "localOffset": [
+        0.34,
+        3.35,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P16-002",
+      "asset": "P16",
+      "position": [
+        -6.489879,
+        0.88,
+        -40.842099
+      ],
+      "yaw": 1.7683482813775808,
+      "zone": "dance",
+      "role": "舞龍者 C12 右手持竹桿；頂端承托魚龍燈",
+      "size": [
+        0.1,
+        2.65,
+        0.1
+      ],
+      "collidable": false,
+      "heldBy": "C12-002",
+      "socket": "rightHand",
+      "localOffset": [
+        0.34,
+        0.88,
+        -0.18
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L10-001",
+      "asset": "L10",
+      "position": [
+        -6.489879,
+        3.35,
+        -40.842099
+      ],
+      "yaw": 1.7683482813775808,
+      "zone": "dance",
+      "role": "竹桿頂端的龍燈；前接點朝龍頭，後接點朝龍尾，接點共用且套環重疊",
+      "size": [
+        1.05,
+        1,
+        2.7
+      ],
+      "assembly": {
+        "id": "festival-dragon",
+        "index": 1,
+        "front": [
+          0,
+          0.5,
+          -1.35
+        ],
+        "rear": [
+          0,
+          0.5,
+          1.35
+        ],
+        "jointRadius": 0.48,
+        "overlap": 0.12
+      },
+      "heldBy": "C12-002",
+      "socket": "poleTop",
+      "localOffset": [
+        0.34,
+        3.35,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P16-003",
+      "asset": "P16",
+      "position": [
+        -3.885335,
+        0.88,
+        -41.533735
+      ],
+      "yaw": 1.892362886607739,
+      "zone": "dance",
+      "role": "舞龍者 C12 右手持竹桿；頂端承托魚龍燈",
+      "size": [
+        0.1,
+        2.65,
+        0.1
+      ],
+      "collidable": false,
+      "heldBy": "C12-003",
+      "socket": "rightHand",
+      "localOffset": [
+        0.34,
+        0.88,
+        -0.18
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L10-002",
+      "asset": "L10",
+      "position": [
+        -3.885335,
+        3.35,
+        -41.533735
+      ],
+      "yaw": 1.892362886607739,
+      "zone": "dance",
+      "role": "竹桿頂端的龍燈；前接點朝龍頭，後接點朝龍尾，接點共用且套環重疊",
+      "size": [
+        1.05,
+        1,
+        2.7
+      ],
+      "assembly": {
+        "id": "festival-dragon",
+        "index": 2,
+        "front": [
+          0,
+          0.5,
+          -1.35
+        ],
+        "rear": [
+          0,
+          0.5,
+          1.35
+        ],
+        "jointRadius": 0.48,
+        "overlap": 0.12
+      },
+      "heldBy": "C12-003",
+      "socket": "poleTop",
+      "localOffset": [
+        0.34,
+        3.35,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P16-004",
+      "asset": "P16",
+      "position": [
+        -1.325585,
+        0.88,
+        -42.392599
+      ],
+      "yaw": 1.896676563041728,
+      "zone": "dance",
+      "role": "舞龍者 C12 右手持竹桿；頂端承托魚龍燈",
+      "size": [
+        0.1,
+        2.65,
+        0.1
+      ],
+      "collidable": false,
+      "heldBy": "C12-004",
+      "socket": "rightHand",
+      "localOffset": [
+        0.34,
+        0.88,
+        -0.18
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L10-003",
+      "asset": "L10",
+      "position": [
+        -1.325585,
+        3.35,
+        -42.392599
+      ],
+      "yaw": 1.896676563041728,
+      "zone": "dance",
+      "role": "竹桿頂端的龍燈；前接點朝龍頭，後接點朝龍尾，接點共用且套環重疊",
+      "size": [
+        1.05,
+        1,
+        2.7
+      ],
+      "assembly": {
+        "id": "festival-dragon",
+        "index": 3,
+        "front": [
+          0,
+          0.5,
+          -1.35
+        ],
+        "rear": [
+          0,
+          0.5,
+          1.35
+        ],
+        "jointRadius": 0.48,
+        "overlap": 0.12
+      },
+      "heldBy": "C12-004",
+      "socket": "poleTop",
+      "localOffset": [
+        0.34,
+        3.35,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P16-005",
+      "asset": "P16",
+      "position": [
+        1.274017,
+        0.88,
+        -43.104743
+      ],
+      "yaw": 1.7796835744488377,
+      "zone": "dance",
+      "role": "舞龍者 C12 右手持竹桿；頂端承托魚龍燈",
+      "size": [
+        0.1,
+        2.65,
+        0.1
+      ],
+      "collidable": false,
+      "heldBy": "C12-005",
+      "socket": "rightHand",
+      "localOffset": [
+        0.34,
+        0.88,
+        -0.18
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L10-004",
+      "asset": "L10",
+      "position": [
+        1.274017,
+        3.35,
+        -43.104743
+      ],
+      "yaw": 1.7796835744488377,
+      "zone": "dance",
+      "role": "竹桿頂端的龍燈；前接點朝龍頭，後接點朝龍尾，接點共用且套環重疊",
+      "size": [
+        1.05,
+        1,
+        2.7
+      ],
+      "assembly": {
+        "id": "festival-dragon",
+        "index": 4,
+        "front": [
+          0,
+          0.5,
+          -1.35
+        ],
+        "rear": [
+          0,
+          0.5,
+          1.35
+        ],
+        "jointRadius": 0.48,
+        "overlap": 0.12
+      },
+      "heldBy": "C12-005",
+      "socket": "poleTop",
+      "localOffset": [
+        0.34,
+        3.35,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P16-006",
+      "asset": "P16",
+      "position": [
+        3.944536,
+        0.88,
+        -43.40378
+      ],
+      "yaw": 1.584933752022217,
+      "zone": "dance",
+      "role": "舞龍者 C12 右手持竹桿；頂端承托魚龍燈",
+      "size": [
+        0.1,
+        2.65,
+        0.1
+      ],
+      "collidable": false,
+      "heldBy": "C12-006",
+      "socket": "rightHand",
+      "localOffset": [
+        0.34,
+        0.88,
+        -0.18
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L10-005",
+      "asset": "L10",
+      "position": [
+        3.944536,
+        3.35,
+        -43.40378
+      ],
+      "yaw": 1.584933752022217,
+      "zone": "dance",
+      "role": "竹桿頂端的龍燈；前接點朝龍頭，後接點朝龍尾，接點共用且套環重疊",
+      "size": [
+        1.05,
+        1,
+        2.7
+      ],
+      "assembly": {
+        "id": "festival-dragon",
+        "index": 5,
+        "front": [
+          0,
+          0.5,
+          -1.35
+        ],
+        "rear": [
+          0,
+          0.5,
+          1.35
+        ],
+        "jointRadius": 0.48,
+        "overlap": 0.12
+      },
+      "heldBy": "C12-006",
+      "socket": "poleTop",
+      "localOffset": [
+        0.34,
+        3.35,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P16-007",
+      "asset": "P16",
+      "position": [
+        6.621148,
+        0.88,
+        -43.173376
+      ],
+      "yaw": 1.384921370791339,
+      "zone": "dance",
+      "role": "舞龍者 C12 右手持竹桿；頂端承托魚龍燈",
+      "size": [
+        0.1,
+        2.65,
+        0.1
+      ],
+      "collidable": false,
+      "heldBy": "C12-007",
+      "socket": "rightHand",
+      "localOffset": [
+        0.34,
+        0.88,
+        -0.18
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L10-006",
+      "asset": "L10",
+      "position": [
+        6.621148,
+        3.35,
+        -43.173376
+      ],
+      "yaw": 1.384921370791339,
+      "zone": "dance",
+      "role": "竹桿頂端的龍燈；前接點朝龍頭，後接點朝龍尾，接點共用且套環重疊",
+      "size": [
+        1.05,
+        1,
+        2.7
+      ],
+      "assembly": {
+        "id": "festival-dragon",
+        "index": 6,
+        "front": [
+          0,
+          0.5,
+          -1.35
+        ],
+        "rear": [
+          0,
+          0.5,
+          1.35
+        ],
+        "jointRadius": 0.48,
+        "overlap": 0.12
+      },
+      "heldBy": "C12-007",
+      "socket": "poleTop",
+      "localOffset": [
+        0.34,
+        3.35,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P16-008",
+      "asset": "P16",
+      "position": [
+        9.230757,
+        0.88,
+        -42.503458
+      ],
+      "yaw": 1.254099656918793,
+      "zone": "dance",
+      "role": "舞龍者 C12 右手持竹桿；頂端承托魚龍燈",
+      "size": [
+        0.1,
+        2.65,
+        0.1
+      ],
+      "collidable": false,
+      "heldBy": "C12-008",
+      "socket": "rightHand",
+      "localOffset": [
+        0.34,
+        0.88,
+        -0.18
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L11-001",
+      "asset": "L11",
+      "position": [
+        9.230757,
+        3.35,
+        -42.503458
+      ],
+      "yaw": 1.254099656918793,
+      "zone": "dance",
+      "role": "竹桿頂端的龍燈；前接點朝龍頭，後接點朝龍尾，接點共用且套環重疊",
+      "size": [
+        1.05,
+        1,
+        2.7
+      ],
+      "assembly": {
+        "id": "festival-dragon",
+        "index": 7,
+        "front": [
+          0,
+          0.5,
+          -1.35
+        ],
+        "rear": [
+          0,
+          0.5,
+          1.35
+        ],
+        "jointRadius": 0.48,
+        "overlap": 0.12
+      },
+      "heldBy": "C12-008",
+      "socket": "poleTop",
+      "localOffset": [
+        0.34,
+        3.35,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P08-001",
+      "asset": "P08",
+      "position": [
+        -49.35,
+        0.62,
+        32.9
+      ],
+      "yaw": 0,
+      "zone": "lantern",
+      "role": "C07 青衣婦人左手提籃",
+      "size": [
+        0.5,
+        0.6,
+        0.5
+      ],
+      "collidable": false,
+      "heldBy": "C07-001",
+      "socket": "leftHand",
+      "localOffset": [
+        -0.35,
+        0.62,
+        -0.1
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P12-001",
+      "asset": "P12",
+      "position": [
+        5.0,
+        2.44,
+        -53.67
+      ],
+      "yaw": 3.141592653589793,
+      "zone": "dance",
+      "role": "C14 吹笛者雙手持竹笛，靠近口部",
+      "size": [
+        0.8,
+        0.09,
+        0.09
+      ],
+      "collidable": false,
+      "heldBy": "C14-001",
+      "socket": "bothHandsAtMouth",
+      "localOffset": [
+        0.0,
+        1.44,
+        -0.33
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P13-001",
+      "asset": "P13",
+      "position": [
+        -2.14,
+        1.85,
+        -53.8
+      ],
+      "yaw": 3.141592653589793,
+      "zone": "dance",
+      "role": "C08 淡紫衣仕女右手持團扇；隨人物一起移動",
+      "size": [
+        0.35,
+        0.45,
+        0.1
+      ],
+      "collidable": false,
+      "heldBy": "C08-001",
+      "socket": "rightHand",
+      "localOffset": [
+        0.34,
+        0.85,
+        -0.2
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P14-001",
+      "asset": "P14",
+      "position": [
+        57.32,
+        0.92,
+        -28.25
+      ],
+      "yaw": 0,
+      "zone": "adornment",
+      "role": "C04 簪花女攤販手持頭飾，示範挑選",
+      "size": [
+        0.6,
+        0.15,
+        0.5
+      ],
+      "collidable": false,
+      "heldBy": "C04-001",
+      "socket": "rightHand",
+      "localOffset": [
+        0.32,
+        0.92,
+        -0.25
+      ],
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L03-002",
+      "asset": "L03",
+      "position": [
+        -14.34,
+        3.2,
+        -45.42
+      ],
+      "yaw": 3.141592653589793,
+      "zone": "dance",
+      "role": "魚形彩燈固定於表演者竹桿頂端，隨舞者在龍舞兩側移動",
+      "size": [
+        0.65,
+        1.0,
+        1.8
+      ],
+      "heldBy": "C12-009",
+      "socket": "poleTop",
+      "localOffset": [
+        0.34,
+        3.2,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L04-003",
+      "asset": "L04",
+      "position": [
+        -47.95,
+        0.1,
+        33.05
+      ],
+      "yaw": 0,
+      "zone": "lantern",
+      "role": "C05 男童提兔子燈；未來提把接至右手",
+      "size": [
+        0.36,
+        0.32,
+        0.34
+      ],
+      "heldBy": "C05-001",
+      "socket": "rightHand",
+      "localOffset": [
+        0.25,
+        0.1,
+        -0.1
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L06-129",
+      "asset": "L06",
+      "position": [
+        -49.45,
+        0.1,
+        33.15
+      ],
+      "yaw": 0,
+      "zone": "lantern",
+      "role": "C06 女童提花星燈；未來提把接至右手",
+      "size": [
+        0.32,
+        0.32,
+        0.3
+      ],
+      "heldBy": "C06-001",
+      "socket": "rightHand",
+      "localOffset": [
+        0.25,
+        0.1,
+        -0.1
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L04-004",
+      "asset": "L04",
+      "position": [
+        55.91,
+        0.18,
+        -46.65
+      ],
+      "yaw": 0,
+      "zone": "adornment",
+      "role": "小園孩童手持花燈；隨孩子在地席附近玩耍，不懸浮",
+      "size": [
+        0.32,
+        0.34,
+        0.34
+      ],
+      "heldBy": "C05-006",
+      "socket": "rightHand",
+      "localOffset": [
+        0.26,
+        0.18,
+        -0.15
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L06-130",
+      "asset": "L06",
+      "position": [
+        50.09,
+        0.18,
+        -44.741
+      ],
+      "yaw": 0,
+      "zone": "adornment",
+      "role": "小園孩童手持花燈；隨孩子在地席附近玩耍，不懸浮",
+      "size": [
+        0.32,
+        0.34,
+        0.34
+      ],
+      "heldBy": "C06-006",
+      "socket": "rightHand",
+      "localOffset": [
+        0.26,
+        0.18,
+        -0.15
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L03-003",
+      "asset": "L03",
+      "position": [
+        56.835,
+        0.18,
+        -44.291
+      ],
+      "yaw": 0,
+      "zone": "adornment",
+      "role": "小園孩童手持花燈；隨孩子在地席附近玩耍，不懸浮",
+      "size": [
+        0.32,
+        0.34,
+        0.34
+      ],
+      "heldBy": "C05-007",
+      "socket": "rightHand",
+      "localOffset": [
+        0.26,
+        0.18,
+        -0.15
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L04-005",
+      "asset": "L04",
+      "position": [
+        65.611,
+        0.18,
+        -35.771
+      ],
+      "yaw": 0,
+      "zone": "adornment",
+      "role": "小園孩童手持花燈；隨孩子在地席附近玩耍，不懸浮",
+      "size": [
+        0.32,
+        0.34,
+        0.34
+      ],
+      "heldBy": "C06-007",
+      "socket": "rightHand",
+      "localOffset": [
+        0.26,
+        0.18,
+        -0.15
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L06-131",
+      "asset": "L06",
+      "position": [
+        68.617,
+        0.18,
+        -37.086
+      ],
+      "yaw": 0,
+      "zone": "adornment",
+      "role": "小園孩童手持花燈；隨孩子在地席附近玩耍，不懸浮",
+      "size": [
+        0.32,
+        0.34,
+        0.34
+      ],
+      "heldBy": "C05-008",
+      "socket": "rightHand",
+      "localOffset": [
+        0.26,
+        0.18,
+        -0.15
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P06-003",
+      "asset": "P06",
+      "position": [
+        49.192758,
+        0.73,
+        -49.533015
+      ],
+      "yaw": -0.7188299996216283,
+      "zone": "adornment",
+      "role": "席地休憩者左手持茶盞，右手取食",
+      "size": [
+        0.16,
+        0.12,
+        0.16
+      ],
+      "heldBy": "C07-011",
+      "socket": "seatedLeftHand",
+      "localOffset": [
+        -0.3,
+        0.73,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P06-004",
+      "asset": "P06",
+      "position": [
+        50.460589,
+        0.73,
+        -49.115147
+      ],
+      "yaw": 0.7853981633974483,
+      "zone": "adornment",
+      "role": "席地休憩者左手持茶盞，右手取食",
+      "size": [
+        0.16,
+        0.12,
+        0.16
+      ],
+      "heldBy": "C10-020",
+      "socket": "seatedLeftHand",
+      "localOffset": [
+        -0.3,
+        0.73,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P06-005",
+      "asset": "P06",
+      "position": [
+        50.3,
+        0.73,
+        -51.02
+      ],
+      "yaw": 3.141592653589793,
+      "zone": "adornment",
+      "role": "席地休憩者左手持茶盞，右手取食",
+      "size": [
+        0.16,
+        0.12,
+        0.16
+      ],
+      "heldBy": "C11-006",
+      "socket": "seatedLeftHand",
+      "localOffset": [
+        -0.3,
+        0.73,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P06-006",
+      "asset": "P06",
+      "position": [
+        56.712029,
+        0.73,
+        -50.878287
+      ],
+      "yaw": -1.681453547968794,
+      "zone": "adornment",
+      "role": "席地休憩者左手持茶盞，右手取食",
+      "size": [
+        0.16,
+        0.12,
+        0.16
+      ],
+      "heldBy": "C08-014",
+      "socket": "seatedLeftHand",
+      "localOffset": [
+        -0.3,
+        0.73,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P06-007",
+      "asset": "P06",
+      "position": [
+        58.072035,
+        0.73,
+        -49.578184
+      ],
+      "yaw": 0.8960553845713457,
+      "zone": "adornment",
+      "role": "席地休憩者左手持茶盞，右手取食",
+      "size": [
+        0.16,
+        0.12,
+        0.16
+      ],
+      "heldBy": "C10-021",
+      "socket": "seatedLeftHand",
+      "localOffset": [
+        -0.3,
+        0.73,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P16-009",
+      "asset": "P16",
+      "position": [
+        -14.34,
+        0.88,
+        -45.42
+      ],
+      "yaw": 3.141592653589793,
+      "zone": "dance",
+      "role": "龍舞附近的魚燈表演者手持竹桿",
+      "size": [
+        0.1,
+        2.4,
+        0.1
+      ],
+      "heldBy": "C12-009",
+      "socket": "rightHand",
+      "localOffset": [
+        0.34,
+        0.88,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P16-010",
+      "asset": "P16",
+      "position": [
+        14.34,
+        0.88,
+        -45.78
+      ],
+      "yaw": 0,
+      "zone": "dance",
+      "role": "龍舞附近的魚燈表演者手持竹桿",
+      "size": [
+        0.1,
+        2.4,
+        0.1
+      ],
+      "heldBy": "C12-010",
+      "socket": "rightHand",
+      "localOffset": [
+        0.34,
+        0.88,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "L03-004",
+      "asset": "L03",
+      "position": [
+        14.34,
+        3.2,
+        -45.78
+      ],
+      "yaw": 0,
+      "zone": "dance",
+      "role": "魚形彩燈固定於表演者竹桿頂端，隨舞者在龍舞兩側移動",
+      "size": [
+        0.65,
+        1,
+        1.8
+      ],
+      "heldBy": "C12-010",
+      "socket": "poleTop",
+      "localOffset": [
+        0.34,
+        3.2,
+        -0.18
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P17-031",
+      "asset": "P17",
+      "position": [
+        -40.3,
+        1.02,
+        -34.26
+      ],
+      "yaw": 0,
+      "zone": "avenue",
+      "role": "街坊男子手持點心盤；停步時以另一手取食",
+      "size": [
+        0.22,
+        0.09,
+        0.22
+      ],
+      "heldBy": "C10-001",
+      "socket": "leftHand",
+      "localOffset": [
+        -0.3,
+        1.02,
+        -0.26
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P17-032",
+      "asset": "P17",
+      "position": [
+        -46.3,
+        1.02,
+        19.74
+      ],
+      "yaw": 0,
+      "zone": "lantern",
+      "role": "街坊男子手持點心盤；停步時以另一手取食",
+      "size": [
+        0.22,
+        0.09,
+        0.22
+      ],
+      "heldBy": "C10-013",
+      "socket": "leftHand",
+      "localOffset": [
+        -0.3,
+        1.02,
+        -0.26
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    },
+    {
+      "instance": "P17-033",
+      "asset": "P17",
+      "position": [
+        -42.3,
+        1.02,
+        31.74
+      ],
+      "yaw": 0,
+      "zone": "lantern",
+      "role": "街坊男子手持點心盤；停步時以另一手取食",
+      "size": [
+        0.22,
+        0.09,
+        0.22
+      ],
+      "heldBy": "C10-014",
+      "socket": "leftHand",
+      "localOffset": [
+        -0.3,
+        1.02,
+        -0.26
+      ],
+      "collidable": false,
+      "frontAxis": "-Z"
+    }
+  ],
+  "assemblySockets": "work/assembly-sockets.json",
+  "limitations": [
+    "Exterior inspection is four 256 px Blender views per asset plus selected close-up assembly views; not a microscopic or interior guarantee.",
+    "Boundary edges may be intentional; no proof of watertightness or exhaustive self-intersection test.",
+    "Basic character weights/clips are not final animation acceptance; sleeve and finger deformation need manual polish.",
+    "The formal scene is one art slice. Main quest and full-city navigation remain in the independent greybox.",
+    "Real iPhone/iPad hardware acceptance has not been performed."
+  ]
+}

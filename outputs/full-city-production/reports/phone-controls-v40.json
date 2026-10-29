@@ -1,0 +1,9 @@
+{
+  "upperHalf": "horizontal and vertical look, no movement",
+  "lowerHalf": "elastic walk/run, no look",
+  "walkingStrength": 0.2417974862238932,
+  "runThresholdPixels": 80,
+  "releaseStops": true,
+  "tapForInteraction": true,
+  "pass": true
+}

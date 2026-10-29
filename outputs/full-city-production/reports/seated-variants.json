@@ -1,0 +1,34 @@
+[
+  {
+    "id": "C07",
+    "sourcePreserved": true,
+    "method": "Dedicated folded lower mesh; original upper-body Eat motion; pelvis remains fixed at mat level",
+    "meshFloor": 0.0,
+    "height": 1.2949310302734376,
+    "exportMode": "ACTIVE_ACTIONS"
+  },
+  {
+    "id": "C08",
+    "sourcePreserved": true,
+    "method": "Dedicated folded lower mesh; original upper-body Eat motion; pelvis remains fixed at mat level",
+    "meshFloor": 0.0,
+    "height": 1.2878508567810059,
+    "exportMode": "ACTIVE_ACTIONS"
+  },
+  {
+    "id": "C10",
+    "sourcePreserved": true,
+    "method": "Dedicated folded lower mesh; original upper-body Eat motion; pelvis remains fixed at mat level",
+    "meshFloor": 0.0,
+    "height": 1.2935069274902342,
+    "exportMode": "ACTIVE_ACTIONS"
+  },
+  {
+    "id": "C11",
+    "sourcePreserved": true,
+    "method": "Dedicated folded lower mesh; original upper-body Eat motion; pelvis remains fixed at mat level",
+    "meshFloor": 4.805568387666881e-09,
+    "height": 1.2935603141784666,
+    "exportMode": "ACTIVE_ACTIONS"
+  }
+]

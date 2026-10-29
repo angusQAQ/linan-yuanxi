@@ -1,0 +1,22 @@
+{
+  "viewport": [
+    1280,
+    720
+  ],
+  "labelsOn": {
+    "cpuMs": "19.9",
+    "dpr": "1.75",
+    "drawCalls": "357",
+    "fps": "38",
+    "p95Ms": "30",
+    "triangles": "435000"
+  },
+  "labelsOff": {
+    "cpuMs": "13.4",
+    "dpr": "1.75",
+    "drawCalls": "336",
+    "fps": "51",
+    "p95Ms": "11",
+    "triangles": "432720"
+  }
+}

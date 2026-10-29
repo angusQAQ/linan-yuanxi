@@ -1,0 +1,17 @@
+{
+  "audio": {
+    "ended": false,
+    "time": 48.28003
+  },
+  "build": "20261025-40",
+  "markers": "0",
+  "quest": "",
+  "result": true,
+  "shots": "city,tree,stars,carriage,flute,moon,dance,ornaments,maidens,crowd,turn,woman",
+  "stats": {
+    "cpu": "3.5",
+    "fps": "60",
+    "history": "[]",
+    "overlaps": "[]"
+  }
+}

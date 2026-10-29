@@ -1,0 +1,60 @@
+# Local metadata, dependencies, credentials and temporary files
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.tar.gz
+*.zip
+
+# Large source models and historical generated output stay on this computer.
+*.glb
+*.gltf
+*.blend
+*.blend[0-9]*
+*.fbx
+*.obj
+*.exr
+*.hdr
+
+/outputs/*
+!/outputs/full-city-production/
+/outputs/full-city-production/*
+!/outputs/full-city-production/製作進度.md
+!/outputs/full-city-production/reports/
+!/outputs/full-city-production/work/
+/outputs/full-city-production/work/*
+!/outputs/full-city-production/work/*.py
+!/outputs/full-city-production/work/*.mjs
+!/outputs/full-city-production/work/*.json
+!/outputs/full-city-production/work/*.md
+!/outputs/full-city-production/work/*.txt
+
+# Include every model used by the current formal game, plus its symlinks.
+!/outputs/full-city-production/web-cache-quality-v2/
+!/outputs/full-city-production/web-cache-quality-v2/*.glb
+!/prototypes/linan-greybox/dist/full-city/models/*.glb
+
+# Preserve asset inventories, audit results and rebuilding scripts.
+!/outputs/model-assets/
+/outputs/model-assets/*
+!/outputs/model-assets/*.csv
+!/outputs/model-assets/*.md
+!/outputs/asset-audit/
+/outputs/asset-audit/*
+!/outputs/asset-audit/*.json
+!/outputs/asset-audit/*.csv
+!/outputs/asset-audit/*.md
+!/outputs/asset-audit/work/
+/outputs/asset-audit/work/*
+!/outputs/asset-audit/work/*.py
+!/outputs/asset-audit/work/*.mjs
+!/outputs/asset-audit/work/*.md
+
+# Hunyuan request/response scratch data is not needed to run the game.
+/work/hunyuan-c02-c05/

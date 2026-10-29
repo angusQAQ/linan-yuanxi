@@ -1,0 +1,7 @@
+{
+  "people": 145,
+  "fixedPenetration": [],
+  "disconnectedStops": [],
+  "fixedInCarriageLane": [],
+  "scope": "Conservative calibrated footprints, not triangle-level collision proof."
+}

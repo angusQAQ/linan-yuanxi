@@ -1,0 +1,9 @@
+{
+  "conversableNPCs": 145,
+  "chatVariationsPerNPC": 24,
+  "replyBranchesPerTurn": 3,
+  "studyEntries": 6,
+  "boatFlowSeconds": 600,
+  "bridgesPassedPerBoat": 3,
+  "boatClearance": true
+}

@@ -1,0 +1,246 @@
+import * as T from 'three';
+import {GLTFLoader} from './GLTFLoader.js';
+import {MeshoptDecoder} from './utils/meshopt_decoder.module.js';
+import {clone as cloneSkinned} from './utils/SkeletonUtils.js';
+import {chooseActorClip,clipSpeed} from './actor-actions.js?v=20261025-40';
+import {bridgeHeight} from './spatial.js?v=20261025-40';
+
+export async function buildFormalWorld({scene,layout,groups,renderer,device,onProgress}){
+ const assets=await fetch('./assets.json?v=20261025-40').then(r=>r.json()),loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+ const prototypes=new Map(),actors=[],attachments=[],staticEntries=[],dynamicEntries=[],batchMeshes=[];
+ const heldOwners=new Set(layout.instances.filter(i=>i.heldBy).map(i=>i.heldBy));
+ const isPhone=device==='iphone',range=isPhone?48:device==='ipad'?64:90;
+ const ids=layout.catalog.map(a=>a.id);let loaded=0;
+ function setup(root,id){root.traverse(o=>{
+  if(!o.isMesh)return;
+  const old=o.material,options={map:old.map,normalMap:old.normalMap,roughnessMap:old.roughnessMap,
+   metalnessMap:old.metalnessMap,aoMap:old.aoMap,color:old.color,roughness:old.roughness,metalness:0,side:old.side,vertexColors:old.vertexColors};
+  o.material=new T.MeshStandardMaterial(options);o.frustumCulled=!o.isSkinnedMesh;o.castShadow=/^[BCSV]/.test(id);o.receiveShadow=true;
+  if(id.startsWith('L')){o.material.emissive.set('#ffb35b');o.material.emissiveMap=old.map;o.material.emissiveIntensity=id==='L08'?1.9:1.2;}
+  if(id==='Q01'){o.material.emissive.set('#b47a1d');o.material.emissiveIntensity=.4;}
+ });}
+ for(let n=0;n<ids.length;n+=3)await Promise.all(ids.slice(n,n+3).map(async id=>{
+  const gltf=await loader.loadAsync(assets[id].url+'?v=20261025-40');setup(gltf.scene,id);prototypes.set(id,gltf);onProgress?.(++loaded,ids.length);
+ }));
+ const wallPreview=await loader.loadAsync('./environment/city-wall-preview.glb?v=20261025-40');setup(wallPreview.scene,'E12');
+ const seatedPrototypes=new Map();for(const id of ['C07','C08','C10','C11']){const gltf=await loader.loadAsync('./models/'+id+'-seated.glb?v=20261025-40');setup(gltf.scene,id);gltf.animations[0].name=id+'_SitPicnic';seatedPrototypes.set(id,gltf);}
+ function rootFor(item){let root=groups.get(item.instance);if(!root){root=new T.Group();root.position.fromArray(item.position);root.rotation.y=item.yaw||0;root.userData.instance=item.instance;groups.set(item.instance,root);scene.add(root);}return root;}
+ function model(id,seated=false){return cloneSkinned((seated?seatedPrototypes:prototypes).get(id).scene);}
+ function applyScale(object,item){
+  const d=assets[item.asset].dimensions,s=item.size,id=item.asset;
+  if(id.startsWith('C')||id.startsWith('B')||id.startsWith('N')){if(s){const factor=s[0]/d[0];object.scale.setScalar(factor);if(id.startsWith('N'))object.scale.setScalar(s[1]/d[1]);}}
+  else if(s)object.scale.set(s[0]/d[0],s[1]/d[1],s[2]/d[2]);
+  if(id==='B08')object.scale.set(1,.55,6/d[2]);
+  if(id==='B13')object.scale.set(1,1,1);
+  if(id==='P01'){object.scale.setScalar(1);object.rotation.y=Math.PI/2;}
+  if(id==='V01'||id==='V03')object.scale.setScalar(1);
+  if(id==='V04'||id==='V05')object.scale.set(1,1,1);
+  if(id==='L09')object.scale.setScalar(1);
+  if(id==='L10'||id==='L11')object.scale.setScalar(1);
+ }
+ const omitted=new Set(['E01','E09']);
+ for(const item of layout.instances){
+  const root=rootFor(item),id=item.asset;
+  if(item.renderedByHost||omitted.has(id)||id==='E06'&&item.bridge!==undefined||id==='V02'&&item.mountedOn)continue;
+  let object=id==='E07'&&item.role.includes('城界')?wallPreview.scene.clone(true):model(id,item.behavior?.kind==='picnic');applyScale(object,item);if(id==='E07'&&item.role.includes('城界'))object.scale.set(item.size[0]/8,1,1);if(['E04','E05'].includes(id)&&item.size){object=new T.Group();const width=item.size[0],count=Math.ceil(width/assets[id].dimensions[0]),part=width/count;for(let k=0;k<count;k++){const unit=model(id);unit.scale.set(part/assets[id].dimensions[0],item.size[1]/assets[id].dimensions[1],item.size[2]/assets[id].dimensions[2]);unit.position.x=-width/2+(k+.5)*part;object.add(unit);}}root.add(object);root.userData.model=object;object.userData.asset=id;
+  if(id==='L09')root.position.y+=1.05;
+  if(id==='C15')root.position.set(0,.03,-.28);
+  if(id==='V03')root.position.z=-3.0;
+  if(id==='E11')object.position.y=-4.7; // The pier deck, not its pile tips, is at quay height.
+  if(id==='L05'&&item.motion?.kind!=='lotus')object.position.y=-.12;
+  if(id==='V04'||id==='V05')object.position.y=-.35;
+  if(id.startsWith('C')||id==='V01'||id==='V03'){
+   const mixer=new T.AnimationMixer(object),actions=new Map();
+   for(const clip of (item.behavior?.kind==='picnic'?seatedPrototypes:prototypes).get(id).animations)actions.set(clip.name.replace(id+'_',''),mixer.clipAction(clip));
+   const entry={item,root,object,mixer,actions,clip:'',previous:new T.Vector3(),lastPosition:null,pending:0,time:0,held:heldOwners.has(item.instance),heldTypes:layout.instances.filter(i=>i.heldBy===item.instance).map(i=>i.asset)};
+   actors.push(entry);root.userData.actor=entry;switchClip(entry,id==='V03'?'HorseIdle':id==='V01'?'WheelRoll':chooseActorClip(item,{held:entry.held}));
+   const action=actions.get(entry.clip);if(action)action.time=(actors.length*.417)%action.getClip().duration;
+  }else{
+   const dynamic=!!item.motion||!!item.heldBy||!!item.mountedOn||id==='Q01';
+   object.updateMatrixWorld(true);object.traverse(mesh=>{if(mesh.isMesh)(dynamic?dynamicEntries:staticEntries).push({mesh,root,item});});
+  }
+ }
+ // Cache the local relaxed pose once; repeated world-space IK is unnecessary for idle arms.
+ function relaxArms(actor,dt){
+  actor.idleWeight=T.MathUtils.damp(actor.idleWeight||0,actor.clip==='Idle'&&!actor.held?1:0,8,dt);if(actor.idleWeight<.005)return;
+  if(!actor.relaxedArms){
+   const h=assets[actor.item.asset].dimensions[1],root=actor.root,poses=[];
+   for(const [side,sign] of [['L',1],['R',-1]]){
+    const upper=actor.object.getObjectByName('upper_arm'+side),fore=actor.object.getObjectByName('forearm'+side),hand=actor.object.getObjectByName('hand'+side);if(!upper||!fore||!hand)continue;
+    const original=[upper.quaternion.clone(),fore.quaternion.clone()];
+    const shoulder=upper.getWorldPosition(new T.Vector3()),elbow=fore.getWorldPosition(new T.Vector3()),wrist=hand.getWorldPosition(new T.Vector3()),l1=shoulder.distanceTo(elbow),l2=elbow.distanceTo(wrist);
+    const target=root.localToWorld(new T.Vector3(sign*.20*h,.50*h,-.015*h)),delta=target.clone().sub(shoulder),distance=Math.min(delta.length(),l1+l2-.0001),direction=delta.normalize(),hint=new T.Vector3(sign,.05,-.5).applyQuaternion(root.getWorldQuaternion(new T.Quaternion()));hint.addScaledVector(direction,-hint.dot(direction)).normalize();
+    const along=(l1*l1-l2*l2+distance*distance)/(2*Math.max(distance,.0001)),bend=Math.sqrt(Math.max(0,l1*l1-along*along)),goalElbow=shoulder.clone().addScaledVector(direction,along).addScaledVector(hint,bend),goalWrist=shoulder.clone().addScaledVector(direction,distance);
+    for(const [bone,child,target] of [[upper,fore,goalElbow],[fore,hand,goalWrist]]){
+     const a=bone.getWorldPosition(new T.Vector3()),b=child.getWorldPosition(new T.Vector3()),correction=new T.Quaternion().setFromUnitVectors(b.sub(a).normalize(),target.clone().sub(a).normalize()),world=correction.multiply(bone.getWorldQuaternion(new T.Quaternion())),local=bone.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(world);bone.quaternion.copy(local);bone.updateWorldMatrix(false,true);poses.push({bone,target:local.clone()});
+    }
+    upper.quaternion.copy(original[0]);fore.quaternion.copy(original[1]);upper.updateWorldMatrix(false,true);
+   }
+   actor.relaxedArms=poses;
+  }
+  for(const {bone,target} of actor.relaxedArms)bone.quaternion.slerp(target,actor.idleWeight);
+ }
+ function switchClip(actor,name){
+  if(actor.clip===name)return;const next=actor.actions.get(name)||actor.actions.get('Idle');if(!next)return;
+  const previous=actor.actions.get(actor.clip);next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1).play();
+  if(previous)previous.crossFadeTo(next,.22,false);actor.clip=name;
+ }
+ // Position props from bone-space anchors. Pole/dragon assemblies retain their shared joints;
+ // both hands target the vertical shaft, while the pole remains the assembly's datum.
+ for(const item of layout.instances.filter(i=>i.heldBy)){
+  const owner=groups.get(item.heldBy),prop=groups.get(item.instance),actor=owner?.userData.actor;
+  if(!actor||!prop||item.assembly||item.socket==='poleTop')continue;
+  const left=/left/i.test(item.socket||''),suffix=left?'L':'R';const hand=actor.object.getObjectByName('hand'+suffix)||actor.object.getObjectByName('hand.'+suffix);if(!hand)continue;
+  actor.mixer.update(0);scene.updateMatrixWorld(true);const anchor=new T.Group();hand.add(anchor);anchor.quaternion.copy(hand.getWorldQuaternion(new T.Quaternion()).invert().multiply(owner.getWorldQuaternion(new T.Quaternion())));anchor.name='socket_'+item.instance;
+  const d=assets[item.asset].dimensions,s=item.size,scale=prop.userData.model?.scale;
+  const h=d[1]*(scale?.y??1);
+  if(item.asset.startsWith('L')){anchor.position.set(0,.035,0);prop.position.set(0,-h,0);}
+  else if(item.asset==='P12'){prop.position.set(.14,0,0);}
+  else if(item.asset==='P16')prop.position.set(0,.88-assets[actor.item.asset].dimensions[1]*.59,0);
+  else if(item.asset==='P13')prop.position.set(0,0,0);
+  else prop.position.set(0,-Math.min(h,.12),0);
+  prop.rotation.set(0,item.localYaw||0,0);anchor.add(prop);attachments.push({item,anchor,hand});
+ }
+ // The spare V02 is an explicit collidable layout instance; V01 retains its own wheels.
+ // One geometry/material draw per 22 m cell keeps distant roofs and foliage cullable.
+ scene.updateMatrixWorld(true);
+ function batch(entries,dynamic){
+  const buckets=new Map();for(const entry of entries){const {mesh,root,item}=entry;if(mesh.isSkinnedMesh)continue;
+   const cell=dynamic?'moving':Math.floor(item.position[0]/22)+','+Math.floor(item.position[2]/22);
+   const key=item.asset+'|'+mesh.geometry.uuid+'|'+cell;if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(entry);
+  }
+  for(const list of buckets.values()){
+   const first=list[0].mesh,inst=new T.InstancedMesh(first.geometry,first.material,list.length);
+   inst.castShadow=first.castShadow;inst.receiveShadow=true;inst.frustumCulled=!dynamic;if(dynamic)inst.instanceMatrix.setUsage(T.DynamicDrawUsage);
+   list.forEach((e,i)=>{inst.setMatrixAt(i,e.mesh.matrixWorld);e.mesh.layers.set(1);});inst.computeBoundingSphere();scene.add(inst);
+   batchMeshes.push({mesh:inst,list,dynamic});
+  }
+ }
+ batch(staticEntries,false);batch(dynamicEntries,true);
+ const road=await buildRoad(scene,layout),environment=await buildEnvironment(scene,layout,device);
+ // Lanterns have physical timber supports; moving/handheld lanterns use their owners.
+ const supportMaterial=new T.MeshStandardMaterial({color:'#422d1e',roughness:1});const beamGeo=new T.CylinderGeometry(1,1,1,5),supportTransforms=[];
+ function support(a,b,r){const aa=new T.Vector3(...a),bb=new T.Vector3(...b),delta=bb.clone().sub(aa);supportTransforms.push(new T.Matrix4().compose(aa.add(bb).multiplyScalar(.5),new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),delta.clone().normalize()),new T.Vector3(r,delta.length(),r)));}
+ for(const item of layout.instances.filter(i=>['L01','L02','L06','L07'].includes(i.asset)&&!i.heldBy&&!i.mountedOn)){
+  const p=item.position,h=item.size?.[1]||assets[item.asset].dimensions[1],top=p[1]+h;
+  const closest=layout.instances.filter(i=>/^[BN]/.test(i.asset)).sort((a,b)=>Math.hypot(a.position[0]-p[0],a.position[2]-p[2])-Math.hypot(b.position[0]-p[0],b.position[2]-p[2]))[0];
+  const dx=closest?Math.sign(closest.position[0]-p[0])||1:1,anchor=[p[0]+dx*.75,top+.13,p[2]];
+  support([p[0],top,p[2]],anchor,.012);support([anchor[0],.01,anchor[2]],anchor,.037);
+ }
+ const supports=new T.InstancedMesh(beamGeo,supportMaterial,supportTransforms.length);supportTransforms.forEach((m,i)=>supports.setMatrixAt(i,m));supports.computeBoundingSphere();scene.add(supports);
+ // Connected shafts and reins follow the cart, including pitch differences over bridges.
+ const wagon=groups.get('V01-001'),shafts=[],reins=[];
+ function connector(r){const mesh=new T.Mesh(new T.CylinderGeometry(r,r,1,6),supportMaterial);wagon.add(mesh);return mesh;}
+ for(let i=0;i<2;i++){shafts.push(connector(.025));reins.push(connector(.014));}
+ function stretch(o,a,b){const d=b.clone().sub(a);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());o.scale.set(1,d.length(),1);}
+ // Cloth overlap sleeves cover generated dragon end profiles throughout articulation.
+ const dragonParts=layout.instances.filter(i=>i.assembly).sort((a,b)=>a.assembly.index-b.assembly.index),cuffs=[];
+ const cloth=new T.MeshStandardMaterial({color:'#a62d13',roughness:.9});
+ for(let n=0;n<6;n++){const sleeve=new T.Mesh(new T.SphereGeometry(.46,12,8),cloth);sleeve.scale.set(1,1,.48);scene.add(sleeve);cuffs.push(sleeve);}
+ const neck=new T.Mesh(new T.BufferGeometry(),new T.MeshStandardMaterial({color:'#edb45d',emissive:'#d77e28',emissiveIntensity:.35,roughness:.9}));scene.add(neck);let neckFrame=0;
+ const lights=Array.from({length:isPhone?3:5},()=>{const l=new T.PointLight('#ffb15c',55,11,2);scene.add(l);return l;});
+ const glowPositions=layout.instances.filter(i=>['L01','L02'].includes(i.asset)&&!i.heldBy&&!i.motion).map(i=>i.position);
+ let lightTimer=0;
+ for(const actor of actors.filter(a=>a.item.asset.startsWith('C'))){const hand=actor.object.getObjectByName('handR');if(!hand)continue;const food=new T.Mesh(new T.SphereGeometry(.050,8,6),new T.MeshStandardMaterial({color:actor.item.asset==='C20'?'#c99b55':'#f3d6a0',roughness:1}));hand.add(food);food.position.set(0,.035,0);food.visible=false;actor.food=food;}
+ const p=new T.Vector3(),q=new T.Vector3(),forward=new T.Vector3(),matrix=new T.Matrix4(),frustum=new T.Frustum(),sphere=new T.Sphere();
+ function update(dt,time,state){
+  lightTimer-=dt;scene.updateMatrixWorld();state.camera.updateMatrixWorld();frustum.setFromProjectionMatrix(matrix.multiplyMatrices(state.camera.projectionMatrix,state.camera.matrixWorldInverse));
+  for(const actor of actors){
+   const {root,object,item}=actor;root.getWorldPosition(p);const d=Math.hypot(p.x-state.camera.position.x,p.z-state.camera.position.z);sphere.center.copy(p).add(new T.Vector3(0,1,0));sphere.radius=item.asset.startsWith('V')?4:2;
+   const visible=item.asset==='C01'||d<range&&frustum.intersectsSphere(sphere);object.visible=visible;
+   let speed=actor.lastPosition?p.distanceTo(actor.lastPosition)/Math.max(dt,.001):0;
+   actor.lastPosition??=p.clone();actor.lastPosition.copy(p);actor.pending+=dt;
+   if(!visible)continue;
+   object.traverse(o=>{if(o.isMesh){o.castShadow=d<24;if(o.morphTargetDictionary?.KneelingRobe!==undefined){const n=o.morphTargetDictionary.KneelingRobe;o.morphTargetInfluences[n]=T.MathUtils.damp(o.morphTargetInfluences[n]||0,actor.clip==='SitPicnic'?1:0,18,dt);}}});
+   if(item.asset==='V01'){
+    actor.mixer.setTime(state.vehicleDistance/(Math.PI*2*.455)*32/24);
+   }else if(item.asset==='V03'){
+    switchClip(actor,state.vehicleSpeed>.08?'HorseWalk':'HorseIdle');actor.actions.get(actor.clip)?.setEffectiveTimeScale(Math.max(.4,state.vehicleSpeed/1.8));
+    actor.mixer.update(state.paused?0:actor.pending);
+   }else{
+    if(state.paused)speed=0;let clip=chooseActorClip(item,{speed,running:item.asset==='C01'&&state.running,talking:state.chat===item.instance||state.chat&&item.asset==='C01',held:actor.held,task:root.userData.task||''});if(speed<.12&&actor.heldTypes.includes('P06')&&item.behavior?.kind!=='picnic'&&!state.chat)clip='Drink';
+    switchClip(actor,clip);actor.actions.get(actor.clip)?.setEffectiveTimeScale(clipSpeed(clip,speed));
+    if(d<22||actor.pending>.08)actor.mixer.update(state.paused&&!(state.chat===item.instance||state.chat&&item.asset==='C01')?0:actor.pending);else continue;
+   }
+   if(item.asset.startsWith('C'))relaxArms(actor,dt);
+   if(state.chat===item.instance&&item.asset!=='C01'){const head=object.getObjectByName('head');if(head){const targetYaw=Math.atan2(p.x-state.player.x,p.z-state.player.z),front=new T.Vector3(0,0,-1).applyQuaternion(root.getWorldQuaternion(new T.Quaternion())),baseYaw=Math.atan2(-front.x,-front.z),delta=Math.atan2(Math.sin(targetYaw-baseYaw),Math.cos(targetYaw-baseYaw));head.quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),T.MathUtils.clamp(delta,-.65,.65)));}}
+   if(actor.food)actor.food.visible=['Eat','SitPicnic','SellFood'].includes(actor.clip);
+   actor.pending=0;
+  }
+  scene.updateMatrixWorld();
+  for(const attachment of attachments){if(attachment.item.asset.startsWith('L')){const prop=groups.get(attachment.item.instance),parent=prop.parent,h=assets[attachment.item.asset].dimensions[1]*prop.userData.model.scale.y;attachment.hand.getWorldPosition(p);p.y+=.025-h;prop.position.copy(parent.worldToLocal(p));const owner=groups.get(attachment.item.heldBy);prop.quaternion.copy(parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(owner.getWorldQuaternion(new T.Quaternion())));prop.updateWorldMatrix(false,true);continue;}if(!['P12','P16'].includes(attachment.item.asset))continue;const owner=groups.get(attachment.item.heldBy),actor=owner.userData.actor,left=actor.object.getObjectByName('handL'),right=actor.object.getObjectByName('handR'),prop=groups.get(attachment.item.instance);if(!left||!right)continue;left.getWorldPosition(p);right.getWorldPosition(q);const worldQ=new T.Quaternion();if(attachment.item.asset==='P12'){const axis=p.clone().sub(q).normalize();worldQ.setFromUnitVectors(new T.Vector3(1,0,0),axis);p.add(q).multiplyScalar(.5);}else{const carried=layout.instances.find(i=>i.heldBy===attachment.item.heldBy&&['L03','L09','L10','L11'].includes(i.asset));const tip=carried?groups.get(carried.instance).localToWorld(new T.Vector3(0,carried.asset==='L09'?.03:carried.asset==='L03'?assets.L03.dimensions[1]*.4:.06,carried.asset==='L09'?.28:0)):p;const up=tip.clone().sub(q).normalize();if(carried){const targetHeight=q.distanceTo(tip)+.18;prop.userData.model.scale.y=targetHeight/assets.P16.dimensions[1];}worldQ.setFromUnitVectors(new T.Vector3(0,1,0),up);p.copy(q).addScaledVector(up,-.18);}const parent=prop.parent;prop.position.copy(parent.worldToLocal(p));prop.quaternion.copy(parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(worldQ));prop.updateWorldMatrix(false,true);}
+  for(const b of batchMeshes){
+   if(!b.dynamic){const centre=b.mesh.boundingSphere?.center;b.mesh.visible=state.overview||!centre||Math.hypot(centre.x-state.camera.position.x,centre.z-state.camera.position.z)<range+b.mesh.boundingSphere.radius;continue;}
+   let n=0;for(const e of b.list){let visible=true;for(let parent=e.mesh;parent&&parent!==scene;parent=parent.parent)if(!parent.visible){visible=false;break;}if(!visible)continue;if(!e.mesh.geometry.boundingSphere)e.mesh.geometry.computeBoundingSphere();sphere.copy(e.mesh.geometry.boundingSphere).applyMatrix4(e.mesh.matrixWorld);if(!frustum.intersectsSphere(sphere))continue;b.mesh.setMatrixAt(n++,e.mesh.matrixWorld);}b.mesh.count=n;b.mesh.instanceMatrix.needsUpdate=true;
+  }
+  const horse=groups.get('V03-001'),lift=horse.position.y;
+  for(let n=0;n<2;n++){const s=n?1:-1;stretch(shafts[n],new T.Vector3(s*.30,.59,-2.55),new T.Vector3(s*.30,.80+lift,-2.90));const driver=groups.get('C15-001')?.userData.actor,palm=driver?.object.getObjectByName(n?'handL':'handR');const hand=palm?palm.localToWorld(new T.Vector3(0,.045,0)):wagon.localToWorld(new T.Vector3(s*.20,1.18,-.65));const start=wagon.worldToLocal(hand);stretch(reins[n],start,new T.Vector3(s*.18,1.33+lift,-3.80));}
+  for(let n=0;n<cuffs.length;n++){
+   const a=groups.get(dragonParts[n+1].instance),b=groups.get(dragonParts[n+2].instance);
+   a.getWorldPosition(p);b.getWorldPosition(q);const dir=q.clone().sub(p).normalize();
+   cuffs[n].position.copy(p).add(q).multiplyScalar(.5);cuffs[n].position.y+=.6;
+   cuffs[n].quaternion.setFromUnitVectors(new T.Vector3(0,0,1),dir);
+  }
+  if(dragonParts.length&&neckFrame++%4===0){
+   const head=groups.get(dragonParts[0].instance),body=groups.get(dragonParts[1].instance);
+   const start=head.localToWorld(new T.Vector3(0,.025,.28)),end=body.localToWorld(new T.Vector3(.011,.584,-1.348));
+   const direction=end.clone().sub(start);direction.y=0;direction.normalize();
+   const path=new T.CubicBezierCurve3(start,start.clone().add(new T.Vector3(0,-.58,0)),end.clone().addScaledVector(direction,-.58),end);
+   neck.geometry.dispose();neck.geometry=new T.TubeGeometry(path,28,1,12,false);
+   const attr=neck.geometry.attributes.position;for(let n=0;n<=28;n++){const t=n/28,c=path.getPointAt(t),r=.235+.225*t;for(let j=0;j<=12;j++){const index=n*13+j,v=new T.Vector3().fromBufferAttribute(attr,index).sub(c).multiplyScalar(r).add(c);attr.setXYZ(index,v.x,v.y,v.z);}}neck.geometry.computeVertexNormals();
+
+  }
+  if(lightTimer<=0){glowPositions.sort((a,b)=>Math.hypot(a[0]-state.camera.position.x,a[2]-state.camera.position.z)-Math.hypot(b[0]-state.camera.position.x,b[2]-state.camera.position.z));const chosen=[];for(const p of glowPositions){if(chosen.every(q=>Math.hypot(p[0]-q[0],p[2]-q[2])>7))chosen.push(p);if(chosen.length===lights.length)break;}for(let i=0;i<lights.length;i++){lights[i].visible=!!chosen[i];if(chosen[i])lights[i].position.fromArray(chosen[i]).add(new T.Vector3(0,.4,0));}lightTimer=.7;}
+  environment.update(time,state);road.update?.(time);
+  document.body.dataset.animationClip=actors.find(a=>a.item.asset==='C01')?.clip||'';
+  document.body.dataset.animatedActors=actors.filter(a=>a.object.visible).length;
+ }
+ return {update,prototypes,actors,assets,attachments,batches:batchMeshes,environment};
+}
+
+async function buildRoad(scene,layout){
+ const map=new T.TextureLoader().load('./environment/road-albedo.png');map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(.4,.4);map.anisotropy=4;
+ const geo=new T.BufferGeometry(),positions=[],uv=[],seen=new Set();
+ for(const r of layout.roads){const x0=Math.min(r.a[0],r.b[0])-r.width/2,x1=Math.max(r.a[0],r.b[0])+r.width/2,z0=Math.min(r.a[1],r.b[1])-r.width/2,z1=Math.max(r.a[1],r.b[1])+r.width/2;
+  for(let x=Math.ceil(x0);x<x1;x++)for(let z=Math.ceil(z0);z<z1;z++){
+   if(z>-10&&z<10)continue;const key=x+','+z;if(seen.has(key))continue;seen.add(key);
+   for(const [dx,dz] of [[0,0],[0,1],[1,1],[0,0],[1,1],[1,0]]){positions.push(x+dx,.016,z+dz);uv.push(x+dx,z+dz);}
+  }
+ }
+ geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();
+ // Short stone wedges join the bridge's first tread to street level.
+ for(const bridge of layout.bridges)for(const side of [-1,1]){
+  const p=[],u=[],w=2.17;for(let n=0;n<5;n++){const z0=side*(11+n*.25),z1=side*(11+(n+1)*.25),h0=bridgeHeight(layout,bridge.x,z0)+.012,h1=bridgeHeight(layout,bridge.x,z1)+.012;
+   const corners=[[-w,h0,z0],[w,h0,z0],[w,h1,z1],[-w,h1,z1]];for(const k of (side>0?[0,2,1,0,3,2]:[0,1,2,0,2,3])){const c=corners[k];p.push(bridge.x+c[0],c[1],c[2]);u.push(bridge.x+c[0],c[2]);}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.computeVertexNormals();const m=new T.Mesh(g,new T.MeshStandardMaterial({map,roughness:.95,side:T.DoubleSide,color:'#b6a58a'}));scene.add(m);
+ }
+ const mat=new T.MeshStandardMaterial({map,color:'#b6a58a',roughness:.95});const mesh=new T.Mesh(geo,mat);mesh.receiveShadow=true;scene.add(mesh);return mesh;
+}
+
+async function buildEnvironment(scene,layout,device){
+ const earth=new T.MeshStandardMaterial({color:'#263e2b',roughness:1});
+ for(const [lo,hi] of [[layout.bounds.z[0],-9],[9,layout.bounds.z[1]]]){const m=new T.Mesh(new T.BoxGeometry(154,.3,hi-lo),earth);m.position.set(0,-.17,(lo+hi)/2);m.receiveShadow=true;scene.add(m);}
+ const waterMaterial=new T.MeshStandardMaterial({color:'#183d48',roughness:.22,metalness:.65});
+ const water=new T.Mesh(new T.PlaneGeometry(260,18,100,14),waterMaterial);water.rotation.x=-Math.PI/2;water.position.y=-.7;scene.add(water);
+ let waterShader;waterMaterial.onBeforeCompile=shader=>{shader.uniforms.nightTime={value:0};shader.vertexShader='uniform float nightTime;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.z+=sin(position.x*1.6+nightTime*.8)*.023+cos(position.y*2.4+nightTime*.55)*.018;');waterShader=shader;};
+ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),grass=await loader.loadAsync('./environment/grass-tuft.glb'),scatter=await fetch('./environment/grass-scatter.json?v=20261025-40').then(r=>r.json());
+ let source;grass.scene.updateMatrixWorld(true);grass.scene.traverse(o=>{if(o.isMesh)source=o;});const geometry=source.geometry.clone().applyMatrix4(source.matrixWorld),grassMat=new T.MeshStandardMaterial({color:'#4b6841',roughness:1,side:T.DoubleSide});
+ let grassShader;grassMat.onBeforeCompile=shader=>{shader.uniforms.nightTime={value:0};shader.vertexShader='uniform float nightTime;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=sin(nightTime*1.1+instanceMatrix[3].x*.4+instanceMatrix[3].z*.3)*position.y*.16;');grassShader=shader;};
+ const cells=new Map();for(const v of scatter){const key=Math.floor(v[0]/12)+','+Math.floor(v[2]/12);if(!cells.has(key))cells.set(key,[]);cells.get(key).push(v);}
+ const tufts=[],dummy=new T.Object3D();for(const list of cells.values()){const count=device==='iphone'?Math.ceil(list.length*.65):list.length,m=new T.InstancedMesh(geometry,grassMat,count);for(let i=0;i<count;i++){const v=list[Math.floor(i*list.length/count)];dummy.position.fromArray(v);dummy.rotation.y=i*2.3999;dummy.scale.setScalar(.7+(i%7)*.10);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);}m.computeBoundingSphere();scene.add(m);tufts.push(m);}
+ const textureLoader=new T.TextureLoader();const backdrops=[];const skyTexture=textureLoader.load('./environment/linan-night-sky.png');skyTexture.colorSpace=T.SRGBColorSpace;const dome=new T.Mesh(new T.SphereGeometry(245,48,24),new T.MeshBasicMaterial({map:skyTexture,side:T.BackSide,fog:false,depthWrite:false,depthTest:false}));dome.renderOrder=-100;scene.add(dome);
+ for(const [side,pos,yaw] of [['north',[0,23,-115],0],['south',[0,23,115],Math.PI],['east',[120,23,0],-Math.PI/2],['west',[-120,23,0],Math.PI/2]]){
+  const texture=textureLoader.load('./environment/city-'+side+'-night.png');texture.colorSpace=T.SRGBColorSpace;
+  const mesh=new T.Mesh(new T.PlaneGeometry(260,64),new T.MeshBasicMaterial({map:texture,color:'#8499ab',fog:false}));mesh.position.fromArray(pos);mesh.rotation.y=yaw;scene.add(mesh);backdrops.push(mesh);
+ }
+ // Broken warm streaks reflect the riverside lights without a costly planar render pass.
+ const streakGeometry=new T.PlaneGeometry(1,1),streakMat=new T.MeshBasicMaterial({color:'#eca959',transparent:true,opacity:.24,blending:T.AdditiveBlending,depthWrite:false});
+ const reflections=new T.InstancedMesh(streakGeometry,streakMat,480);reflections.frustumCulled=false;scene.add(reflections);const matrix=new T.Matrix4();
+ function update(time,state){
+  dome.position.copy(state.camera.position);
+  if(waterShader)waterShader.uniforms.nightTime.value=time;if(grassShader)grassShader.uniforms.nightTime.value=time;
+  for(const mesh of tufts){const p=mesh.boundingSphere.center;mesh.visible=state.overview||Math.hypot(p.x-state.camera.position.x,p.z-state.camera.position.z)<(device==='iphone'?32:52);}
+  for(let i=0;i<480;i++){const x=-74+(i%30)*5.0,z=-8.3+Math.floor(i/30)*1.05;dummy.position.set(x+Math.sin(time*.5+i)*.25,-.64,z);dummy.rotation.set(-Math.PI/2,0,0);dummy.scale.set(.18+Math.sin(i*4.21)**2*.65,.04+Math.sin(time+i)**2*.09,1);dummy.updateMatrix();reflections.setMatrixAt(i,dummy.matrix);}reflections.instanceMatrix.needsUpdate=true;
+ }
+ return {update,water,tufts,backdrops,scatterCount:scatter.length};
+}

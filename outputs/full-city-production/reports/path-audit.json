@@ -1,0 +1,31 @@
+{
+  "dynamicFixedIntersections": [],
+  "bridgeTests": [
+    {
+      "x": -44,
+      "max80mmHeightDelta": 0.052369594713677414
+    },
+    {
+      "x": 0,
+      "max80mmHeightDelta": 0.052369594713677414
+    },
+    {
+      "x": 44,
+      "max80mmHeightDelta": 0.052369594713677414
+    }
+  ],
+  "carriageYieldTrials": [
+    {
+      "side": -0.1,
+      "end": -45.609999999999964,
+      "stoppedFrames": 0,
+      "distance": 47.2000000000001
+    },
+    {
+      "side": 0.1,
+      "end": -42.390000000000036,
+      "stoppedFrames": 0,
+      "distance": 47.2000000000001
+    }
+  ]
+}

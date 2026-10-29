@@ -1,0 +1,1326 @@
+[
+  {
+    "id": "B01",
+    "bytes": 1205040,
+    "before": 3411132,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B01-lantern-shop.glb"
+  },
+  {
+    "id": "B02",
+    "bytes": 1860500,
+    "before": 5399680,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B02-tea-house.glb"
+  },
+  {
+    "id": "B03",
+    "bytes": 1092444,
+    "before": 3018088,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B03-accessory-shop.glb"
+  },
+  {
+    "id": "B04",
+    "bytes": 1504340,
+    "before": 4205904,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B04-timber-house.glb"
+  },
+  {
+    "id": "B05",
+    "bytes": 1081072,
+    "before": 3116372,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B05-alley-house.glb"
+  },
+  {
+    "id": "B06",
+    "bytes": 1018628,
+    "before": 3082064,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B06-roof-stall.glb"
+  },
+  {
+    "id": "B07",
+    "bytes": 956692,
+    "before": 2902724,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B07-awning-stall.glb"
+  },
+  {
+    "id": "B08",
+    "bytes": 1172100,
+    "before": 3560268,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B08-music-stage.glb"
+  },
+  {
+    "id": "B09",
+    "bytes": 1050964,
+    "before": 3246776,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B09-market-gate.glb"
+  },
+  {
+    "id": "B10",
+    "bytes": 1531408,
+    "before": 4289552,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B10-city-gate.glb"
+  },
+  {
+    "id": "B11",
+    "bytes": 1937604,
+    "before": 6287108,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B11-pagoda.glb"
+  },
+  {
+    "id": "B12",
+    "bytes": 1234432,
+    "before": 3763332,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B12-riverside-pavilion.glb"
+  },
+  {
+    "id": "B13",
+    "bytes": 1031548,
+    "before": 3216720,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/B13-stone-bridge.glb"
+  },
+  {
+    "id": "E01",
+    "bytes": 393896,
+    "before": 1693784,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/E01-stone-road.glb"
+  },
+  {
+    "id": "E02",
+    "bytes": 602228,
+    "before": 2389772,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/E02-curb.glb"
+  },
+  {
+    "id": "E03",
+    "bytes": 616080,
+    "before": 2571896,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/E03-stone-steps.glb"
+  },
+  {
+    "id": "E04",
+    "bytes": 922352,
+    "before": 3236044,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/E04-embankment.glb"
+  },
+  {
+    "id": "E05",
+    "bytes": 662424,
+    "before": 2467088,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/E05-wood-railing.glb"
+  },
+  {
+    "id": "E06",
+    "bytes": 593056,
+    "before": 2297316,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/E06-stone-railing.glb"
+  },
+  {
+    "id": "E07",
+    "bytes": 714208,
+    "before": 2744432,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/E07-plaster-wall.glb"
+  },
+  {
+    "id": "E08",
+    "bytes": 720828,
+    "before": 2401984,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/E08-lattice-wall.glb"
+  },
+  {
+    "id": "E09",
+    "bytes": 796720,
+    "before": 2616688,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/E09-tile-roof.glb"
+  },
+  {
+    "id": "E10",
+    "bytes": 760580,
+    "before": 2543332,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/E10-shop-awning.glb"
+  },
+  {
+    "id": "E11",
+    "bytes": 701664,
+    "before": 2489464,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/E11-wood-pier.glb"
+  },
+  {
+    "id": "L01",
+    "bytes": 771868,
+    "before": 2488996,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/L01-round-lantern.glb"
+  },
+  {
+    "id": "L02",
+    "bytes": 554660,
+    "before": 2017088,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/L02-square-lantern.glb"
+  },
+  {
+    "id": "L03",
+    "bytes": 1126936,
+    "before": 3448544,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/L03-fish-lantern.glb"
+  },
+  {
+    "id": "L04",
+    "bytes": 850132,
+    "before": 2643040,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/L04-rabbit-lantern.glb"
+  },
+  {
+    "id": "L05",
+    "bytes": 707712,
+    "before": 2120688,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/L05-lotus-lantern.glb"
+  },
+  {
+    "id": "L06",
+    "bytes": 899764,
+    "before": 3287944,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/L06-star-lantern.glb"
+  },
+  {
+    "id": "L07",
+    "bytes": 951844,
+    "before": 3296164,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/L07-hex-lantern.glb"
+  },
+  {
+    "id": "L08",
+    "bytes": 318940,
+    "before": 1037424,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/L08-sky-lantern.glb"
+  },
+  {
+    "id": "L09",
+    "bytes": 1100840,
+    "before": 4026496,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/L09-dragon-head.glb"
+  },
+  {
+    "id": "L10",
+    "bytes": 690352,
+    "before": 2183420,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/L10-dragon-body.glb"
+  },
+  {
+    "id": "L11",
+    "bytes": 719484,
+    "before": 2414996,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/L11-dragon-tail.glb"
+  },
+  {
+    "id": "N01",
+    "bytes": 2271956,
+    "before": 6586280,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/N01-willow.glb"
+  },
+  {
+    "id": "N02",
+    "bytes": 1772972,
+    "before": 5077176,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/N02-street-tree.glb"
+  },
+  {
+    "id": "N03",
+    "bytes": 1541372,
+    "before": 4405996,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/N03-blossom-tree.glb"
+  },
+  {
+    "id": "N04",
+    "bytes": 832080,
+    "before": 2692404,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/N04-potted-shrub.glb"
+  },
+  {
+    "id": "N05",
+    "bytes": 645608,
+    "before": 2272028,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/N05-vine.glb"
+  },
+  {
+    "id": "P01",
+    "bytes": 635676,
+    "before": 2175092,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P01-craft-table.glb"
+  },
+  {
+    "id": "P02",
+    "bytes": 631356,
+    "before": 2668152,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P02-display-rack.glb"
+  },
+  {
+    "id": "P03",
+    "bytes": 850692,
+    "before": 2582080,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P03-bamboo-frame.glb"
+  },
+  {
+    "id": "P04",
+    "bytes": 638320,
+    "before": 1904300,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P04-tool-basket.glb"
+  },
+  {
+    "id": "P05",
+    "bytes": 456836,
+    "before": 2065636,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P05-tea-pot.glb"
+  },
+  {
+    "id": "P06",
+    "bytes": 249664,
+    "before": 886432,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P06-tea-cup.glb"
+  },
+  {
+    "id": "P07",
+    "bytes": 592708,
+    "before": 2456984,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P07-ceramic-jar.glb"
+  },
+  {
+    "id": "P08",
+    "bytes": 870980,
+    "before": 3146564,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P08-woven-basket.glb"
+  },
+  {
+    "id": "P09",
+    "bytes": 655224,
+    "before": 2058580,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P09-wood-crate.glb"
+  },
+  {
+    "id": "P10",
+    "bytes": 685484,
+    "before": 2606932,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P10-wood-bench.glb"
+  },
+  {
+    "id": "P11",
+    "bytes": 974848,
+    "before": 3677084,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/models-repaired/P11-festival-drum.glb"
+  },
+  {
+    "id": "P12",
+    "bytes": 555064,
+    "before": 1988784,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P12-bamboo-flute.glb"
+  },
+  {
+    "id": "P13",
+    "bytes": 611732,
+    "before": 2288652,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P13-round-fan.glb"
+  },
+  {
+    "id": "P14",
+    "bytes": 568688,
+    "before": 2102696,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P14-flower-hairpin.glb"
+  },
+  {
+    "id": "P15",
+    "bytes": 671904,
+    "before": 2437228,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P15-shop-banner.glb"
+  },
+  {
+    "id": "P16",
+    "bytes": 535388,
+    "before": 1949420,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P16-dragon-pole.glb"
+  },
+  {
+    "id": "P17",
+    "bytes": 793960,
+    "before": 2993240,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P17-market-tray.glb"
+  },
+  {
+    "id": "S01",
+    "bytes": 1192856,
+    "before": 3374928,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/S01-stocked-lantern-stall.glb"
+  },
+  {
+    "id": "S02",
+    "bytes": 850692,
+    "before": 3122752,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/S02-stocked-riceball-stall.glb"
+  },
+  {
+    "id": "S03",
+    "bytes": 1009208,
+    "before": 2945148,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/S03-stocked-bun-stall.glb"
+  },
+  {
+    "id": "S04",
+    "bytes": 1040828,
+    "before": 3080388,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/S04-stocked-flatbread-stall.glb"
+  },
+  {
+    "id": "S05",
+    "bytes": 1090384,
+    "before": 3664732,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/S05-stocked-confection-stall.glb"
+  },
+  {
+    "id": "S06",
+    "bytes": 964544,
+    "before": 3237216,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/S06-stocked-tea-stall.glb"
+  },
+  {
+    "id": "V01",
+    "bytes": 1320528,
+    "before": 5080052,
+    "removedGuideChannels": 0,
+    "skins": [
+      3
+    ],
+    "clips": [
+      "V01_WheelRoll"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/models/V01-carriage-animated.glb"
+  },
+  {
+    "id": "V02",
+    "bytes": 968972,
+    "before": 3426160,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/V02-cart-wheel.glb"
+  },
+  {
+    "id": "V03",
+    "bytes": 959512,
+    "before": 3688884,
+    "removedGuideChannels": 0,
+    "skins": [
+      16
+    ],
+    "clips": [
+      "V03_HorseIdle",
+      "V03_HorseWalk"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/models/V03-horse-animated.glb"
+  },
+  {
+    "id": "V04",
+    "bytes": 1052668,
+    "before": 3334320,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/V04-painted-boat.glb"
+  },
+  {
+    "id": "V05",
+    "bytes": 657968,
+    "before": 2297488,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/V05-small-boat.glb"
+  },
+  {
+    "id": "P18",
+    "bytes": 714616,
+    "before": 2823136,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/P18-woven-ground-mat.glb"
+  },
+  {
+    "id": "Q01",
+    "bytes": 295096,
+    "before": 1205928,
+    "removedGuideChannels": 0,
+    "skins": [],
+    "clips": [],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/asset-audit/mobile/Q01-quest-exclamation.glb"
+  },
+  {
+    "id": "C01",
+    "bytes": 1203700,
+    "before": 7034248,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C01_CarryWalk",
+      "C01_Chat",
+      "C01_Craft",
+      "C01_DragonDance",
+      "C01_Drink",
+      "C01_Drive",
+      "C01_Drum",
+      "C01_Eat",
+      "C01_HoldLantern",
+      "C01_Idle",
+      "C01_PlayFlute",
+      "C01_PourTea",
+      "C01_ReleaseLotus",
+      "C01_Run",
+      "C01_SellFood",
+      "C01_SitPicnic",
+      "C01_StageDance",
+      "C01_Walk",
+      "C01_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C01-hero.glb"
+  },
+  {
+    "id": "C02",
+    "bytes": 1255212,
+    "before": 7924040,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C02_CarryWalk",
+      "C02_Chat",
+      "C02_Craft",
+      "C02_DragonDance",
+      "C02_Drink",
+      "C02_Drive",
+      "C02_Drum",
+      "C02_Eat",
+      "C02_HoldLantern",
+      "C02_Idle",
+      "C02_PlayFlute",
+      "C02_PourTea",
+      "C02_ReleaseLotus",
+      "C02_Run",
+      "C02_SellFood",
+      "C02_SitPicnic",
+      "C02_StageDance",
+      "C02_Walk",
+      "C02_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C02-lantern-artisan.glb"
+  },
+  {
+    "id": "C03",
+    "bytes": 1268032,
+    "before": 7814040,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C03_CarryWalk",
+      "C03_Chat",
+      "C03_Craft",
+      "C03_DragonDance",
+      "C03_Drink",
+      "C03_Drive",
+      "C03_Drum",
+      "C03_Eat",
+      "C03_HoldLantern",
+      "C03_Idle",
+      "C03_PlayFlute",
+      "C03_PourTea",
+      "C03_ReleaseLotus",
+      "C03_Run",
+      "C03_SellFood",
+      "C03_SitPicnic",
+      "C03_StageDance",
+      "C03_Walk",
+      "C03_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C03-tea-vendor.glb"
+  },
+  {
+    "id": "C04",
+    "bytes": 1217856,
+    "before": 6792276,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C04_CarryWalk",
+      "C04_Chat",
+      "C04_Craft",
+      "C04_DragonDance",
+      "C04_Drink",
+      "C04_Drive",
+      "C04_Drum",
+      "C04_Eat",
+      "C04_HoldLantern",
+      "C04_Idle",
+      "C04_PlayFlute",
+      "C04_PourTea",
+      "C04_ReleaseLotus",
+      "C04_Run",
+      "C04_SellFood",
+      "C04_SitPicnic",
+      "C04_StageDance",
+      "C04_Walk",
+      "C04_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C04-accessory-vendor.glb"
+  },
+  {
+    "id": "C05",
+    "bytes": 1384144,
+    "before": 8238368,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C05_CarryWalk",
+      "C05_Chat",
+      "C05_Craft",
+      "C05_DragonDance",
+      "C05_Drink",
+      "C05_Drive",
+      "C05_Drum",
+      "C05_Eat",
+      "C05_HoldLantern",
+      "C05_Idle",
+      "C05_PlayFlute",
+      "C05_PourTea",
+      "C05_ReleaseLotus",
+      "C05_Run",
+      "C05_SellFood",
+      "C05_SitPicnic",
+      "C05_StageDance",
+      "C05_Walk",
+      "C05_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C05-boy.glb"
+  },
+  {
+    "id": "C06",
+    "bytes": 1355444,
+    "before": 7667584,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C06_CarryWalk",
+      "C06_Chat",
+      "C06_Craft",
+      "C06_DragonDance",
+      "C06_Drink",
+      "C06_Drive",
+      "C06_Drum",
+      "C06_Eat",
+      "C06_HoldLantern",
+      "C06_Idle",
+      "C06_PlayFlute",
+      "C06_PourTea",
+      "C06_ReleaseLotus",
+      "C06_Run",
+      "C06_SellFood",
+      "C06_SitPicnic",
+      "C06_StageDance",
+      "C06_Walk",
+      "C06_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C06-girl.glb"
+  },
+  {
+    "id": "C07",
+    "bytes": 1321004,
+    "before": 7444936,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C07_CarryWalk",
+      "C07_Chat",
+      "C07_Craft",
+      "C07_DragonDance",
+      "C07_Drink",
+      "C07_Drive",
+      "C07_Drum",
+      "C07_Eat",
+      "C07_HoldLantern",
+      "C07_Idle",
+      "C07_PlayFlute",
+      "C07_PourTea",
+      "C07_ReleaseLotus",
+      "C07_Run",
+      "C07_SellFood",
+      "C07_SitPicnic",
+      "C07_StageDance",
+      "C07_Walk",
+      "C07_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C07-green-woman.glb"
+  },
+  {
+    "id": "C08",
+    "bytes": 1408660,
+    "before": 8176856,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C08_CarryWalk",
+      "C08_Chat",
+      "C08_Craft",
+      "C08_DragonDance",
+      "C08_Drink",
+      "C08_Drive",
+      "C08_Drum",
+      "C08_Eat",
+      "C08_HoldLantern",
+      "C08_Idle",
+      "C08_PlayFlute",
+      "C08_PourTea",
+      "C08_ReleaseLotus",
+      "C08_Run",
+      "C08_SellFood",
+      "C08_SitPicnic",
+      "C08_StageDance",
+      "C08_Walk",
+      "C08_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C08-lavender-woman.glb"
+  },
+  {
+    "id": "C09",
+    "bytes": 1418752,
+    "before": 8034876,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C09_CarryWalk",
+      "C09_Chat",
+      "C09_Craft",
+      "C09_DragonDance",
+      "C09_Drink",
+      "C09_Drive",
+      "C09_Drum",
+      "C09_Eat",
+      "C09_HoldLantern",
+      "C09_Idle",
+      "C09_PlayFlute",
+      "C09_PourTea",
+      "C09_ReleaseLotus",
+      "C09_Run",
+      "C09_SellFood",
+      "C09_SitPicnic",
+      "C09_StageDance",
+      "C09_Walk",
+      "C09_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C09-pink-woman.glb"
+  },
+  {
+    "id": "C10",
+    "bytes": 1266868,
+    "before": 7398452,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C10_CarryWalk",
+      "C10_Chat",
+      "C10_Craft",
+      "C10_DragonDance",
+      "C10_Drink",
+      "C10_Drive",
+      "C10_Drum",
+      "C10_Eat",
+      "C10_HoldLantern",
+      "C10_Idle",
+      "C10_PlayFlute",
+      "C10_PourTea",
+      "C10_ReleaseLotus",
+      "C10_Run",
+      "C10_SellFood",
+      "C10_SitPicnic",
+      "C10_StageDance",
+      "C10_Walk",
+      "C10_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C10-town-man.glb"
+  },
+  {
+    "id": "C11",
+    "bytes": 1328044,
+    "before": 8022724,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C11_CarryWalk",
+      "C11_Chat",
+      "C11_Craft",
+      "C11_DragonDance",
+      "C11_Drink",
+      "C11_Drive",
+      "C11_Drum",
+      "C11_Eat",
+      "C11_HoldLantern",
+      "C11_Idle",
+      "C11_PlayFlute",
+      "C11_PourTea",
+      "C11_ReleaseLotus",
+      "C11_Run",
+      "C11_SellFood",
+      "C11_SitPicnic",
+      "C11_StageDance",
+      "C11_Walk",
+      "C11_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C11-town-elder.glb"
+  },
+  {
+    "id": "C12",
+    "bytes": 1335640,
+    "before": 7839784,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C12_CarryWalk",
+      "C12_Chat",
+      "C12_Craft",
+      "C12_DragonDance",
+      "C12_Drink",
+      "C12_Drive",
+      "C12_Drum",
+      "C12_Eat",
+      "C12_HoldLantern",
+      "C12_Idle",
+      "C12_PlayFlute",
+      "C12_PourTea",
+      "C12_ReleaseLotus",
+      "C12_Run",
+      "C12_SellFood",
+      "C12_SitPicnic",
+      "C12_StageDance",
+      "C12_Walk",
+      "C12_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C12-dragon-dancer.glb"
+  },
+  {
+    "id": "C13",
+    "bytes": 1315656,
+    "before": 7544992,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C13_CarryWalk",
+      "C13_Chat",
+      "C13_Craft",
+      "C13_DragonDance",
+      "C13_Drink",
+      "C13_Drive",
+      "C13_Drum",
+      "C13_Eat",
+      "C13_HoldLantern",
+      "C13_Idle",
+      "C13_PlayFlute",
+      "C13_PourTea",
+      "C13_ReleaseLotus",
+      "C13_Run",
+      "C13_SellFood",
+      "C13_SitPicnic",
+      "C13_StageDance",
+      "C13_Walk",
+      "C13_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C13-drummer.glb"
+  },
+  {
+    "id": "C14",
+    "bytes": 1309812,
+    "before": 7565936,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C14_CarryWalk",
+      "C14_Chat",
+      "C14_Craft",
+      "C14_DragonDance",
+      "C14_Drink",
+      "C14_Drive",
+      "C14_Drum",
+      "C14_Eat",
+      "C14_HoldLantern",
+      "C14_Idle",
+      "C14_PlayFlute",
+      "C14_PourTea",
+      "C14_ReleaseLotus",
+      "C14_Run",
+      "C14_SellFood",
+      "C14_SitPicnic",
+      "C14_StageDance",
+      "C14_Walk",
+      "C14_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C14-flutist.glb"
+  },
+  {
+    "id": "C15",
+    "bytes": 1356936,
+    "before": 7897692,
+    "removedGuideChannels": 1200,
+    "skins": [
+      26,
+      26,
+      26
+    ],
+    "clips": [
+      "C15_CarryWalk",
+      "C15_Chat",
+      "C15_Craft",
+      "C15_DragonDance",
+      "C15_Drink",
+      "C15_Drive",
+      "C15_Drum",
+      "C15_Eat",
+      "C15_HoldLantern",
+      "C15_Idle",
+      "C15_Idle.001",
+      "C15_PlayFlute",
+      "C15_PourTea",
+      "C15_ReleaseLotus",
+      "C15_Run",
+      "C15_SellFood",
+      "C15_SitPicnic",
+      "C15_StageDance",
+      "C15_Walk",
+      "C15_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v3/C15-coachman.glb"
+  },
+  {
+    "id": "C16",
+    "bytes": 1372704,
+    "before": 8013444,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C16_CarryWalk",
+      "C16_Chat",
+      "C16_Craft",
+      "C16_DragonDance",
+      "C16_Drink",
+      "C16_Drive",
+      "C16_Drum",
+      "C16_Eat",
+      "C16_HoldLantern",
+      "C16_Idle",
+      "C16_PlayFlute",
+      "C16_PourTea",
+      "C16_ReleaseLotus",
+      "C16_Run",
+      "C16_SellFood",
+      "C16_SitPicnic",
+      "C16_StageDance",
+      "C16_Walk",
+      "C16_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C16-distant-person.glb"
+  },
+  {
+    "id": "C17",
+    "bytes": 1396864,
+    "before": 8301060,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C17_CarryWalk",
+      "C17_Chat",
+      "C17_Craft",
+      "C17_DragonDance",
+      "C17_Drink",
+      "C17_Drive",
+      "C17_Drum",
+      "C17_Eat",
+      "C17_HoldLantern",
+      "C17_Idle",
+      "C17_PlayFlute",
+      "C17_PourTea",
+      "C17_ReleaseLotus",
+      "C17_Run",
+      "C17_SellFood",
+      "C17_SitPicnic",
+      "C17_StageDance",
+      "C17_Walk",
+      "C17_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C17-lantern-stall-vendor.glb"
+  },
+  {
+    "id": "C18",
+    "bytes": 1341740,
+    "before": 8081148,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C18_CarryWalk",
+      "C18_Chat",
+      "C18_Craft",
+      "C18_DragonDance",
+      "C18_Drink",
+      "C18_Drive",
+      "C18_Drum",
+      "C18_Eat",
+      "C18_HoldLantern",
+      "C18_Idle",
+      "C18_PlayFlute",
+      "C18_PourTea",
+      "C18_ReleaseLotus",
+      "C18_Run",
+      "C18_SellFood",
+      "C18_SitPicnic",
+      "C18_StageDance",
+      "C18_Walk",
+      "C18_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C18-riceball-vendor.glb"
+  },
+  {
+    "id": "C19",
+    "bytes": 1376608,
+    "before": 8218744,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C19_CarryWalk",
+      "C19_Chat",
+      "C19_Craft",
+      "C19_DragonDance",
+      "C19_Drink",
+      "C19_Drive",
+      "C19_Drum",
+      "C19_Eat",
+      "C19_HoldLantern",
+      "C19_Idle",
+      "C19_PlayFlute",
+      "C19_PourTea",
+      "C19_ReleaseLotus",
+      "C19_Run",
+      "C19_SellFood",
+      "C19_SitPicnic",
+      "C19_StageDance",
+      "C19_Walk",
+      "C19_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C19-bun-vendor.glb"
+  },
+  {
+    "id": "C20",
+    "bytes": 1302928,
+    "before": 7779008,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C20_CarryWalk",
+      "C20_Chat",
+      "C20_Craft",
+      "C20_DragonDance",
+      "C20_Drink",
+      "C20_Drive",
+      "C20_Drum",
+      "C20_Eat",
+      "C20_HoldLantern",
+      "C20_Idle",
+      "C20_PlayFlute",
+      "C20_PourTea",
+      "C20_ReleaseLotus",
+      "C20_Run",
+      "C20_SellFood",
+      "C20_SitPicnic",
+      "C20_StageDance",
+      "C20_Walk",
+      "C20_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C20-flatbread-vendor.glb"
+  },
+  {
+    "id": "C21",
+    "bytes": 1365896,
+    "before": 7781632,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C21_CarryWalk",
+      "C21_Chat",
+      "C21_Craft",
+      "C21_DragonDance",
+      "C21_Drink",
+      "C21_Drive",
+      "C21_Drum",
+      "C21_Eat",
+      "C21_HoldLantern",
+      "C21_Idle",
+      "C21_PlayFlute",
+      "C21_PourTea",
+      "C21_ReleaseLotus",
+      "C21_Run",
+      "C21_SellFood",
+      "C21_SitPicnic",
+      "C21_StageDance",
+      "C21_Walk",
+      "C21_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C21-confection-vendor.glb"
+  },
+  {
+    "id": "C22",
+    "bytes": 1321940,
+    "before": 7660068,
+    "removedGuideChannels": 1140,
+    "skins": [
+      26
+    ],
+    "clips": [
+      "C22_CarryWalk",
+      "C22_Chat",
+      "C22_Craft",
+      "C22_DragonDance",
+      "C22_Drink",
+      "C22_Drive",
+      "C22_Drum",
+      "C22_Eat",
+      "C22_HoldLantern",
+      "C22_Idle",
+      "C22_PlayFlute",
+      "C22_PourTea",
+      "C22_ReleaseLotus",
+      "C22_Run",
+      "C22_SellFood",
+      "C22_SitPicnic",
+      "C22_StageDance",
+      "C22_Walk",
+      "C22_Watch"
+    ],
+    "source": "/Users/anguschen/Documents/Codex/2026-10-23/https-messenger-abeto-co-https-messenger/outputs/full-city-production/rigged-natural-v2/C22-tea-stall-vendor.glb"
+  }
+]

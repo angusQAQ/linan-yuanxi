@@ -1,0 +1,19 @@
+{
+  "V01": {
+    "bones": 3,
+    "wheelRadius": 0.455,
+    "axleBlenderY": -0.7021828889846802,
+    "clips": [
+      "V01_WheelRoll"
+    ]
+  },
+  "V03": {
+    "bones": 16,
+    "wheelRadius": null,
+    "axleBlenderY": null,
+    "clips": [
+      "V03_HorseIdle",
+      "V03_HorseWalk"
+    ]
+  }
+}

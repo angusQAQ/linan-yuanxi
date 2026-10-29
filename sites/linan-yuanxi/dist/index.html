@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102b35"><meta name="description" content="隨辛棄疾漫遊南宋臨安的元夕燈市，在花燈、車馬與笑語之間，拾起十二則市井見聞。">
+  <title>元夕・臨安｜一夜魚龍舞</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='10' width='40' height='44' rx='18' fill='%23d48135'/%3E%3Cpath d='M32 1v9m0 44v9M14 22h36M14 42h36' stroke='%23f5d9a0' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<main id="game" aria-label="元夕臨安遊戲世界"><canvas id="world" aria-label="臨安元夕三維場景"></canvas></main>
+<div id="loading"><div class="loading-lantern"><i></i></div><h1>點亮臨安燈火</h1><p id="loading-text">備好花燈，等待春風。</p><div class="load-track"><span id="load-progress"></span></div></div>
+<section id="title-screen" class="hidden" aria-label="遊戲首頁">
+  <div class="title-vignette"></div><div class="title-copy"><p class="eyebrow">南宋・上元之夜</p><h1>元夕<span>・</span>臨安</h1><p class="title-poem">一 夜 魚 龍 舞</p><div class="title-rule"><span>◆</span></div><p class="intro">循著燈火，走進一首詞。<br>隨辛棄疾漫遊臨安，聽見市井的聲音。</p><button id="begin" class="paper-button primary">步入臨安 <span>→</span></button><button id="continue" class="paper-button hidden">繼續漫遊</button><button id="title-help" class="text-button">遊玩方式</button><p class="title-foot">單人漫遊 · 十二則元夕見聞</p></div><div class="title-bottom"><span>東風夜放花千樹</span><span>臨安意境縮景</span></div>
+</section>
+<section id="hud" class="hidden" aria-label="遊戲介面">
+  <div class="location"><span class="small-lantern" aria-hidden="true"></span><div><span id="location-name">入城燈市</span><small id="location-sub">元夕・初夜</small></div></div>
+  <nav class="top-tools" aria-label="遊戲選單"><button id="map-open" class="icon-button" title="夜遊圖" aria-label="開啟夜遊圖"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg></button><button id="journal-open" class="icon-button" title="見聞冊" aria-label="開啟見聞冊"><svg viewBox="0 0 24 24"><path d="M12 5C9 2 5 3 2 4v16c3-1 7-2 10 1 3-3 7-2 10-1V4c-3-1-7-2-10 1zm0 0v16"/></svg></button><button id="settings-open" class="icon-button" title="設定" aria-label="開啟設定"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 4 4 1v7l-4 1-1 5H9l-1-5-4-1V8l4-1z"/><circle cx="12" cy="12" r="3"/></svg></button></nav>
+  <div class="progress-chip"><span class="gold-dot"></span><span id="count-label">見聞 0 / 12</span></div>
+  <div id="region-arrival" class="hidden"><small>行至</small><strong></strong><p></p></div>
+  <div id="npc-label" class="hidden"></div>
+  <div id="walk-target" class="hidden">循著燈火前行 <button id="cancel-path" aria-label="停止尋路">×</button></div>
+  <div id="interact-wrap" class="hidden"><span id="interact-title"></span><button id="interact" class="paper-button"><kbd>E</kbd> 駐足觀察</button></div>
+  <div id="desktop-hint">W A S D 漫遊 <b>·</b> 拖曳畫面轉向 <b>·</b> M 夜遊圖</div>
+  <div id="joystick" aria-label="移動搖桿"><div id="stick"></div></div>
+  <button id="mobile-look" class="hidden" aria-label="調整視角">拖曳右側調整視角</button>
+</section>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="dialogue" class="hidden" role="dialog" aria-label="人物見聞"><div class="dialogue-rule"></div><div class="dialogue-top"><span id="speaker"></span><small id="dialogue-step"></small><button id="dialogue-close" class="close" aria-label="結束觀察">×</button></div><p id="dialogue-text"></p><div class="dialogue-bottom"><span id="dialogue-meta"></span><button id="dialogue-next" class="paper-button compact">繼續聆聽 →</button></div></div>
+<div id="modal-backdrop" class="hidden">
+ <section id="journal-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="元夕見聞冊"><header><div><small>燈火之間，皆是人間。</small><h2>元夕見聞 <em>記</em></h2></div><button class="close modal-close" aria-label="關閉見聞冊">×</button></header><div class="journal-body"><aside><button data-tab="notes" class="journal-tab active">市井見聞</button><button data-tab="poem" class="journal-tab">青玉案・元夕</button><p id="journal-count"></p><div class="journal-seal">臨安<br>夜遊</div></aside><div id="notes-view"><div id="note-list"></div><article id="note-detail"></article></div><article id="poem-view" class="hidden"></article></div><footer><span>一城燈火，一夜見聞。</span><button class="paper-button compact modal-close">返回漫遊</button></footer></section>
+ <section id="map-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="臨安夜遊圖"><header><div><small>六處風物，十二則見聞。</small><h2>臨安夜遊圖</h2></div><button class="close modal-close" aria-label="關閉夜遊圖">×</button></header><div class="map-body"><canvas id="map-canvas" width="900" height="700" aria-label="臨安六區地圖"></canvas><div id="map-list"></div></div><footer><span>臨安意境縮景・非歷史測繪圖</span><button class="paper-button compact modal-close">返回漫遊</button></footer></section>
+ <section id="settings-modal" class="modal small hidden" role="dialog" aria-modal="true" aria-label="遊戲設定"><header><h2>漫遊設定</h2><button class="close modal-close" aria-label="關閉設定">×</button></header><div class="settings-body"><label>夜遊聲音<button id="sound-toggle" class="setting-toggle">開啟</button></label><label>畫面品質<select id="quality"><option value="high">細緻</option><option value="low">流暢</option></select></label><label>動態效果<button id="motion-toggle" class="setting-toggle">開啟</button></label><div class="setting-divider"></div><h3>遊玩方式</h3><p>使用 W、A、S、D 或方向鍵移動。拖曳畫面調整視角，滾動滑鼠滾輪調整遠近。點選地面也可尋路前往。</p><p>靠近人物或風物後，按 E 或輕觸「駐足觀察」。按 M 開啟夜遊圖，按 J 翻閱見聞冊，按 Esc 返回。</p><p class="touch-note">手機：拖動左側搖桿移動，拖曳畫面右側調整視角。</p><button id="home-return" class="paper-button compact">返回首頁</button><p class="subtle">見聞會自動儲存在此瀏覽器。人物、對白與路線依詞意創作。</p></div></section>
+ <section id="ending-modal" class="modal small hidden" role="dialog" aria-modal="true" aria-label="元夕見聞完成"><header><h2>一夜燈火，盡入詞中。</h2><button class="close modal-close" aria-label="關閉">×</button></header><div class="ending-body"><div class="ending-seal">元夕</div><p>十二則見聞已收齊。<br>繁華與寂靜，都留在今夜。</p><blockquote>驀然迴首，那人卻在、<br>燈火闌珊處。</blockquote><button id="ending-poem" class="paper-button">翻閱青玉案</button><button class="text-button modal-close">留在城中漫遊</button></div></section>
+</div>
+<div id="fatal" class="hidden" role="alert"><h2>暫時無法點亮臨安</h2><p>請使用支援 WebGL 的瀏覽器，並開啟硬體加速後重新載入。</p><button onclick="location.reload()" class="paper-button">重新載入</button></div>
+<script type="module" src="game.js"></script>
+</body></html>

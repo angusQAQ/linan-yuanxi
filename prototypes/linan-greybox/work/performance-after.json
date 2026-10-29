@@ -1,0 +1,26 @@
+{
+  "viewport": [
+    1280,
+    720
+  ],
+  "labelsOn": {
+    "cpuMs": "3.1",
+    "dpr": "1.5",
+    "drawCalls": "42",
+    "dynamicBatches": "23",
+    "dynamicParts": "4765",
+    "fps": "60",
+    "p95Ms": "7.5",
+    "triangles": "654300"
+  },
+  "labelsOff": {
+    "cpuMs": "3.2",
+    "dpr": "1.5",
+    "drawCalls": "39",
+    "dynamicBatches": "23",
+    "dynamicParts": "4765",
+    "fps": "60",
+    "p95Ms": "4.5",
+    "triangles": "311004"
+  }
+}

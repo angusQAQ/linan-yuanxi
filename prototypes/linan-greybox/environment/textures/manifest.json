@@ -1,0 +1,30 @@
+{
+  "generator": "ChatGPT imagegen",
+  "seamless360": false,
+  "files": [
+    {
+      "file": "city-north-night.png",
+      "direction": "north",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "city-south-night.png",
+      "direction": "south",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "city-east-night.png",
+      "direction": "east",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "city-west-night.png",
+      "direction": "west",
+      "width": 2172,
+      "height": 724
+    }
+  ]
+}

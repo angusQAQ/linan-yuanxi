@@ -1,0 +1,53 @@
+{
+  "stars": 4600,
+  "skyCoverage": "Full 360-degree sphere, upper hemisphere including zenith",
+  "additionalHighLanterns": 48,
+  "stageFacing": "South toward the audience",
+  "platformContacts": [
+    {
+      "instance": "C13-001",
+      "platformY": 1.310694694519043,
+      "position": [
+        -5,
+        1.322694694519043,
+        -53.5
+      ]
+    },
+    {
+      "instance": "C14-001",
+      "platformY": 1.3128753900527954,
+      "position": [
+        5,
+        1.3248753900527954,
+        -53.5
+      ]
+    },
+    {
+      "instance": "C08-001",
+      "platformY": 1.3053903579711914,
+      "position": [
+        -1.8,
+        1.3173903579711914,
+        -53.5
+      ]
+    },
+    {
+      "instance": "C09-001",
+      "platformY": 1.3057405948638916,
+      "position": [
+        1.8,
+        1.3177405948638916,
+        -53.5
+      ]
+    },
+    {
+      "instance": "P11-001",
+      "platformY": 1.324241280555725,
+      "position": [
+        -5,
+        1.336241280555725,
+        -52.35
+      ]
+    }
+  ]
+}

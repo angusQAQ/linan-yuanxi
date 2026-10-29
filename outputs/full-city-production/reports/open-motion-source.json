@@ -1,0 +1,140 @@
+{
+  "actions": [
+    {
+      "name": "air_jump",
+      "frames": [
+        1.0,
+        10.0
+      ]
+    },
+    {
+      "name": "air_jump_anticipation",
+      "frames": [
+        1.0,
+        8.0
+      ]
+    },
+    {
+      "name": "air_land",
+      "frames": [
+        1.0,
+        37.0
+      ]
+    },
+    {
+      "name": "dash",
+      "frames": [
+        1.0,
+        21.0
+      ]
+    },
+    {
+      "name": "fight_idle",
+      "frames": [
+        1.0,
+        45.0
+      ]
+    },
+    {
+      "name": "fight_kick",
+      "frames": [
+        1.0,
+        37.0
+      ]
+    },
+    {
+      "name": "fight_punch",
+      "frames": [
+        1.0,
+        15.0
+      ]
+    },
+    {
+      "name": "idle",
+      "frames": [
+        1.0,
+        41.0
+      ]
+    },
+    {
+      "name": "idle_to_fight",
+      "frames": [
+        1.0,
+        15.0
+      ]
+    },
+    {
+      "name": "jump_full",
+      "frames": [
+        1.0,
+        37.0
+      ]
+    },
+    {
+      "name": "run",
+      "frames": [
+        1.0,
+        19.0
+      ]
+    },
+    {
+      "name": "walk",
+      "frames": [
+        1.0,
+        31.0
+      ]
+    }
+  ],
+  "rigs": [
+    {
+      "name": "root",
+      "bones": [
+        "pelvis",
+        "thigh.l",
+        "calf.l",
+        "foot.l",
+        "ball.l",
+        "thigh.r",
+        "calf.r",
+        "foot.r",
+        "ball.r",
+        "spine_01",
+        "spine_02",
+        "neck_01",
+        "head",
+        "clavicle.r",
+        "upperarm.r",
+        "lowerarm.r",
+        "hand.r",
+        "thumb_01.r",
+        "thumb_02.r",
+        "thumb_03.r",
+        "ring_01.r",
+        "ring_02.r",
+        "ring_03.r",
+        "middle_01.r",
+        "middle_02.r",
+        "middle_03.r",
+        "index_01.r",
+        "index_02.r",
+        "index_03.r",
+        "clavicle.l",
+        "upperarm.l",
+        "lowerarm.l",
+        "hand.l",
+        "thumb_01.l",
+        "thumb_02.l",
+        "thumb_03.l",
+        "ring_01.l",
+        "ring_02.l",
+        "ring_03.l",
+        "middle_01.l",
+        "middle_02.l",
+        "middle_03.l",
+        "index_01.l",
+        "index_02.l",
+        "index_03.l"
+      ]
+    }
+  ]
+}
