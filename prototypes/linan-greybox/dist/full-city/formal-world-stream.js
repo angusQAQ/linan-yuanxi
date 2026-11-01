@@ -1,3 +1,4 @@
+import {createDragonJoints} from './dragon-joints.js?v=20261101-46-final';
 import {stoneRoadMaterial} from './stone-road.js?v=20261101-45';
 import * as T from 'three';
 import {GLTFLoader} from './GLTFLoader.js';
@@ -123,11 +124,10 @@ export async function buildFormalWorld({scene,layout,groups,renderer,device,onPr
  function connector(r){const mesh=new T.Mesh(new T.CylinderGeometry(r,r,1,6),supportMaterial);wagon.add(mesh);return mesh;}
  for(let i=0;i<2;i++){shafts.push(connector(.025));reins.push(connector(.014));}
  function stretch(o,a,b){const d=b.clone().sub(a);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());o.scale.set(1,d.length(),1);}
- // Cloth overlap sleeves cover generated dragon end profiles throughout articulation.
- const dragonParts=layout.instances.filter(i=>i.assembly).sort((a,b)=>a.assembly.index-b.assembly.index),cuffs=[];
- const cloth=new T.MeshStandardMaterial({color:'#a62d13',roughness:.9});
- for(let n=0;n<6;n++){const sleeve=new T.Mesh(new T.SphereGeometry(.46,12,8),cloth);sleeve.scale.set(1,1,.48);scene.add(sleeve);cuffs.push(sleeve);}
- const neck=new T.Mesh(new T.BufferGeometry(),new T.MeshStandardMaterial({color:'#edb45d',emissive:'#d77e28',emissiveIntensity:.35,roughness:.9}));scene.add(neck);let neckFrame=0;
+ // Match the source L10 cloth, and loft between embedded mating sockets.
+ const dragonParts=layout.instances.filter(i=>i.assembly).sort((a,b)=>a.assembly.index-b.assembly.index);
+ const dragonTexture=await new T.TextureLoader(manager).loadAsync('./environment/dragon-cloth-v46.png');dragonTexture.colorSpace=T.SRGBColorSpace;dragonTexture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ const dragonJoints=createDragonJoints({scene,parts:dragonParts,groups,texture:dragonTexture});
  const lights=Array.from({length:isPhone?3:5},()=>{const l=new T.PointLight('#ffb15c',20,11,2);scene.add(l);return l;});
  const glowPositions=layout.instances.filter(i=>['L01','L02'].includes(i.asset)&&!i.heldBy&&!i.motion).map(i=>i.position);
  let lightTimer=0;
@@ -200,22 +200,7 @@ export async function buildFormalWorld({scene,layout,groups,renderer,device,onPr
   }
   const horse=groups.get('V03-001'),lift=horse.position.y;
   for(let n=0;n<2;n++){const s=n?1:-1;stretch(shafts[n],new T.Vector3(s*.30,.59,-2.55),new T.Vector3(s*.30,.80+lift,-2.90));const driver=groups.get('C15-001')?.userData.actor,palm=driver?.object.getObjectByName(n?'handL':'handR');const hand=palm?palm.localToWorld(new T.Vector3(0,.045,0)):wagon.localToWorld(new T.Vector3(s*.20,1.18,-.65));const start=wagon.worldToLocal(hand);stretch(reins[n],start,new T.Vector3(s*.18,1.33+lift,-3.80));}
-  const dragonVisible=mounted.has(dragonParts[0]?.instance)&&mounted.has(dragonParts[1]?.instance);neck.visible=dragonVisible;for(const cuff of cuffs)cuff.visible=dragonVisible;for(const o of [...shafts,...reins])o.visible=mounted.has('V01-001');
-  for(let n=0;n<cuffs.length&&dragonVisible;n++){
-   const a=groups.get(dragonParts[n+1].instance),b=groups.get(dragonParts[n+2].instance);
-   a.getWorldPosition(p);b.getWorldPosition(q);const dir=q.clone().sub(p).normalize();
-   cuffs[n].position.copy(p).add(q).multiplyScalar(.5);cuffs[n].position.y+=.6;
-   cuffs[n].quaternion.setFromUnitVectors(new T.Vector3(0,0,1),dir);
-  }
-  if(dragonVisible&&neckFrame++%4===0){
-   const head=groups.get(dragonParts[0].instance),body=groups.get(dragonParts[1].instance);
-   const start=head.localToWorld(new T.Vector3(0,.025,.28)),end=body.localToWorld(new T.Vector3(.011,.584,-1.348));
-   const direction=end.clone().sub(start);direction.y=0;direction.normalize();
-   const path=new T.CubicBezierCurve3(start,start.clone().add(new T.Vector3(0,-.58,0)),end.clone().addScaledVector(direction,-.58),end);
-   neck.geometry.dispose();neck.geometry=new T.TubeGeometry(path,28,1,12,false);
-   const attr=neck.geometry.attributes.position;for(let n=0;n<=28;n++){const t=n/28,c=path.getPointAt(t),r=.235+.225*t;for(let j=0;j<=12;j++){const index=n*13+j,v=new T.Vector3().fromBufferAttribute(attr,index).sub(c).multiplyScalar(r).add(c);attr.setXYZ(index,v.x,v.y,v.z);}}neck.geometry.computeVertexNormals();
-
-  }
+  dragonJoints.update(mounted);for(const o of [...shafts,...reins])o.visible=mounted.has('V01-001');
   if(lightTimer<=0){glowPositions.sort((a,b)=>Math.hypot(a[0]-state.camera.position.x,a[2]-state.camera.position.z)-Math.hypot(b[0]-state.camera.position.x,b[2]-state.camera.position.z));const chosen=[];for(const p of glowPositions){if(chosen.every(q=>Math.hypot(p[0]-q[0],p[2]-q[2])>7))chosen.push(p);if(chosen.length===lights.length)break;}for(let i=0;i<lights.length;i++){lights[i].visible=!!chosen[i];if(chosen[i])lights[i].position.fromArray(chosen[i]).add(new T.Vector3(0,.4,0));}lightTimer=.7;}
   faceFill.position.copy(state.camera.position).add(new T.Vector3(0,.12,0));environment.update(time,state);road.update?.(time);
   document.body.dataset.animationClip=actors.find(a=>a.item.asset==='C01')?.clip||'';

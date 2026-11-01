@@ -1,0 +1,12 @@
+{
+  "seconds": 120,
+  "poseSamples": 481,
+  "links": 7,
+  "triangles": 3840,
+  "vertices": 2175,
+  "geometryBuffersReused": true,
+  "finitePositionsAndNormals": true,
+  "minTriangleArea": 0.0005426918887600091,
+  "maxSocketErrorMetres": 0.000001216026046618771,
+  "streamingVisibilityPass": true
+}
