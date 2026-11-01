@@ -6,6 +6,19 @@ export function segmentGap(ax,az,bx,bz,x,z){
 }
 export function personClear(from,to,player,radius){return segmentGap(...from,...to,player.x,player.z)>=radius+playerRadius+.025;}
 export function playerClear(x,z,people){return people.every(p=>Math.hypot(x-p.x,z-p.z)>=playerRadius+p.radius+.025);}
+// A party crossing in single file needs continuous space between its members.
+// Bystanders step out before becoming trapped between two companions.
+export function giveGroupRoom(state,positions,dt,valid){
+ const nearest=positions.map(([x,z])=>({x,z,d:Math.hypot(state.x-x,state.z-z)})).sort((a,b)=>a.d-b.d)[0];
+ if(!nearest||nearest.d>1.65)return false;
+ const dx=state.x-nearest.x,dz=state.z-nearest.z,angle=Math.atan2(dz,dx);
+ for(const direction of [angle,angle+.55,angle-.55,angle+1.05,angle-1.05,0,Math.PI/2,Math.PI,-Math.PI/2]){
+  const vx=Math.cos(direction),vz=Math.sin(direction),x=state.x+vx*dt*1.8,z=state.z+vz*dt*1.8;
+  if(!valid(x,z)||positions.some(p=>Math.hypot(x-p[0],z-p[1])<Math.min(nearest.d,.99)-.001))continue;
+  state.x=x;state.z=z;state.yaw=Math.atan2(-vx,-vz);state.moving=true;state.path=null;state.cursor=0;return true;
+ }
+ return false;
+}
 // Predict closest approach using intended player movement, even when a contact guard has stopped it.
 export function sidestep(state,player,radius,dt,valid,seed=0){
  const vx=player.vx||0,vz=player.vz||0,speed=Math.hypot(vx,vz);if(speed<.15)return false;

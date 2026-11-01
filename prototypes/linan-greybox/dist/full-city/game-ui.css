@@ -115,3 +115,17 @@ body.map-mode #game-hud,body.map-mode #touch-controls,body.map-mode #quest-marke
 #city-map-overlay{position:fixed;inset:0;z-index:32;pointer-events:none}#city-map-overlay header{position:absolute;top:max(18px,env(safe-area-inset-top));left:25px;right:25px;height:72px;padding:15px 25px;display:flex;align-items:center;gap:30px;color:#e9d7af}#city-map-overlay h1{font-size:35px;font-weight:500;margin:0}#city-map-overlay .paper-close{position:absolute;right:0;top:15px;pointer-events:auto}#map-place-labels{position:absolute;inset:0}.map-place{position:absolute;transform:translate(-50%,-50%);font-size:19px;background:#ede0bfdd;color:#3a3023;padding:4px 12px;white-space:nowrap}.map-view-footer{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;color:#f3e1b9;max-width:92vw;pointer-events:auto}.map-view-footer p{font-size:21px;margin:0 0 12px}.map-view-footer button{font-size:23px;padding:14px 30px;background:url('./ui/button.png') center/100% 100% no-repeat;border:0;color:#30291c;white-space:nowrap}body.map-mode #toast{z-index:35}
 @media(max-width:650px){#city-map-overlay header{left:9px;right:12px;padding:5px 15px;height:52px;top:max(8px,env(safe-area-inset-top));gap:15px}#city-map-overlay h1{font-size:27px}.map-place{font-size:14px;padding:3px 7px}.map-view-footer{bottom:14px}.map-view-footer p{font-size:17px}.map-view-footer button{font-size:19px;padding:12px 24px}}
 #map-player-pin,#map-goal-pin{position:absolute;transform:translate(-50%,-50%);font:26px LinAnKai,serif;text-shadow:0 1px 2px #26332b;z-index:2}#map-player-pin{color:#fff7db}#map-goal-pin{color:#ffce65}#map-player-pin{margin-top:11px}
+
+/* The fourth title action reuses the approved transparent paper button. */
+.title-hit.hit-review{top:66.8%;left:9.8%;width:18.9%;height:6.8%}
+.title-hit.hit-settings{top:75%;left:9.8%;width:18.9%;height:6.8%}
+body[data-device="desktop"][data-playing="true"]:not(.ui-pointer),body[data-device="desktop"][data-playing="true"]:not(.ui-pointer) *{cursor:none!important}
+body.moon-observation #story-dialog{top:auto;bottom:2vh;max-height:46vh;padding:14px 26px;margin:0 auto;overflow:auto}
+body.moon-observation #story-dialog::backdrop{background:transparent;backdrop-filter:none}
+@media(orientation:portrait){#title-stage .title-hit,#title-stage #start-button.title-hit{display:none!important}#mobile-title-menu{top:12vh}body.moon-observation #story-dialog{max-height:46vh;padding:14px 26px}}
+
+body.moon-observation #story-dialog blockquote{font-size:28px;line-height:1.4;margin:2px 0 10px}
+body.moon-observation #story-dialog #story-translation{font-size:20px;line-height:1.6;margin:6px 0 10px}
+body.moon-observation #story-dialog .study-source{font-size:12px;margin:6px 0}
+body.moon-observation #story-dialog .story-actions{margin-top:10px}
+body.moon-observation #story-dialog button{font-size:20px;padding:8px 18px}

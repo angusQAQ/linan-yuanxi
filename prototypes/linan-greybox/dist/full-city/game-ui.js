@@ -1,9 +1,9 @@
-import {controlsFor} from './device-copy.js?v=20261025-40';
+import {controlsFor} from './device-copy.js?v=20261101-45';
 import {clone as cloneSkinned} from './utils/SkeletonUtils.js';
-import {studies} from './learning.js?v=20261025-40';
+import {studies} from './learning.js?v=20261101-45';
 
 const $=id=>document.getElementById(id),JOURNAL_KEY='linan-full-city-journal-v1'+(new URLSearchParams(location.search).has('qa')?'-qa':'');
-export function bindGameUI({THREE:T,renderer,formal,layout,start,resume,save,goHome,getState,showMap,captureScene,releaseLook,resumeLook}){
+export function bindGameUI({THREE:T,renderer,formal,layout,start,resume,save,goHome,getState,showMap,captureScene,releaseLook,resumeLook,review}){
  const device=document.body.dataset.device,copy=controlsFor(device);$('settings-instructions-copy').textContent=[copy.move,copy.look,copy.interact,copy.menus].join('\n');$('settings-instructions-title').textContent=copy.name+' 操作說明';if(device!=='desktop'){for(const k of document.querySelectorAll('.hud-buttons kbd'))k.hidden=true;$('book-button').setAttribute('aria-label','開啟主線行程');$('map-hud-button').setAttribute('aria-label','開啟地圖');$('book-button').title='主線行程';$('map-hud-button').title='臨安地圖';}
  let entries=[];try{entries=JSON.parse(localStorage.getItem(JOURNAL_KEY))||[];}catch{}
  let category='people',selected=null,titleRenderer=null,titleScene,titleCamera,titleTime=0,titleActors=[],titleBoats=[],sky=[];
@@ -15,7 +15,7 @@ export function bindGameUI({THREE:T,renderer,formal,layout,start,resume,save,goH
  }
  function capturePerson(item,name,text){
   const id='person-'+item.instance;if(entries.some(e=>e.id===id))return;
-  entries.push({id,name:item.role||name,translation:text||'燈市相逢，聽見一段市井故事。',location:layout.zones.find(z=>z.id===item.zone)?.name||'臨安城',kind:'people',image:captureScene?.()||''});persist();
+  entries.push({id,name:item.displayName||item.role||name,translation:text||'燈市相逢，聽見一段市井故事。',location:layout.zones.find(z=>z.id===item.zone)?.name||'臨安城',kind:'people',image:captureScene?.()||''});persist();
  }
  function renderJournal(){
   const state=getState(),count=state.records.size+(state.alleyDiscovered?1:0);$('journal-progress').textContent=`已記錄 ${count}／6`;
@@ -36,13 +36,14 @@ export function bindGameUI({THREE:T,renderer,formal,layout,start,resume,save,goH
  }
  function openJournal(){releaseLook?.();renderJournal();$('journal-dialog').showModal();}
  async function newGame(){entries=[];persist();await start();}
+ for(const id of ['menu-review','mobile-review'])$(id).onclick=()=>review();
  $('start-button').onclick=newGame;$('continue-button').onclick=async()=>{if(!await resume())notify('尚無遊歷紀錄，請先開始遊戲。');};
  $('mobile-start').onclick=newGame;$('mobile-continue').onclick=async()=>{if(!await resume())notify('尚無遊歷紀錄，請先開始遊戲。');};
  function openSettings(){releaseLook?.();const playing=document.body.dataset.playing==='true';$('settings-map').hidden=$('settings-resume').hidden=!playing;$('settings-title').textContent=playing?'暫停選單':'設定';if(!$('settings-dialog').open)$('settings-dialog').showModal();}
  function closeSettings(){$('settings-dialog').close();if(document.body.dataset.playing==='true')resumeLook?.();}
  for(const id of ['settings-button','menu-settings','mobile-settings'])$(id).onclick=openSettings;
  for(const id of ['journal-button'])$(id).onclick=openJournal;
- $('journal-close').onclick=$('journal-return').onclick=()=>$('journal-dialog').close();
+ $('journal-close').onclick=$('journal-return').onclick=()=>{$('journal-dialog').close();if(document.body.dataset.playing==='true')resumeLook?.();};
  for(const b of document.querySelectorAll('[data-journal-category]'))b.onclick=()=>{category=b.dataset.journalCategory;selected=null;renderJournal();};
  $('settings-close').onclick=$('settings-resume').onclick=closeSettings;$('settings-home').onclick=()=>{$('settings-dialog').close();goHome();};
  $('settings-map').onclick=()=>{$('settings-dialog').close();showMap();};

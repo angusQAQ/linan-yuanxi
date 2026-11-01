@@ -1,33 +1,35 @@
-import {controlsFor} from './device-copy.js?v=20261025-40';
-import {steerYaw,pathHeading} from './camera-steering.js?v=20261025-40';
-import {createCityMap} from './city-map.js?v=20261025-40';
-import {bindQuestUI,currentGoal} from './quest-ui.js?v=20261025-40';
-import {createRouteGuide} from './route-guide.js?v=20261025-40';
-import {showLoading,hideLoading,failLoading} from './loading-screen.js?v=20261025-40';
+import {stepPartyCrossing,advanceBridgeTransit} from './party-crossing.js?v=20261101-45';
+import {createBridgeFlow,distributedStops,pedestrianBandClear,pedestrianStepClear,bridgeAt} from './crowd-routing.js?v=20261101-45';
+import {controlsFor} from './device-copy.js?v=20261101-45';
+import {steerYaw,pathHeading} from './camera-steering.js?v=20261101-45';
+import {createCityMap} from './city-map.js?v=20261101-45';
+import {bindQuestUI,currentGoal} from './quest-ui.js?v=20261101-45';
+import {createRouteGuide} from './route-guide.js?v=20261101-45';
+import {showLoading,hideLoading,failLoading} from './loading-screen.js?v=20261101-45';
 import * as THREE from 'three';
-import {convoyCorridor,convoyReserved,yieldToConvoy,createCrowdGrid,closestCorridor} from './traffic-evasion.js?v=20261025-40';
-import {buildFormalWorld} from './formal-world-stream.js?v=20261025-40';
-import {bindGameUI} from './game-ui.js?v=20261025-40';
-import {planFollowCamera,keepCameraClear,angleDelta} from './follow-camera.js?v=20261025-40';
-import {chooseDevice,bindTouchControls} from './touch-controls.js?v=20261025-40';
-const device=chooseDevice({override:new URLSearchParams(location.search).get('device'),touch:window.navigator.maxTouchPoints>0,width:innerWidth,height:innerHeight,agent:window.navigator.userAgent+' '+window.navigator.platform});document.body.dataset.device=device;const copy=controlsFor(device);document.body.dataset.build='20261025-40';
-import {sizeOf,colliderFor,walkable,bridgeHeight} from './spatial.js?v=20261025-40';
-import {observationIds,recordObservation,endingCheck,activeObservation} from './story.js?v=20261025-40';
-import {dragonPose,facing} from './dragon.js?v=20261025-40';
-import {fishDancePose,stageDancePose,parkPlayPose} from './performances.js?v=20261025-40';
-import {maidenStops,createMaidenNavigator,createMaidenState,maidenPositions,stepMaidens} from './maidens.js?v=20261025-40';
-import {studies,nextRemark,educationSource,cantoneseRecording} from './learning.js?v=20261025-40';
-import {conversationTurn,canConverse} from './conversations.js?v=20261025-40';
-import {createDynamicBatches} from './dynamic-batches.js?v=20261025-40';
-import {observationTarget} from './quest-targets.js?v=20261025-40';
-import {playerRadius,npcRadius,playerClear,personClear,sidestep} from './avoidance.js?v=20261025-40';
-import {endingSample,shotPose} from './cinematic.js?v=20261025-40';
-import {boatPose} from './boats.js?v=20261025-40';
-import {speeds,cityStops,createNavigator,carriagePose,carriageContains,carriageSwept,pedestrianBlocked,stepTraffic,stepWalker} from './navigation.js?v=20261025-40';
+import {convoyCorridor,convoyReserved,yieldToConvoy,createCrowdGrid,closestCorridor} from './traffic-evasion.js?v=20261101-45';
+import {buildFormalWorld} from './formal-world-stream.js?v=20261101-45';
+import {bindGameUI} from './game-ui.js?v=20261101-45';
+import {planFollowCamera,keepCameraClear,angleDelta} from './follow-camera.js?v=20261101-45';
+import {chooseDevice,bindTouchControls} from './touch-controls.js?v=20261101-45';
+const device=chooseDevice({override:new URLSearchParams(location.search).get('device'),touch:window.navigator.maxTouchPoints>0,width:innerWidth,height:innerHeight,agent:window.navigator.userAgent+' '+window.navigator.platform});document.body.dataset.device=device;const copy=controlsFor(device);document.body.dataset.build='20261101-45';
+import {sizeOf,colliderFor,walkable,bridgeHeight} from './spatial.js?v=20261101-45';
+import {observationIds,recordObservation,endingCheck,activeObservation} from './story.js?v=20261101-45';
+import {dragonPose,facing} from './dragon.js?v=20261101-45';
+import {fishDancePose,stageDancePose,parkPlayPose} from './performances.js?v=20261101-45';
+import {maidenStops,createMaidenNavigator,createMaidenState,maidenPositions,stepMaidens} from './maidens.js?v=20261101-45';
+import {studies,nextRemark,educationSource,cantoneseRecording} from './learning.js?v=20261101-45';
+import {conversationTurn,canConverse} from './conversations.js?v=20261101-45';
+import {createDynamicBatches} from './dynamic-batches.js?v=20261101-45';
+import {observationTarget} from './quest-targets.js?v=20261101-45';
+import {playerRadius,npcRadius,playerClear,personClear,sidestep,giveGroupRoom} from './avoidance.js?v=20261101-45';
+import {endingSample,shotPose} from './cinematic.js?v=20261101-45';
+import {boatPose} from './boats.js?v=20261101-45';
+import {speeds,cityStops,createNavigator,carriagePose,carriageContains,carriageSwept,pedestrianBlocked,stepTraffic,stepWalker} from './navigation.js?v=20261101-45';
 
 const $=id=>document.getElementById(id);
-const layout=await fetch('./layout.json?v=20261025-40').then(r=>{if(!r.ok)throw new Error('無法載入擺位資料');return r.json()});
-layout.bridgeProfile=await fetch('./environment/bridge-walk-profile.json?v=20261025-40').then(r=>r.json());
+const layout=await fetch('./layout.json?v=20261101-45').then(r=>{if(!r.ok)throw new Error('無法載入擺位資料');return r.json()});
+layout.bridgeProfile=await fetch('./environment/bridge-walk-profile.json?v=20261101-45').then(r=>r.json());
 const catalog=new Map(layout.catalog.map(a=>[a.id,a]));
 const instances=new Map(layout.instances.map(a=>[a.instance,a]));
 const cityMap=createCityMap(layout);
@@ -216,8 +218,11 @@ for(const [low,high] of [[layout.bounds.z[0],layout.river.z[0]],[layout.river.z[
 shape(infrastructure,'box',[cityCenterX,-.73,0],[cityWidth+100,.12,18],palette.water,null);
 for(const surface of layout.surfaces.filter(s=>s.kind==='grass'))shape(infrastructure,'box',surface.position,surface.size,'#9eb39b',null);
 for(const surface of layout.surfaces.filter(s=>s.kind==='mat'))shape(infrastructure,'box',surface.position,surface.size,'#c5bba3',null);
-const moon=new THREE.Mesh(sphereGeo,new THREE.MeshBasicMaterial({color:'#fffce0',fog:false}));
-moon.position.set(...layout.environment.moon.position);moon.scale.set(6,6,6);scene.add(moon);
+const moonTexture=await new THREE.TextureLoader().loadAsync('./environment/full-moon-v41.png');moonTexture.colorSpace=THREE.SRGBColorSpace;
+const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:moonTexture,color:'#ffffff',transparent:true,depthWrite:false,depthTest:true,fog:false,toneMapped:false}));
+// Render after the transparent distant city plates, but keep depth testing so
+// real foreground roofs still occlude the moon naturally.
+moon.name='玉壺・明月';moon.renderOrder=8;moon.position.set(...layout.environment.moon.position);moon.scale.set(18,18,1);scene.add(moon);
 const moonPatch=new THREE.Mesh(boxGeo,new THREE.MeshBasicMaterial({color:'#e4efff',transparent:true,opacity:.35,depthWrite:false}));
 moonPatch.visible=false;moonPatch.scale.set(5,.018,12);moonPatch.position.set(44,.11,16);scene.add(moonPatch);
 const bridgeMoonPatches=[];
@@ -265,10 +270,13 @@ let lastTime=performance.now(),elapsed=0,drag=null,toastTimer;
 let sprint=false,lastWPress=-Infinity,vehicleDistance=0,vehicleSpeed=0,vehicleWaiting=false;
 const keys=new Set(),focus=new THREE.Vector3(),desired=new THREE.Vector3(),ray=new THREE.Ray(),hit=new THREE.Vector3();
 const selectedMarker=new THREE.Mesh(boxGeo,new THREE.MeshBasicMaterial({color:'#355b42',wireframe:true}));scene.add(selectedMarker);selectedMarker.visible=false;
-let pathBudget=1;
+let pathBudget=1,peopleTick=0;
 const budgetNavigator=nav=>({...nav,path:(...args)=>{if(pathBudget<=0)return [];pathBudget--;return nav.path(...args);}});
-const navigator=budgetNavigator(createNavigator(layout,.48)),familyNavigator=budgetNavigator(createNavigator(layout,1.25)),walkers=[];
-const maidenNavigator=budgetNavigator(createMaidenNavigator(layout)),maidenState=createMaidenState();
+const bridgeNavigators=new Map([-44,0,44].map(x=>[x,budgetNavigator(createNavigator(layout,.48,{pedestrian:true,bridgeX:x}))]));
+const partyNavigators=new Map([-44,0,44].map(x=>[x,createNavigator(layout,.48,{pedestrian:true,bridgeX:x})]));
+const navigator=bridgeNavigators.get(-44),familyNavigator=navigator,walkers=[];
+const stopSlots=layout.instances.filter(i=>i.asset.startsWith('C')&&!i.motion&&!['stroll','eat','family','watch','chat'].includes(i.behavior?.kind)).map(i=>[i.position[0],i.position[2]]);
+const maidenNavigator=createMaidenNavigator(layout),maidenState=createMaidenState();
 const maidens=layout.instances.filter(i=>i.socialGroup?.id==='four-maidens').sort((a,b)=>a.socialGroup.index-b.socialGroup.index);
 const scentPuffs=[];
 for(const member of maidens){
@@ -284,7 +292,10 @@ for(const item of layout.instances.filter(i=>i.behavior&&['stroll','eat','family
   if(item.behavior.kind==='family'&&item.asset!=='C07')continue;
   const g=worldGroups.get(item.instance),n=walkers.length;
   const state={x:g.position.x,z:g.position.z,yaw:g.rotation.y,speed:item.behavior.kind==='family'?speeds.child:speeds.npc+(n%3)*.12,wait:(n%17)*.18+Math.floor(n/17)*.1,path:null,cursor:0,stop:n%cityStops.length,moving:false};
-  walkers.push({item,group:g,state});
+  const commuter=n%9===0||item.behavior.kind==='family',bridgeX=item.behavior.kind==='family'?0:[-44,0,44][Math.floor(n/9)%3];
+  const allStops=distributedStops(layout,navigator.obstacles,cityStops,n,stopSlots),stops=commuter?allStops:allStops.filter(stop=>stop.point[1]*g.position.z>0);state.stop=n%stops.length;
+
+  walkers.push({item,group:g,state,stops,nav:bridgeNavigators.get(bridgeX),bridgeX,travel:0,visits:0});
 }
 
 function label(text,position,cls=''){
@@ -297,7 +308,7 @@ for(const item of layout.instances){
   const l=label(item.asset+' '+catalog.get(item.asset).name,[item.position[0],item.position[1]+sizeOf(item)[1]+.3,item.position[2]]);l.instance=item.instance;
 }
 for(const surface of layout.surfaces){const l=label(surface.name,surface.position,'surface-label');l.surface=surface;}
-const moonLabel=label('玉壺＝明月',[55,43,-150],'environment-label');moonLabel.environment=true;
+const moonLabel=label('玉壺＝明月',layout.environment.moon.position,'environment-label');moonLabel.environment=true;
 const questMarkers=layout.instances.filter(i=>i.asset==='Q01');
 const callouts=layout.instances.filter(i=>i.callout).map(item=>{
   const el=document.createElement('div');el.className='world-label callout-label';el.textContent=item.callout;$('labels').append(el);return {item,el};
@@ -328,7 +339,7 @@ function updateLabels(){
       const direction=facing(Math.atan2(-axis.x,-axis.z));
       const activity=item.behavior?' · '+(worldGroups.get(item.instance)?.userData.task||item.behavior.task):'';
       const part=item.assembly?` · ${item.assembly.index===0?'頭':item.assembly.index===7?'尾':'身'}${item.assembly.index+1}`:'';
-      l.el.textContent=item.asset+' '+catalog.get(item.asset).name+part+(showOrientation?' · 正面'+direction:'')+activity;
+      l.el.textContent=item.asset+' '+npcName(item)+part+(showOrientation?' · 正面'+direction:'')+activity;
       if(overview&&item.asset.match(/^[BS]/)){l.el.textContent=item.asset+'·'+item.instance.slice(-2);l.el.classList.add('compact-label');}
       else l.el.classList.remove('compact-label');
     }
@@ -377,6 +388,8 @@ function dynamicColliders(){
   return fixed;
 }
 const npcItems=layout.instances.filter(i=>i.asset.startsWith('C')&&i.asset!=='C01'&&!i.mountedOn),behaviorItems=layout.instances.filter(i=>i.behavior),familyChildren=layout.instances.filter(i=>i.motion?.kind==='family'&&i.asset!=='C07'),wheelItems=layout.instances.filter(i=>i.asset==='V02'&&i.mountedOn),conversableItems=layout.instances.filter(canConverse);
+const bridgeFlow=createBridgeFlow(layout);bridgeFlow.setCarriagePath(carriagePose);
+function npcName(item){return item.displayName||(item.asset==='C16'?'素衣女子':catalog.get(item.asset).name);}
 function nearbyPeople(){return npcItems.map(i=>{const p=positionOf(i);return {x:p[0],z:p[2],radius:npcRadius(i)};});}
 function slide(dx,dz){
   const obstacles=dynamicColliders(),people=nearbyPeople();
@@ -411,8 +424,18 @@ function move(dt){
 }
 function animatePeople(dt){
   if(paused)return;
+  bridgeFlow.begin(npcItems.map(i=>{const p=positionOf(i);return {id:i.instance,x:p[0],z:p[2]};}),{player,vehicleDistance,vehicleSpeed});
   const current=carriagePose(vehicleDistance),lookAhead=carriagePose(vehicleDistance+Math.max(.4,vehicleSpeed*.55)),corridor=convoyCorridor(vehicleDistance,vehicleSpeed),crowd=createCrowdGrid(npcItems,positionOf,npcRadius);
   const danceIds=new Set(dynamic.filter(a=>a.item.motion.kind==='dance').map(a=>a.item.instance));
+  const partyNavs=partyNavigators;
+  const crossingBlocked=(item,from,to,planning=false,transit=false)=>{
+   const r=npcRadius(item),ignore=new Set([item.instance]);
+   if(!walkable(layout,navigator.obstacles,...to,r)||!crowd.clear(...to,r,ignore,...(planning?to:from))||!personClear(planning?to:from,to,player,r))return true;
+   if(planning)return false;
+   if(transit)return carriageContains(current,...to,r);
+   return !pedestrianStepClear(layout,...from,...to)||!bridgeFlow.allows([item.instance],from,to)||pedestrianBlocked(current,lookAhead,vehicleSpeed,from,...to)||convoyReserved(...from,...to,corridor);
+  };
+  const partyPlace=(item,p,yaw,moving,task)=>{const g=worldGroups.get(item.instance);if(p)g.position.set(p[0],bridgeHeight(layout,...p),p[1]);if(yaw!==null)g.rotation.y+=angleDelta(yaw,g.rotation.y)*(1-Math.exp(-dt*12));g.userData.moving=moving;g.userData.task=task;crowd.update(item);};
   const proposedChain=dragonPose(dragonClock+dt);
   const dragonSafe=dynamic.filter(a=>a.item.motion.kind==='dance').every(a=>{const p=a.group.position,n=proposedChain[a.item.motion.index].dancer;return personClear([p.x,p.z],[n[0],n[2]],player,npcRadius(a.item))&&crowd.clear(n[0],n[2],npcRadius(a.item),danceIds,p.x,p.z);});
   if(dragonSafe)dragonClock+=dt;
@@ -435,32 +458,41 @@ function animatePeople(dt){
     }
   }
   for(const {item} of dynamic)if(item.asset.startsWith('C'))crowd.update(item);
-  for(const actor of walkers){
-    const {item,group:g,state}=actor,family=item.behavior.kind==='family';
-    const onBridge=Math.abs(state.z)<13&&layout.bridges.some(b=>Math.abs(state.x-b.x)<3.5);const offsets=family?[[0,0],[0,1.05],[0,-1.05]]:[[0,0]],radius=npcRadius(item),nav=family?familyNavigator:navigator;const ignore=new Set([item.instance,...(family?familyChildren.map(c=>c.instance):[])]);
-    const blocked=(x,z)=>offsets.some(([ox,oz],n)=>!walkable(layout,nav.obstacles,x+ox,z+oz,n?.31:radius))||convoyReserved(state.x,state.z,x,z,corridor)||offsets.some(([ox,oz],n)=>!crowd.clear(x+ox,z+oz,n?.31:radius,ignore,state.x+ox,state.z+oz))||pedestrianBlocked(current,lookAhead,vehicleSpeed,[state.x,state.z],x,z,family)||offsets.some(([ox,oz],n)=>!personClear([state.x+ox,state.z+oz],[x+ox,z+oz],player,n? .29:radius));
+  const offset=peopleTick++%walkers.length;
+  for(const actor of [...walkers.slice(offset),...walkers.slice(0,offset)]){
+    const {item,group:g,state,stops,nav}=actor,oldX=state.x,oldZ=state.z,family=item.behavior.kind==='family';
+    if(family){const members=[item,...familyChildren];if(stepPartyCrossing({state,members,layout,bridgeX:actor.bridgeX,targetZ:stops[state.stop].point[1],dt,position:positionOf,place:partyPlace,nav:x=>partyNavs.get(x),blocked:crossingBlocked,exitFormation:anchor=>members.map((_,n)=>[anchor[0],anchor[1]+[0,1.05,-1.05][n]]),validExit:(member,p)=>!crossingBlocked(member,p,p,true)}))continue;}
+
+    const deck=state.bridgeTransit?.bridgeX??bridgeAt(layout,state.x,state.z)?.x;
+    if(deck!==undefined){state.bridgeTransit??={bridgeX:deck,direction:stops[state.stop].point[1]<state.z?-1:1};const done=advanceBridgeTransit(state,deck,state.bridgeTransit.direction,dt,(from,to)=>!crossingBlocked(item,from,to,false,true));actor.travel+=Math.hypot(state.x-oldX,state.z-oldZ);g.position.set(state.x,bridgeHeight(layout,state.x,state.z),state.z);g.rotation.y=state.yaw;g.userData.moving=state.moving;g.userData.task='依次過橋';crowd.update(item);if(done){delete state.bridgeTransit;state.path=null;state.wait=0;}continue;}
+    const onBridge=Math.abs(state.z)<13&&layout.bridges.some(b=>Math.abs(state.x-b.x)<3.5);const offsets=family?[[0,0],[0,1.05],[0,-1.05]]:[[0,0]],radius=npcRadius(item);const ignore=new Set([item.instance,...(family?familyChildren.map(c=>c.instance):[])]);
+    const party=[item.instance,...(family?familyChildren.map(c=>c.instance):[])];
+    const blocked=(x,z)=>!pedestrianBandClear(layout,x,z)||!bridgeFlow.allows(party,[state.x,state.z],[x,z])||offsets.some(([ox,oz],n)=>!walkable(layout,nav.obstacles,x+ox,z+oz,n?.31:radius))||convoyReserved(state.x,state.z,x,z,corridor)||offsets.some(([ox,oz],n)=>!crowd.clear(x+ox,z+oz,n?.31:radius,ignore,state.x+ox,state.z+oz))||pedestrianBlocked(current,lookAhead,vehicleSpeed,[state.x,state.z],x,z,family)||offsets.some(([ox,oz],n)=>!personClear([state.x+ox,state.z+oz],[x+ox,z+oz],player,n? .29:radius));
     blocked.point=(x,z)=>offsets.some(([ox,oz],n)=>!crowd.clear(x+ox,z+oz,n?.31:radius,ignore))||convoyReserved(state.x,state.z,x,z,corridor)||pedestrianBlocked(current,lookAhead,vehicleSpeed,[x,z],x,z,family)||offsets.some(([ox,oz],n)=>Math.hypot(x+ox-player.x,z+oz-player.z)<playerRadius+(n?.29:radius)+.025);
     const valid=(x,z)=>walkable(layout,nav.obstacles,x,z,family&&!onBridge?1.25:radius)&&!blocked(x,z)&&nearbyPeople().every(p=>Math.hypot(p.x-state.x,p.z-state.z)<1.2||Math.hypot(x-p.x,z-p.z)>=radius+p.radius+.05);
-    const trafficValid=(x,z)=>offsets.every(([ox,oz],n)=>walkable(layout,nav.obstacles,x+ox,z+oz,n?.31:radius)&&personClear([state.x+ox,state.z+oz],[x+ox,z+oz],player,n?.31:radius)&&crowd.clear(x+ox,z+oz,n?.31:radius,ignore));const trafficYield=yieldToConvoy(state,{points:corridor,dt,layout,valid:trafficValid,seed:Number(item.instance.slice(-3))});
-    const yielded=trafficYield||sidestep(state,player,family&&!onBridge?1.25:radius,dt,valid,Number(item.instance.slice(-3)));
-    const result=yielded?'sidestep':stepWalker(state,dt,nav,cityStops[state.stop],blocked);
+    const trafficValid=(x,z)=>offsets.every(([ox,oz],n)=>bridgeFlow.allows([n?familyChildren[n-1].instance:item.instance],[state.x+ox,state.z+oz],[x+ox,z+oz])&&pedestrianStepClear(layout,state.x+ox,state.z+oz,x+ox,z+oz)&&!pedestrianBlocked(current,lookAhead,vehicleSpeed,[state.x+ox,state.z+oz],x+ox,z+oz)&&walkable(layout,nav.obstacles,x+ox,z+oz,n?.31:radius)&&personClear([state.x+ox,state.z+oz],[x+ox,z+oz],player,n?.31:radius)&&crowd.clear(x+ox,z+oz,n?.31:radius,ignore));const trafficYield=yieldToConvoy(state,{points:corridor,dt,layout,valid:trafficValid,seed:Number(item.instance.slice(-3))});
+    const yielded=trafficYield||sidestep(state,player,family&&!onBridge?1.25:radius,dt,valid,Number(item.instance.slice(-3)))||giveGroupRoom(state,maidens.map(i=>{const p=positionOf(i);return [p[0],p[2]];}),dt,valid);
+    const result=yielded?'sidestep':stepWalker(state,dt,nav,stops[state.stop],blocked);
     if(!yielded&&Math.hypot(state.x-player.x,state.z-player.z)>3)state.yieldSide=0;
-    if(result==='arrived')state.stop=(state.stop+3)%cityStops.length;
+    if(result==='arrived'){state.stop=(state.stop+1)%stops.length;actor.visits++;}actor.travel+=Math.hypot(state.x-oldX,state.z-oldZ);
     g.position.set(state.x,bridgeHeight(layout,state.x,state.z),state.z);g.rotation.y+=angleDelta(state.yaw,g.rotation.y)*(1-Math.exp(-dt*12));g.userData.moving=state.moving;
-    g.userData.task=trafficYield?'馬車將至，提前讓路':result==='sidestep'?'側身讓路':state.moving?'前往'+cityStops[state.stop].task:result==='yield'?'等候馬車通過':cityStops[(state.stop+cityStops.length-3)%cityStops.length].task;
+    g.userData.task=trafficYield?'馬車將至，提前讓路':result==='sidestep'?'側身讓路':state.moving?'前往'+stops[state.stop].task:result==='yield'?'在街旁等候通行':stops[(state.stop+stops.length-1)%stops.length].task;
     if(family){for(const child of familyChildren){
       const cg=worldGroups.get(child.instance),offset=offsets[familyChildren.indexOf(child)+1]||child.motion.offset;
       cg.position.set(state.x+offset[0],bridgeHeight(layout,state.x+offset[0],state.z+offset[1]),state.z+offset[1]);cg.rotation.y+=angleDelta(state.yaw,cg.rotation.y)*(1-Math.exp(-dt*12));cg.userData.moving=state.moving;cg.userData.task='陪同家長賞燈';
     }}
     crowd.update(item);if(family)for(const child of familyChildren)crowd.update(child);
   }
+  const crossingBridge=maidenState.bridgePass?.bridgeX??(Math.abs(maidenState.x+44)<Math.abs(maidenState.x-44)?-44:44);
+  const maidenPassing=stepPartyCrossing({state:maidenState,members:maidens,layout,bridgeX:crossingBridge,targetZ:maidenStops[maidenState.stop].point[1],dt,position:positionOf,place:partyPlace,nav:x=>partyNavs.get(x),blocked:crossingBlocked,exitFormation:(anchor,yaw)=>maidenPositions({...maidenState,x:anchor[0],z:anchor[1],yaw,formationYaw:yaw,narrow:false,narrowBlend:0}),validExit:(member,p)=>!crossingBlocked(member,p,p,true)});
+  if(!maidenPassing){
   const maidenBlocked=(x,z)=>{
    const old=maidenPositions(maidenState),candidate=maidenPositions({...maidenState,x,z}),ignore=new Set(maidens.map(i=>i.instance));
-   return candidate.some(([px,pz],n)=>!personClear(old[n],[px,pz],player,.48)||!crowd.clear(px,pz,.48,ignore,...old[n])||!walkable(layout,maidenNavigator.obstacles,px,pz,.48)||convoyReserved(...old[n],px,pz,corridor));
+   return !pedestrianBandClear(layout,x,z)||!bridgeFlow.allows(maidens.map(i=>i.instance),[maidenState.x,maidenState.z],[x,z])||candidate.some(([px,pz],n)=>!pedestrianBandClear(layout,px,pz)||!personClear(old[n],[px,pz],player,.48)||!crowd.clear(px,pz,.48,ignore,...old[n])||!walkable(layout,maidenNavigator.obstacles,px,pz,.48)||convoyReserved(...old[n],px,pz,corridor));
   };
   maidenBlocked.point=(x,z)=>{const ignore=new Set(maidens.map(i=>i.instance));return maidenPositions({...maidenState,x,z}).some(([px,pz])=>!walkable(layout,maidenNavigator.obstacles,px,pz,.48)||!crowd.clear(px,pz,.48,ignore)||Math.hypot(px-player.x,pz-player.z)<playerRadius+.505||convoyReserved(px,pz,px,pz,corridor));};
   const maidenValid=(x,z)=>walkable(layout,maidenNavigator.obstacles,x,z,maidenState.narrow?.50:1.2)&&!maidenBlocked(x,z)&&!pedestrianBlocked(current,lookAhead,vehicleSpeed,[maidenState.x,maidenState.z],x,z);
-  const oldMaiden={x:maidenState.x,z:maidenState.z,yaw:maidenState.yaw,narrow:maidenState.narrow,narrowBlend:maidenState.narrowBlend,formationYaw:maidenState.formationYaw},oldMaidenPlaces=maidenPositions(maidenState);maidenState.narrow=Math.abs(maidenState.z)<23;maidenState.narrowBlend=THREE.MathUtils.smoothstep(25-Math.abs(maidenState.z),0,5);maidenState.formationYaw=maidenState.narrow?(Math.cos(maidenState.yaw)>=0?0:Math.PI):maidenState.yaw;const maidenIgnore=new Set(maidens.map(i=>i.instance));maidenState.formationYaw=maidenState.narrow?(Math.cos(maidenState.yaw)>=0?0:Math.PI):maidenState.yaw;const maidenTrafficValid=(x,z)=>maidenPositions({...maidenState,x,z}).every(([px,pz])=>walkable(layout,maidenNavigator.obstacles,px,pz,.48)&&personClear([px,pz],[px,pz],player,.48)&&crowd.clear(px,pz,.48,maidenIgnore));const maidenTraffic=yieldToConvoy(maidenState,{points:corridor,dt,layout,valid:maidenTrafficValid,seed:4});const maidenYield=maidenTraffic||sidestep(maidenState,player,maidenState.narrow?.48:1.4,dt,maidenValid);
+  const oldMaiden={x:maidenState.x,z:maidenState.z,yaw:maidenState.yaw,narrow:maidenState.narrow,narrowBlend:maidenState.narrowBlend,formationYaw:maidenState.formationYaw},oldMaidenPlaces=maidenPositions(maidenState);const convoyNear=closestCorridor(maidenState.x,maidenState.z,corridor),trafficColumn=convoyNear.distance<5;maidenState.narrow=Math.abs(maidenState.z)<23||trafficColumn;maidenState.narrowBlend=THREE.MathUtils.damp(maidenState.narrowBlend||0,Math.max(THREE.MathUtils.smoothstep(25-Math.abs(maidenState.z),0,5),trafficColumn?1:0),5,dt);maidenState.formationYaw=trafficColumn?convoyNear.yaw:maidenState.narrow?(Math.cos(maidenState.yaw)>=0?0:Math.PI):maidenState.yaw;const maidenIgnore=new Set(maidens.map(i=>i.instance));maidenState.formationYaw=trafficColumn?convoyNear.yaw:maidenState.narrow?(Math.cos(maidenState.yaw)>=0?0:Math.PI):maidenState.yaw;const maidenTrafficValid=(x,z)=>maidenPositions({...maidenState,x,z}).every(([px,pz],n)=>bridgeFlow.allows([maidens[n].instance],oldMaidenPlaces[n],[px,pz])&&pedestrianStepClear(layout,...oldMaidenPlaces[n],px,pz)&&!pedestrianBlocked(current,lookAhead,vehicleSpeed,oldMaidenPlaces[n],px,pz)&&walkable(layout,maidenNavigator.obstacles,px,pz,.48)&&personClear([px,pz],[px,pz],player,.48)&&crowd.clear(px,pz,.48,maidenIgnore));const maidenTraffic=yieldToConvoy(maidenState,{points:corridor,dt,layout,valid:maidenTrafficValid,seed:4,padding:(1-maidenState.narrowBlend)*1.1});const maidenYield=maidenTraffic||sidestep(maidenState,player,maidenState.narrow?.48:1.4,dt,maidenValid);
   const maidenCinema=endingActive&&endingAudio.currentTime>=30.2&&endingAudio.currentTime<38.8;maidenState.speed=maidenCinema?.78:1.4;if(maidenCinema)maidenState.wait=0;
   const maidenResult=maidenYield?'yield':stepMaidens(maidenState,dt,maidenNavigator,current,lookAhead,vehicleSpeed,maidenBlocked);
   maidenState.yaw=oldMaiden.yaw+angleDelta(maidenState.yaw,oldMaiden.yaw)*(1-Math.exp(-dt*8));let maidenPlaces=maidenPositions(maidenState);
@@ -472,6 +504,7 @@ function animatePeople(dt){
     g.position.set(x,bridgeHeight(layout,x,z),z);g.rotation.y=maidenState.yaw+(maidenState.moving?0:(n%2?-.4:.4));
     g.userData.moving=maidenState.moving;g.userData.task=maidenTraffic?'結伴讓馬車先行':maidenResult==='yield'?'結伴等候人群通過':maidenState.moving?'結伴前往'+maidenStops[maidenState.stop].task:maidenStops[maidenState.lastStop].task;
   }
+  }
   for(const {puff,phase} of scentPuffs){const t=(elapsed*.4+phase)%1;puff.position.set(Math.sin(elapsed+phase)*.15,.85+t*.65,.2+t*.5);puff.material.opacity=.07*Math.sin(t*Math.PI);}
   // Publish the group's new positions before bystanders choose their yielding steps.
   for(const item of maidens)crowd.update(item);
@@ -480,12 +513,12 @@ function animatePeople(dt){
    if(walkingIds.has(item.instance)||item.motion||!['watch','chat','gardenChat','stroll','moonGaze'].includes(item.behavior?.kind))continue;
    const root=worldGroups.get(item.instance),ignore=new Set([item.instance]),state=root.userData.trafficState??={x:root.position.x,z:root.position.z,yaw:root.rotation.y,wait:0};
    state.x=root.position.x;state.z=root.position.z;
-   const valid=(x,z)=>walkable(layout,navigator.obstacles,x,z,npcRadius(item))&&personClear([state.x,state.z],[x,z],player,npcRadius(item))&&crowd.clear(x,z,npcRadius(item),ignore);
-   if(yieldToConvoy(state,{points:corridor,dt,layout,valid,seed:Number(item.instance.slice(-3))})){root.position.set(state.x,bridgeHeight(layout,state.x,state.z),state.z);root.rotation.y+=angleDelta(state.yaw,root.rotation.y)*(1-Math.exp(-dt*12));root.userData.task='馬車將至，提前讓路';crowd.update(item);}
+   const valid=(x,z)=>!bridgeAt(layout,x,z)&&bridgeFlow.allows([item.instance],[state.x,state.z],[x,z])&&pedestrianStepClear(layout,state.x,state.z,x,z)&&walkable(layout,navigator.obstacles,x,z,npcRadius(item))&&personClear([state.x,state.z],[x,z],player,npcRadius(item))&&crowd.clear(x,z,npcRadius(item),ignore)&&!pedestrianBlocked(current,lookAhead,vehicleSpeed,[state.x,state.z],x,z);
+   const trafficYield=yieldToConvoy(state,{points:corridor,dt,layout,valid,seed:Number(item.instance.slice(-3))}),groupYield=(!trafficYield||!state.moving)&&giveGroupRoom(state,maidens.map(i=>{const p=positionOf(i);return [p[0],p[2]];}),dt,valid);if(trafficYield||groupYield){root.position.set(state.x,bridgeHeight(layout,state.x,state.z),state.z);root.rotation.y+=angleDelta(state.yaw,root.rotation.y)*(1-Math.exp(-dt*12));root.userData.task=groupYield?'側身讓同行遊人通過':'馬車將至，提前讓路';crowd.update(item);}
   }
-  const people=npcItems.map(positionOf);
-  people.push([player.x,0,player.z]);
-  const traffic=stepTraffic(vehicleDistance,vehicleSpeed,dt,people.map(p=>[p[0],p[2]]));
+  const people=npcItems.map(item=>{const p=positionOf(item);return [p[0],p[2],npcRadius(item)];});
+  people.push([player.x,player.z,playerRadius]);
+  let traffic=stepTraffic(vehicleDistance,vehicleSpeed,dt,people);if(!bridgeFlow.vehicleCanEnter(carriagePose(vehicleDistance),carriagePose(traffic.distance)))traffic={distance:vehicleDistance,speed:0,waiting:true};
   vehicleWaiting=traffic.waiting;vehicleSpeed=traffic.speed;vehicleDistance=traffic.distance;
   const pose=carriagePose(vehicleDistance),wagon=worldGroups.get(layout.instances.find(i=>i.asset==='V01').instance);
   wagon.position.set(pose.x,bridgeHeight(layout,pose.x,pose.z),pose.z);wagon.rotation.y=pose.yaw;
@@ -655,10 +688,12 @@ function showRemark(id){
   clearTimeout(remarkTimer);remarkTimer=setTimeout(()=>$('hero-remark').hidden=true,7000);
 }
 function finishStudy(){
-  if(!activeStory)return;const id=activeStory.zone;activeStory=null;
+  if(!activeStory)return;const id=activeStory.zone;activeStory=null;document.body.classList.remove('moon-observation');if(moonStudyLook){yaw=moonStudyLook.yaw;pitch=moonStudyLook.pitch;moonStudyLook=null;}
   $('poem-audio').pause();$('story-dialog').close();showRemark(id);canvas.focus();
-  if(id==='alley')toast(copy.talk);
+  if(id==='alley')toast(copy.talk);lockDesktopLook();
 }
+let moonStudyLook=null;
+function moonObservationView(){cameraUpdate(.016,true);const target=moon.position.clone();target.y-=12;camera.lookAt(target);camera.updateMatrixWorld(true);const v=moon.position.clone().project(camera);document.body.dataset.observationMoon=v.toArray().map(n=>n.toFixed(3)).join(',');}
 function openStudy(zone){
   releaseDesktopLook();
   if(zone.id!==activeObservation(records,endingComplete||alleyDiscovered))return;
@@ -672,6 +707,7 @@ function openStudy(zone){
   cancelGuide();activeStory=layout.story.find(s=>s.zone===zone.id);keys.clear();sprint=false;lastWPress=-Infinity;
   $('story-poem').textContent=studies[zone.id].poem;$('story-translation').textContent=studies[zone.id].translation;
   $('education-source').href=educationSource;$('poem-audio').src='./audio/'+zone.id+'.wav';$('audio-status').textContent='教育局粵語誦讀 · 僅播放本段詞句';$('poem-play').textContent='播放粵語讀音';
+  if(zone.id==='moon'){moonStudyLook={yaw,pitch};document.body.classList.add('moon-observation');moonObservationView();}
   gameUI?.capture(zone.id,zone.name,studies[zone.id].poem,studies[zone.id].translation);saveProgress();updateQuest();$('story-dialog').showModal();
 }
 function currentHint(item){
@@ -703,14 +739,14 @@ function openChat(item){
   const worldFacing=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.atan2(p[0]-player.x,p[2]-player.z));
   if(!['drive','picnic'].includes(item.behavior?.kind)&&!['dance','fishDance'].includes(item.motion?.kind))g.quaternion.copy(g.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(worldFacing));
   
-  $('npc-name').textContent=item.asset==='C16'?'素衣女子':catalog.get(item.asset).name;
-  $('player-reply').hidden=true;renderChat();gameUI?.capturePerson(item,catalog.get(item.asset).name,chatContext.opening);document.body.classList.add('in-conversation');$('npc-dialog').showModal();
+  $('npc-name').textContent=npcName(item);
+  $('player-reply').hidden=true;renderChat();gameUI?.capturePerson(item,npcName(item),chatContext.opening);document.body.classList.add('in-conversation');$('npc-dialog').showModal();
 }
 function closeChat(){
   if(!chatContext)return;worldGroups.get(chatContext.item.instance).quaternion.copy(chatContext.rotation);hero.quaternion.copy(chatContext.heroRotation);
   const finish=chatContext.finalEncounter&&$('npc-dialog').dataset.phase==='finished';
   chatContext=null;$('npc-dialog').close();document.body.classList.remove('in-conversation');canvas.focus();
-  if(finish){endingComplete=true;saveProgress();$('ending-revisit').hidden=false;updateQuest();startEnding();}
+  if(finish){endingComplete=true;saveProgress();$('ending-revisit').hidden=false;updateQuest();startEnding();}else lockDesktopLook();
 }
 function interact(){updateInspection();if(nearest)return openStudy(nearest);toast(device==='desktop'?'靠近漂浮感嘆號，按 E 記下見聞。':'靠近漂浮感嘆號，點「記下見聞」。');}
 function talkNearby(){const npc=nearestNPC();if(npc)return openChat(npc);toast(device==='desktop'?'面向附近人物，按 T 交談。':'點選附近人物，便會走近交談。');}
@@ -732,13 +768,23 @@ function finalConversation(){
  ]};
 }
 const endingAudio=$('ending-audio');endingAudio.src='./audio/qingyuanyuanxi-cantonese.mp3';
-let cinemaSubjects=null,cinemaPhase='';
-async function startEnding(){showLoading('正在準備夜遊回顧',0);try{await formal.setWideView(true,(n,total)=>showLoading('正在準備夜遊回顧',n/total));hideLoading();}catch(error){failLoading();return;}
- $('poem-audio').pause();keys.clear();sprint=false;endingActive=true;endingFinished=false;cinemaPhase='';$('ending-overlay').dataset.visitedShots='';overview=false;scene.fog=new THREE.Fog('#18324a',38,105);
+let cinemaSubjects=null,cinemaPhase='',endingFromTitle=false,reviewStarting=false,reviewElapsed=0,filmMaidenSnapshot=null;
+// QA-only timeline control gives reproducible visual checks without changing saves.
+if(new URLSearchParams(location.search).has('qa')){
+ const label=document.createElement('label'),input=document.createElement('input'),button=document.createElement('button');
+ label.textContent='驗收秒數 ';input.type='number';input.min='0';input.max='51.8';input.step='.1';input.value='24.8';input.id='qa-review-time';input.setAttribute('aria-label','驗收秒數');input.style.width='80px';label.append(input);
+ button.textContent='檢查鏡頭';button.onclick=()=>{endingAudio.pause();endingAudio.currentTime=THREE.MathUtils.clamp(Number(input.value)||0,0,51.8);$('ending-pause').textContent='繼續回顧';};$('ending-controls').append(label,button);
+}
+
+async function startEnding(){
+ if(reviewStarting)return;reviewStarting=true;if(!endingActive){endingFromTitle=!started;reviewElapsed=elapsed;}releaseDesktopLook();touchInput?.reset();cancelGuide();showLoading('正在準備夜遊回顧',0);try{await formal.setWideView(true,(n,total)=>showLoading('正在準備夜遊回顧',n/total));hideLoading();}catch(error){failLoading();reviewStarting=false;return;}
+ reviewStarting=false;gameUI?.hideTitle();$('ending-return').textContent=endingFromTitle?'返回主頁':'返回臨安閒逛';document.body.dataset.reviewOrigin=endingFromTitle?'title':'game';
+ if(!filmMaidenSnapshot){filmMaidenSnapshot={state:structuredClone(maidenState),positions:maidens.map(i=>positionOf(i)),yaws:maidens.map(i=>worldGroups.get(i.instance).rotation.y),world:npcItems.map(i=>{const g=worldGroups.get(i.instance);return {id:i.instance,p:g.position.toArray(),q:g.quaternion.toArray(),traffic:g.userData.trafficState?structuredClone(g.userData.trafficState):null,task:g.userData.task,moving:g.userData.moving};}),walkers:walkers.map(a=>structuredClone(a.state)),vehicleDistance,vehicleSpeed,elapsed,dragonClock,actorClocks:new Map(actorClocks)};for(const key of Object.keys(maidenState))delete maidenState[key];Object.assign(maidenState,createMaidenState(),{x:41.3,z:27,stop:2,wait:100,narrow:false,narrowBlend:0});const positions=maidenPositions(maidenState);maidens.forEach((i,n)=>worldGroups.get(i.instance).position.set(positions[n][0],0,positions[n][1]));}
+ $('poem-audio').pause();keys.clear();sprint=false;endingActive=true;endingFinished=false;cinemaPhase='';$('ending-overlay').dataset.visitedShots='';$('ending-overlay').dataset.fishSeen='';$('ending-overlay').dataset.moonSeen='false';overview=false;scene.fog=new THREE.Fog('#18324a',38,105);
  $('map-panel').hidden=true;document.body.classList.remove('map-mode','hide-ui');document.body.classList.add('in-ending');$('ending-overlay').hidden=false;$('hero-remark').hidden=true;selectedMarker.visible=false;
  const rig=worldGroups.get(layout.instances.find(i=>i.asset==='V01').instance),girls=maidens.map(positionOf);
  const avg=[girls.reduce((n,p)=>n+p[0],0)/4,girls.reduce((n,p)=>n+p[1],0)/4,girls.reduce((n,p)=>n+p[2],0)/4];
- cinemaSubjects={tree:instances.get('N03-010').position,carriage:[rig.position.x,rig.position.y,rig.position.z],flute:positionOf(instances.get('C14-001')),ornaments:avg,maidens:avg,woman:positionOf(instances.get('C16-001'))};
+ cinemaSubjects={moon:moon.position.toArray(),tree:instances.get('N03-010').position,carriage:[rig.position.x,rig.position.y,rig.position.z],flute:positionOf(instances.get('C14-001')),ornaments:avg,maidens:avg,woman:positionOf(instances.get('C16-001'))};
  $('ending-result').hidden=true;$('ending-controls').hidden=false;$('ending-title').textContent='夜遊已畢 · 青玉案・元夕';$('ending-subtitle').textContent='辛棄疾';$('ending-pause').textContent='暫停回顧';$('ending-pause').focus();
  endingAudio.currentTime=0;endingAudio.play().catch(()=>{$('ending-pause').textContent='播放結尾';$('ending-audio-status').textContent='按「播放結尾」開始粵語誦讀。';});
 }
@@ -746,12 +792,14 @@ function updateEnding(dt=.016){
  const time=endingAudio.currentTime,{shot,t,ease,curtain}=endingSample(time);
  // Captured subject positions keep every cut legible; only the selected actors continue moving.
  const wagon=worldGroups.get(layout.instances.find(i=>i.asset==='V01').instance);
- cinemaSubjects.carriage=[wagon.position.x,wagon.position.y,wagon.position.z];
+ cinemaSubjects.moon=moon.position.toArray();cinemaSubjects.carriage=[wagon.position.x,wagon.position.y,wagon.position.z];
  cinemaSubjects.maidenYaw=steerYaw(cinemaSubjects.maidenYaw??maidenState.yaw,maidenState.yaw,dt,{rate:.35,damping:1.5,dead:.02});const girls=maidens.map(positionOf);cinemaSubjects.maidens=cinemaSubjects.ornaments=[girls.reduce((n,p)=>n+p[0],0)/4,girls.reduce((n,p)=>n+p[1],0)/4,girls.reduce((n,p)=>n+p[2],0)/4];
  const pose=shotPose(shot.id,ease,cinemaSubjects);camera.position.set(...pose.position);const target=new THREE.Vector3(...pose.target);
  ray.set(target,camera.position.clone().sub(target).normalize());let length=target.distanceTo(camera.position);
- for(const box of cameraBoxes)if(ray.intersectBox(box,hit)){const d=target.distanceTo(hit);if(d>.8&&d<length)length=Math.max(1,d-.35);}
+ for(const box of (['moon','dance'].includes(shot.id)?[]:cameraBoxes))if(ray.intersectBox(box,hit)){const d=target.distanceTo(hit);if(d>.8&&d<length)length=Math.max(1,d-.35);}
  camera.position.copy(ray.direction).multiplyScalar(length).add(target);camera.lookAt(target);
+ camera.updateMatrixWorld(true);const mp=moon.position.clone().project(camera);document.body.dataset.cinemaMoon=mp.toArray().map(n=>n.toFixed(3)).join(',');
+ const fish=layout.instances.filter(i=>i.asset==='L03'&&i.socket==='poleTop').map(i=>{const p=worldGroups.get(i.instance).localToWorld(new THREE.Vector3(0,.5,0)).project(camera);return {id:i.instance,ndc:p.toArray()};});document.body.dataset.cinemaFish=JSON.stringify(fish);if(shot.id==='moon'&&Math.abs(mp.x)<.8&&Math.abs(mp.y)<.8)$('ending-overlay').dataset.moonSeen='true';if(shot.id==='dance'){const seen=new Set(($('ending-overlay').dataset.fishSeen||'').split(',').filter(Boolean));for(const f of fish)if(Math.abs(f.ndc[0])<.95&&Math.abs(f.ndc[1])<.95&&f.ndc[2]>0&&f.ndc[2]<1)seen.add(f.id);$('ending-overlay').dataset.fishSeen=[...seen].join(',');}
  $('ending-curtain').style.opacity=curtain;$('ending-subtitle').textContent=shot.text;document.body.dataset.endingShot=shot.id;
  $('ending-progress').value=time/52.1142857;$('ending-time').textContent=Math.floor(time)+'／52 秒';
  if(shot.id!==cinemaPhase){const seen=($('ending-overlay').dataset.visitedShots||'').split(',').filter(Boolean);if(!seen.includes(shot.id))seen.push(shot.id);$('ending-overlay').dataset.visitedShots=seen.join(',');cinemaPhase=shot.id;$('ending-audio-status').textContent='粵語誦讀 · '+shot.kind;}
@@ -760,7 +808,7 @@ endingAudio.addEventListener('ended',()=>{endingFinished=true;$('ending-result')
 endingAudio.addEventListener('error',()=>{if(endingActive){$('ending-pause').textContent='重試播放';$('ending-audio-status').textContent='錄音暫時無法載入，請按重試播放。';}});
 $('ending-pause').addEventListener('click',()=>{if(endingAudio.paused){endingAudio.play().then(()=>$('ending-pause').textContent='暫停回顧').catch(()=>$('ending-audio-status').textContent='錄音暫時無法載入。');}else{endingAudio.pause();$('ending-pause').textContent='繼續回顧';}});
 $('ending-replay').addEventListener('click',startEnding);$('ending-revisit').addEventListener('click',startEnding);
-function leaveEnding(){formal.setWideView(false);scene.fog=walkingFog;endingAudio.pause();endingActive=false;document.body.classList.remove('in-ending');$('ending-overlay').hidden=true;delete document.body.dataset.endingShot;cameraUpdate(.016,true);canvas.focus();}
+function leaveEnding(){if(filmMaidenSnapshot){for(const key of Object.keys(maidenState))delete maidenState[key];Object.assign(maidenState,filmMaidenSnapshot.state);maidens.forEach((i,n)=>{const g=worldGroups.get(i.instance);g.position.fromArray(filmMaidenSnapshot.positions[n]);g.rotation.y=filmMaidenSnapshot.yaws[n];});filmMaidenSnapshot.world.forEach(a=>{const g=worldGroups.get(a.id);g.position.fromArray(a.p);g.quaternion.fromArray(a.q);g.userData.trafficState=a.traffic;g.userData.task=a.task;g.userData.moving=a.moving;});walkers.forEach((a,n)=>{for(const k of Object.keys(a.state))delete a.state[k];Object.assign(a.state,filmMaidenSnapshot.walkers[n]);});vehicleDistance=filmMaidenSnapshot.vehicleDistance;vehicleSpeed=filmMaidenSnapshot.vehicleSpeed;elapsed=filmMaidenSnapshot.elapsed;dragonClock=filmMaidenSnapshot.dragonClock;actorClocks.clear();for(const [id,t] of filmMaidenSnapshot.actorClocks)actorClocks.set(id,t);formal.actors.forEach(a=>a.lastPosition=null);const restored=carriagePose(vehicleDistance),wagon=worldGroups.get('V01-001');wagon.position.set(restored.x,bridgeHeight(layout,restored.x,restored.z),restored.z);wagon.rotation.y=restored.yaw;filmMaidenSnapshot=null;}formal.setWideView(false);scene.fog=walkingFog;endingAudio.pause();endingActive=false;document.body.classList.remove('in-ending');$('ending-overlay').hidden=true;delete document.body.dataset.endingShot;if(endingFromTitle){elapsed=reviewElapsed;document.body.dataset.playing='false';gameUI.showTitle();}else{cameraUpdate(.016,true);canvas.focus();lockDesktopLook();}}
 $('ending-return').addEventListener('click',leaveEnding);$('ending-leave').addEventListener('click',leaveEnding);
 let nearest=null,approach=null,guide=null,guidePath=[],guideRepath=0,navFacing=null;
 const routeGuide=createRouteGuide(scene,(x,z)=>bridgeHeight(layout,x,z));
@@ -782,27 +830,32 @@ if(device!=='desktop'){
  $('touch-hint').textContent=copy.start;
 }
 
-$('touch-observe').addEventListener('click',()=>nearest?interact():talkNearby());$('touch-map').addEventListener('click',()=>questUI?.openMap());$('touch-tools').addEventListener('click',()=>document.body.classList.toggle('tools-open'));
+$('touch-observe').addEventListener('click',interact);$('touch-map').addEventListener('click',()=>questUI?.openMap());$('touch-tools').addEventListener('click',()=>document.body.classList.toggle('tools-open'));
 $('touch-camera').addEventListener('click',()=>{yaw=hero.rotation.y;pitch=0;touchInput?.setLookMode(false);$('touch-look').textContent='環視';distance=6.4;phoneCamera.manualUntil=0;phoneCamera.nextPlan=0;});
 function tapAt(x,y){
  if(inputBlocked())return;
- const picker=new THREE.Raycaster();picker.layers.set(1);picker.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);
- const candidates=[...conversableItems.map(i=>worldGroups.get(i.instance)),...questMarkers.map(i=>worldGroups.get(i.instance))].filter(Boolean);
- const hit=picker.intersectObjects(candidates,true).find(h=>{for(let g=h.object;g&&g!==scene;g=g.parent)if(!g.visible)return false;return true;});let item=null;
- if(hit){for(let g=hit.object;g&&g!==scene;g=g.parent){const i=instances.get(g.userData.instance);if(i&&(canConverse(i)||i.asset==='Q01')){item=i;break;}}}
- if(!item){
-  let best=30;for(const i of conversableItems){const p=positionOf(i);if(Math.hypot(p[0]-player.x,p[2]-player.z)>14)continue;const v=new THREE.Vector3(p[0],p[1]+sizeOf(i)[1]*.75,p[2]).project(camera);if(v.z>1||v.z<0)continue;const d=Math.hypot((v.x*.5+.5)*innerWidth-x,(-v.y*.5+.5)*innerHeight-y);if(d<best){best=d;item=i;}}
+ // Pick against the whole visible character silhouette, rather than hidden proxy
+ // meshes or a tiny point at the forehead. This also works for instanced models.
+ let item=null,best=Infinity;
+ for(const candidate of conversableItems){
+  const p=positionOf(candidate),d=Math.hypot(p[0]-player.x,p[2]-player.z);if(d>18)continue;
+  const h=sizeOf(candidate)[1],head=new THREE.Vector3(p[0],p[1]+h,p[2]).project(camera),feet=new THREE.Vector3(p[0],p[1]+.08,p[2]).project(camera);
+  if(head.z<0||head.z>1||feet.z<0||feet.z>1)continue;
+  const cx=(head.x*.5+.5)*innerWidth,top=(-head.y*.5+.5)*innerHeight,bottom=(-feet.y*.5+.5)*innerHeight,half=Math.max(16,(bottom-top)*.24);
+  if(Math.abs(x-cx)>half||y<top-12||y>bottom+10)continue;
+  const score=d+Math.abs(x-cx)/half*.3;if(score<best){best=score;item=candidate;}
  }
  if(!item)return;
  const p=item.asset==='Q01'?questPoint(layout.zones.find(z=>z.id===item.questZone)):positionOf(item);
- const origin=new THREE.Vector3(p[0],p[1]+(item.asset==='Q01'?0:1.1),p[2]);ray.set(camera.position,origin.clone().sub(camera.position).normalize());const len=origin.distanceTo(camera.position);
- if(cameraBoxes.some(b=>ray.intersectBox(b,new THREE.Vector3())&&camera.position.distanceTo(ray.intersectBox(b,new THREE.Vector3()))<len-.8))return toast('請移到能看見對方的位置，再點選人物。');
- approach={item,path:null,cursor:0,repath:0,stuck:0};keys.clear();touchInput?.reset();toast(item.asset==='Q01'?'前往記下這處見聞。':'走近'+catalog.get(item.asset).name+'交談。');
+ const origin=new THREE.Vector3(p[0],p[1]+sizeOf(item)[1]*.85,p[2]);ray.set(camera.position,origin.clone().sub(camera.position).normalize());const len=origin.distanceTo(camera.position);
+ if(formal.occludes(camera.position,origin))return toast('請移到能看見對方的位置，再點選人物。');
+ if(Math.hypot(p[0]-player.x,p[2]-player.z)<3.2){openChat(item);return;}
+ approach={item,path:null,cursor:0,repath:0,stuck:0};keys.clear();touchInput?.reset();toast('走近'+npcName(item)+'交談。');
 }
 function approachVector(dt){
  if(!approach)return null;const a=approach,item=a.item,p=item.asset==='Q01'?questPoint(layout.zones.find(z=>z.id===item.questZone)):positionOf(item),dx=p[0]-player.x,dz=p[2]-player.z,d=Math.hypot(dx,dz),guided=a.kind==='quest-guide';
- const arrived=guided&&guide==='alley'&&!alleyDiscovered?Math.hypot(player.x-59.1,player.z-56.8)<.25:d<(item.asset==='Q01'?3.3:2.65);
- if(arrived){const movingGoal=guided&&['avenue','adornment','dance','moon'].includes(guide);if(movingGoal){if(!a.reached){a.reached=true;toast(copy.arrive+' 導航會隨目標同行。');}if(d<2.8){guidePath=[];return {forward:0,right:0};}}else{approach=null;navFacing=Math.atan2(-dx,-dz);if(guided){guidePath=[];guideRepath=2;toast(item.asset==='Q01'?copy.arrive:copy.talk);}else if(item.asset==='Q01')openStudy(layout.zones.find(z=>z.id===item.questZone));else openChat(item);return null;}}
+ const arrived=guided&&guide==='adornment'?d<5.8:guided&&guide==='alley'&&!alleyDiscovered?Math.hypot(player.x-59.1,player.z-56.8)<.25:d<(item.asset==='Q01'?3.3:2.65);
+ if(arrived){const movingGoal=guided&&['avenue','adornment','dance','moon'].includes(guide);if(movingGoal){if(!a.reached){a.reached=true;toast(copy.arrive+' 導航會隨目標同行。');}if(d<(guide==='adornment'?5.6:2.8)){guidePath=[];return {forward:0,right:0};}}else{approach=null;navFacing=Math.atan2(-dx,-dz);if(guided){guidePath=[];guideRepath=2;toast(item.asset==='Q01'?copy.arrive:copy.talk);}else if(item.asset==='Q01')openStudy(layout.zones.find(z=>z.id===item.questZone));else openChat(item);return null;}}
  a.repath-=dt;
  if(!a.path?.length||a.repath<=0){const reach=item.asset==='Q01'?2.6:2.0,to=guided?guideDestination(guide,p):[p[0]-dx/d*reach,p[2]-dz/d*reach];const avoid=navigationBlocker();a.path=playerNavigator.path([player.x,player.z],to,avoid);if(a.path.length){const raw=[[player.x,player.z],...a.path],smooth=[raw[0]];let k=0;while(k<raw.length-1){let best=k+1;for(let n=k+2;n<Math.min(raw.length,k+9);n++){const a=raw[k],b=raw[n],steps=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.2);let clear=true;for(let j=1;j<=steps;j++)if(avoid(a[0]+(b[0]-a[0])*j/steps,a[1]+(b[1]-a[1])*j/steps)){clear=false;break;}if(clear)best=n;else break;}smooth.push(raw[best]);k=best;}a.path=smooth;}a.cursor=0;a.repath=1.2;}
  while(a.cursor<a.path.length&&Math.hypot(a.path[a.cursor][0]-player.x,a.path[a.cursor][1]-player.z)<.25)a.cursor++;
@@ -819,9 +872,9 @@ function updateInspection(){
   document.body.dataset.playerPosition=[player.x,hero.position.y,player.z].map(v=>v.toFixed(3)).join(',');document.body.dataset.heroYaw=hero.rotation.y.toFixed(3);document.body.dataset.cameraYaw=yaw.toFixed(3);document.body.dataset.carriageDistance=vehicleDistance.toFixed(3);document.body.dataset.carriageSpeed=vehicleSpeed.toFixed(3);$('district').textContent=z.name;$('coordinates').textContent=`X ${player.x.toFixed(1)} · Y ${bridgeHeight(layout,player.x,player.z).toFixed(1)} · Z ${player.z.toFixed(1)}`;
   const activeId=activeObservation(records,endingComplete||alleyDiscovered),activeZone=layout.zones.find(q=>q.id===activeId);
   const point=activeZone&&questPoint(activeZone);
-  const next=point&&Math.hypot(player.x-point[0],player.z-point[2])<3.5?activeZone:null;
+  const next=point&&Math.hypot(player.x-point[0],player.z-point[2])<(activeId==='adornment'?6:3.5)?activeZone:null;
   if(next!==nearest){nearest=next;inspectOpen=false;}
-  const npc=nearestNPC();$('touch-observe').hidden=!nearest&&!npc;$('touch-observe').textContent=nearest?'記下見聞':'與人物交談';$('inspect-title').textContent=nearest?nearest.name+(device==='desktop'?' · E 記下見聞':' · 點選記下見聞'):npc?catalog.get(npc.asset).name+(device==='desktop'?' · T 交談':' · 點選人物交談'):'自由閒逛';
+  const npc=nearestNPC();$('touch-observe').hidden=!nearest;$('touch-observe').textContent='記下見聞';$('inspect-title').textContent=nearest?nearest.name+(device==='desktop'?' · E 記下見聞':' · 點選記下見聞'):npc?npcName(npc)+(device==='desktop'?' · T 交談':' · 點選人物交談'):'自由閒逛';
   $('inspect-poem').textContent=nearest?nearest.poem:(device==='desktop'?'按 M 查看全城地圖，按 J 查看主線行程。':'點右上角地圖查看全城，點書冊查看主線行程。');
   $('inspect-intent').hidden=!inspectOpen;$('inspect-behavior').hidden=!inspectOpen;
   if(nearest){$('inspect-intent').textContent=nearest.intent;$('inspect-behavior').textContent='規劃行為：'+nearest.behavior;}
@@ -888,7 +941,7 @@ const SAVE_KEY='linan-full-city-progress-v1'+(new URLSearchParams(location.searc
 function progressData(){return {version:1,player:{x:player.x,z:player.z,yaw},records:[...records],alleyDiscovered,endingComplete,chatTurns:[...chatTurns],elapsed};}
 function saveProgress(){if(!started)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(progressData()));}catch{}}
 async function resumeProgress(){let saved;try{saved=JSON.parse(localStorage.getItem(SAVE_KEY));}catch{}if(!saved||saved.version!==1)return false;records.clear();for(const id of saved.records||[])if(observationIds.includes(id))records.add(id);alleyDiscovered=!!saved.alleyDiscovered;endingComplete=!!saved.endingComplete;elapsed=Number(saved.elapsed)||0;chatTurns.clear();for(const [k,v] of saved.chatTurns||[])chatTurns.set(k,v);jump(saved.player?.x??layout.spawn[0],saved.player?.z??layout.spawn[2],saved.player?.yaw??layout.spawnYaw);await start();updateQuest();$('ending-revisit').hidden=!endingComplete;return true;}
-gameUI=bindGameUI({THREE,renderer,formal,layout,start:async()=>{cancelGuide();records.clear();alleyDiscovered=false;endingComplete=false;chatTurns.clear();elapsed=0;jump(layout.spawn[0],layout.spawn[2],layout.spawnYaw);await start();updateQuest();saveProgress();},resume:resumeProgress,save:saveProgress,goHome:()=>{if(started)saveProgress();started=false;keys.clear();document.body.dataset.playing='false';gameUI.showTitle();},captureScene:()=>{renderer.render(scene,overview?overviewCamera:camera);return canvas.toDataURL('image/webp',.65);},getState:()=>({records,alleyDiscovered,endingComplete}),resumeLook:lockDesktopLook,releaseLook:()=>{releaseDesktopLook();keys.clear();sprint=false;touchInput?.reset();},showMap:()=>questUI?.openMap()});
+gameUI=bindGameUI({THREE,renderer,formal,layout,start:async()=>{cancelGuide();records.clear();alleyDiscovered=false;endingComplete=false;chatTurns.clear();elapsed=0;jump(layout.spawn[0],layout.spawn[2],layout.spawnYaw);await start();updateQuest();saveProgress();},resume:resumeProgress,save:saveProgress,review:startEnding,goHome:()=>{if(started)saveProgress();started=false;keys.clear();document.body.dataset.playing='false';gameUI.showTitle();},captureScene:()=>{renderer.render(scene,overview?overviewCamera:camera);return canvas.toDataURL('image/webp',.65);},getState:()=>({records,alleyDiscovered,endingComplete}),resumeLook:lockDesktopLook,releaseLook:()=>{releaseDesktopLook();keys.clear();sprint=false;touchInput?.reset();},showMap:()=>questUI?.openMap()});
 document.body.dataset.ready='true';document.body.dataset.formalAssets='92';hideLoading();
 
 questUI=bindQuestUI({layout,showMap:()=>setOverview(true),getState:()=>({records,alleyDiscovered,endingComplete,guide,path:guidePath,target:guideTarget()||(currentGoal({records,alleyDiscovered,endingComplete})?questPoint(layout.zones.find(z=>z.id===currentGoal({records,alleyDiscovered,endingComplete}))):null),player,yaw}),onNavigate:beginGuide,onCancel:cancelGuide,releaseLook:()=>{releaseDesktopLook();keys.clear();touchInput?.reset();},resumeLook:lockDesktopLook});
@@ -903,6 +956,7 @@ let saveAt=0,shadowAt=0;
 function frame(now){
   const workStart=performance.now();pathBudget=1;
   const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;
+  if(started)bridgeFlow.begin(npcItems.map(i=>{const p=positionOf(i);return {id:i.instance,x:p[0],z:p[2]};}),{player,vehicleDistance,vehicleSpeed});
   if(started&&document.body.dataset.loading!=='true'&&!questUI?.isOpen()&&!endingActive&&!$('journal-dialog').open&&!$('settings-dialog').open&&!$('asset-dialog').open&&!$('story-dialog').open&&!$('npc-dialog').open){if(!paused)elapsed+=dt;if(!overview)move(dt);const peopleAt=performance.now();if(!$('npc-dialog').open&&!$('story-dialog').open)animatePeople(dt);$('performance-status').dataset.peopleMs=(performance.now()-peopleAt).toFixed(2);cameraUpdate(dt);}
   if(chatContext)cameraUpdate(dt);
   if(endingActive){if(!endingAudio.paused&&!endingFinished){elapsed+=dt;const saved=paused;paused=false;animatePeople(dt);paused=saved;}updateEnding(dt);}
@@ -913,11 +967,13 @@ function frame(now){
   if(now>=mapNext&&!endingActive&&!overview){miniMap();mapNext=now+160;}
   updateFireworks(endingActive?endingAudio.currentTime-12.7:elapsed);dynamicBatches.update();
   const modalPaused=!!chatContext||$('story-dialog').open||$('journal-dialog').open||$('settings-dialog').open||questUI?.isOpen();
-  if(started)formal.update(dt,elapsed,{player,hero,running:sprint||touchInput?.state.run,paused:paused||modalPaused||overview,chat:chatContext?.item.instance,overview,camera:overview?overviewCamera:camera,vehicleSpeed,vehicleDistance});
-  if(started){if(overview){const id=currentGoal({records,alleyDiscovered,endingComplete});cityMap.update({player,yaw,target:id?questPoint(layout.zones.find(z=>z.id===id)):null,name:id?layout.zones.find(z=>z.id===id).name:null},overviewCamera);renderer.render(cityMap.scene,overviewCamera);}else renderer.render(scene,camera);if(now>saveAt){saveProgress();saveAt=now+5000;}if(now>shadowAt){sun.position.set(player.x-18,35,player.z+18);sun.target.position.set(player.x,0,player.z);sun.target.updateMatrixWorld();sun.shadow.needsUpdate=true;shadowAt=now+1600;}}
-  gameUI?.update(dt,started,{district:$('district').textContent,inspect:$('inspect-title').textContent,records,alleyDiscovered,endingComplete});
+  if(started||endingActive)formal.update(dt,elapsed,{player,hero,running:sprint||touchInput?.state.run,paused:paused||modalPaused||overview,chat:chatContext?.item.instance,overview,camera:overview?overviewCamera:camera,vehicleSpeed,vehicleDistance,cinema:endingActive});
+  if(activeStory?.zone==='moon')moonObservationView();
+  if(started||endingActive){if(overview){const id=currentGoal({records,alleyDiscovered,endingComplete});cityMap.update({player,yaw,target:id?questPoint(layout.zones.find(z=>z.id===id)):null,name:id?layout.zones.find(z=>z.id===id).name:null},overviewCamera);renderer.render(cityMap.scene,overviewCamera);}else renderer.render(scene,camera);if(started&&!endingActive&&now>saveAt){saveProgress();saveAt=now+5000;}if(now>shadowAt){sun.position.set(player.x-18,35,player.z+18);sun.target.position.set(player.x,0,player.z);sun.target.updateMatrixWorld();sun.shadow.needsUpdate=true;shadowAt=now+1600;}}
+  document.body.classList.toggle('ui-pointer',!started||inputBlocked());document.body.dataset.pointerHidden=String(device==='desktop'&&started&&!inputBlocked());
+  gameUI?.update(dt,started||endingActive,{district:$('district').textContent,inspect:$('inspect-title').textContent,records,alleyDiscovered,endingComplete});
   perfFrames++;const work=performance.now()-workStart;perfWork+=work;perfSamples.push(work);
-  if(now-perfWindow>=1000){const sorted=perfSamples.toSorted((a,b)=>a-b),stats={fps:Math.round(perfFrames*1000/(now-perfWindow)),cpuMs:Number((perfWork/perfFrames).toFixed(1)),p95Ms:Number(sorted[Math.floor(sorted.length*.95)].toFixed(1)),drawCalls:renderer.info.render.calls,dynamicParts:dynamicBatches.partCount,dynamicBatches:dynamicBatches.batchCount,triangles:renderer.info.render.triangles,dpr:renderer.getPixelRatio(),textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,loadedAssets:prototypesCount(),mountedInstances:Number(document.body.dataset.mountedInstances||0)};$('performance-status').textContent=`${stats.fps} FPS · 每幀 ${stats.cpuMs} ms · 繪製 ${stats.drawCalls} 次`;for(const [k,v] of Object.entries(stats))$('performance-status').dataset[k]=v;const crowd=npcItems.map(i=>({id:i.instance,p:positionOf(i),r:npcRadius(i),task:worldGroups.get(i.instance).userData.task||i.behavior?.task}));$('performance-status').dataset.crowd=JSON.stringify(crowd);const touching=[];for(let a=0;a<crowd.length;a++)for(let b=a+1;b<crowd.length;b++)if(Math.abs(crowd[a].p[1]-crowd[b].p[1])<.6&&Math.hypot(crowd[a].p[0]-crowd[b].p[0],crowd[a].p[2]-crowd[b].p[2])<crowd[a].r+crowd[b].r-.025)touching.push([crowd[a].id,crowd[b].id]);$('performance-status').dataset.overlaps=JSON.stringify(touching);for(const pair of touching)overlapSeen.add(pair.join('|'));$('performance-status').dataset.overlapHistory=JSON.stringify([...overlapSeen]);if(parent!==window)parent.postMessage({type:'linan-preview',stats,device,player:document.body.dataset.playerPosition,cameraYaw:document.body.dataset.cameraYaw,cameraMode:document.body.dataset.cameraMode,cameraPitch:pitch,touchStrength:touchInput?.state.strength||0,touchRunning:touchInput?.state.run||false,touchRegion:document.body.dataset.touchRegion||'',touchPeakStrength:Number(document.body.dataset.touchPeakStrength||0),touchRunEvents:Number(document.body.dataset.touchRunEvents||0),touchWalkEvents:Number(document.body.dataset.touchWalkEvents||0),guide:guide||'',navigationMode:document.body.dataset.navigationMode,quest:document.body.dataset.activeQuest,overlaps:touching,carriageDistance:vehicleDistance,carriageSpeed:vehicleSpeed},location.origin);perfWindow=now;perfFrames=0;perfWork=0;perfSamples=[];}
+  if(now-perfWindow>=1000){const sorted=perfSamples.toSorted((a,b)=>a-b),stats={fps:Math.round(perfFrames*1000/(now-perfWindow)),cpuMs:Number((perfWork/perfFrames).toFixed(1)),p95Ms:Number(sorted[Math.floor(sorted.length*.95)].toFixed(1)),drawCalls:renderer.info.render.calls,dynamicParts:dynamicBatches.partCount,dynamicBatches:dynamicBatches.batchCount,triangles:renderer.info.render.triangles,dpr:renderer.getPixelRatio(),textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,loadedAssets:prototypesCount(),mountedInstances:Number(document.body.dataset.mountedInstances||0)};$('performance-status').textContent=`${stats.fps} FPS · 每幀 ${stats.cpuMs} ms · 繪製 ${stats.drawCalls} 次`;for(const [k,v] of Object.entries(stats))$('performance-status').dataset[k]=v;const crowd=npcItems.map(i=>({id:i.instance,p:positionOf(i),r:npcRadius(i),task:worldGroups.get(i.instance).userData.task||i.behavior?.task}));$('performance-status').dataset.crowd=JSON.stringify(crowd);const touching=[];for(let a=0;a<crowd.length;a++)for(let b=a+1;b<crowd.length;b++)if(Math.abs(crowd[a].p[1]-crowd[b].p[1])<.6&&Math.hypot(crowd[a].p[0]-crowd[b].p[0],crowd[a].p[2]-crowd[b].p[2])<crowd[a].r+crowd[b].r-.025)touching.push([crowd[a].id,crowd[b].id]);$('performance-status').dataset.bridgeCounts=JSON.stringify(bridgeFlow.counts());$('performance-status').dataset.walkerProgress=JSON.stringify(walkers.map(a=>({id:a.item.instance,travel:+a.travel.toFixed(1),visits:a.visits,bridge:a.bridgeX})));$('performance-status').dataset.overlaps=JSON.stringify(touching);for(const pair of touching)overlapSeen.add(pair.join('|'));$('performance-status').dataset.overlapHistory=JSON.stringify([...overlapSeen]);if(parent!==window)parent.postMessage({type:'linan-preview',stats,device,player:document.body.dataset.playerPosition,cameraYaw:document.body.dataset.cameraYaw,cameraMode:document.body.dataset.cameraMode,cameraPitch:pitch,touchStrength:touchInput?.state.strength||0,touchRunning:touchInput?.state.run||false,touchRegion:document.body.dataset.touchRegion||'',touchPeakStrength:Number(document.body.dataset.touchPeakStrength||0),touchRunEvents:Number(document.body.dataset.touchRunEvents||0),touchWalkEvents:Number(document.body.dataset.touchWalkEvents||0),guide:guide||'',navigationMode:document.body.dataset.navigationMode,quest:document.body.dataset.activeQuest,overlaps:touching,carriageDistance:vehicleDistance,carriageSpeed:vehicleSpeed},location.origin);perfWindow=now;perfFrames=0;perfWork=0;perfSamples=[];}
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

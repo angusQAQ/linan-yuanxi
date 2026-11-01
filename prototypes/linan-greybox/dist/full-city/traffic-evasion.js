@@ -1,29 +1,31 @@
-import {carriagePose} from './navigation.js?v=20261025-40';
+import {carriagePose} from './navigation.js?v=20261101-45';
 export function convoyCorridor(distance,speed){
- const points=[],reach=Math.max(10,speed*3.8+5);
+ const points=[],reach=Math.max(10,speed*5.5+6);
  for(let d=-2;d<=reach;d+=.6)points.push(carriagePose(distance+d));points.lanes=[points.map(p=>({...p,x:p.x-Math.sin(p.yaw)*3.9,z:p.z-Math.cos(p.yaw)*3.9}))];const all=points.concat(...points.lanes);points.bounds={x0:Math.min(...all.map(p=>p.x)),x1:Math.max(...all.map(p=>p.x)),z0:Math.min(...all.map(p=>p.z)),z1:Math.max(...all.map(p=>p.z))};return points;
 }
 export function closestCorridor(x,z,points){
- const box=points.bounds;if(box&&(x<box.x0-2.7||x>box.x1+2.7||z<box.z0-2.7||z>box.z1+2.7))return {distance:Infinity};let best=null;
+ const box=points.bounds;if(box&&(x<box.x0-4.5||x>box.x1+4.5||z<box.z0-4.5||z>box.z1+4.5))return {distance:Infinity};let best=null;
  for(const chain of [points,...(points.lanes||[])])for(let i=1;i<chain.length;i++){
   const a=chain[i-1],b=chain[i],dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1))),px=a.x+dx*t,pz=a.z+dz*t,d=Math.hypot(x-px,z-pz);
   if(!best||d<best.distance)best={x:px,z:pz,yaw:Math.atan2(-dx,-dz),distance:d};
  }
  return best;
 }
-export function convoyReserved(fromX,fromZ,x,z,points){const a=closestCorridor(fromX,fromZ,points),b=closestCorridor(x,z,points);return b.distance<1.75&&b.distance<a.distance-.0001;}
+export function convoyReserved(fromX,fromZ,x,z,points){const a=closestCorridor(fromX,fromZ,points),b=closestCorridor(x,z,points);return b.distance<2.05&&b.distance<a.distance-.0001;}
 // Pedestrians react about four seconds before the horse reaches them. On a
 // bridge they use its safe side band, rather than attempting to cross a rail.
-export function yieldToConvoy(state,{points,dt,layout,valid,seed=0}){
- const close=closestCorridor(state.x,state.z,points);if(!close||close.distance>2.35)return false;
+export function yieldToConvoy(state,{points,dt,layout,valid,seed=0,padding=0}){
+ const close=closestCorridor(state.x,state.z,points);if(!close||close.distance>4.2+padding)return false;
  const nx=Math.cos(close.yaw),nz=-Math.sin(close.yaw),signed=(state.x-close.x)*nx+(state.z-close.z)*nz;
- if(Math.abs(signed)>1.95)return false;
- const bridge=layout.bridges.find(b=>Math.abs(state.x-b.x)<3.6&&Math.abs(state.z)<13),clearance=bridge?bridge.walkHalfWidth-.57:2.55;
- const side=state.trafficSide||Math.sign(signed)||(seed%2?1:-1);let goal=null;
+ if(Math.abs(signed)>3.3+padding)return false;
+ const bridge=layout.bridges.find(b=>Math.abs(state.x-b.x)<3.6&&Math.abs(state.z)<13),clearance=bridge?bridge.walkHalfWidth-.57:3.6+padding;
+ const side=Math.abs(signed)>.3?Math.sign(signed):state.trafficSide||(seed%2?1:-1);let goal=null;
  for(const sign of [side,-side]){
   for(const along of [0,.6,-.6,1.2,-1.2,2.0,-2.0,2.6,-2.6]){
    const x=close.x+nx*sign*clearance-Math.sin(close.yaw)*along,z=close.z+nz*sign*clearance-Math.cos(close.yaw)*along;
-   if(closestCorridor(x,z,points).distance>1.50&&valid(x,z)){goal={x,z,sign};break;}
+   if(closestCorridor(x,z,points).distance<=1.50)continue;
+   const dx=x-state.x,dz=z-state.z,d=Math.hypot(dx,dz),step=Math.min(d,2.5*dt),nextX=state.x+dx/(d||1)*step,nextZ=state.z+dz/(d||1)*step;
+   if(!valid(nextX,nextZ))continue;goal={x,z,sign};break;
   }
   if(goal)break;
  }

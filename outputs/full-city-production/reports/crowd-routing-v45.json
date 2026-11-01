@@ -1,0 +1,30 @@
+{
+  "walkers": 61,
+  "stops": 732,
+  "invalidStops": 0,
+  "fallbackStops": 0,
+  "paths": [
+    {
+      "bridge": -44,
+      "count": 39,
+      "clear": true,
+      "centre": true
+    },
+    {
+      "bridge": 0,
+      "count": 37,
+      "clear": true,
+      "centre": true
+    },
+    {
+      "bridge": 44,
+      "count": 39,
+      "clear": true,
+      "centre": true
+    }
+  ],
+  "bridgeAdmissionCap": true,
+  "sameFrameAdmissionCap": true,
+  "playerExcludedFromCapacity": true,
+  "initialNPCsOnVehicleLane": []
+}

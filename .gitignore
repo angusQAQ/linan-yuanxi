@@ -39,6 +39,10 @@ node_modules/
 !/outputs/full-city-production/web-cache-quality-v2/
 !/outputs/full-city-production/web-cache-quality-v2/*.glb
 !/prototypes/linan-greybox/dist/full-city/models/*.glb
+!/prototypes/linan-greybox/dist/full-city/environment/*.glb
+!/outputs/full-city-production/models/
+/outputs/full-city-production/models/*
+!/outputs/full-city-production/models/E12-song-city-wall-preview.glb
 
 # Preserve asset inventories, audit results and rebuilding scripts.
 !/outputs/model-assets/

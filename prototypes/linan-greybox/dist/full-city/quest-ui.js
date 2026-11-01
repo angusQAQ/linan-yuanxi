@@ -1,5 +1,5 @@
-import {controlsFor} from './device-copy.js?v=20261025-40';
-import {studies} from './learning.js?v=20261025-40';
+import {controlsFor} from './device-copy.js?v=20261101-45';
+import {studies} from './learning.js?v=20261101-45';
 
 export const itinerary=['lantern','avenue','dance','adornment','moon','alley'];
 const names={lantern:'東風夜放花千樹',avenue:'寶馬雕車香滿路',dance:'一夜魚龍舞',adornment:'笑語盈盈暗香去',moon:'玉壺光轉',alley:'燈火闌珊處'};

@@ -1,0 +1,29 @@
+{
+  "meanQuayWalkers": 0.78,
+  "maxQuayWalkers": 3,
+  "quietDistrictEntries": 0,
+  "seconds": 300,
+  "dt": 0.05,
+  "walkers": 61,
+  "carriageDistance": 837.62,
+  "carriageCircuits": 2.67,
+  "carriageWaitSeconds": 0,
+  "vehicleContacts": 0,
+  "vehicleContactNPCs": [],
+  "maxBridgeOccupancy": [
+    1,
+    0,
+    1
+  ],
+  "centreLaneViolations": 0,
+  "maidenTravel": 194.44,
+  "maidenStop": 3,
+  "stopped": [],
+  "minimumWalked": 111.25,
+  "visits": 275,
+  "centreBridgeCrossing": {
+    "completed": true,
+    "seconds": 11.15,
+    "blockedSeconds": 0
+  }
+}

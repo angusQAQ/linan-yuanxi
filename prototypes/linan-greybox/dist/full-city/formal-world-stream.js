@@ -1,12 +1,13 @@
+import {stoneRoadMaterial} from './stone-road.js?v=20261101-45';
 import * as T from 'three';
 import {GLTFLoader} from './GLTFLoader.js';
 import {MeshoptDecoder} from './utils/meshopt_decoder.module.js';
 import {clone as cloneSkinned} from './utils/SkeletonUtils.js';
-import {chooseActorClip,clipSpeed} from './actor-actions.js?v=20261025-40';
-import {bridgeHeight} from './spatial.js?v=20261025-40';
+import {chooseActorClip,clipSpeed} from './actor-actions.js?v=20261101-45';
+import {bridgeHeight} from './spatial.js?v=20261101-45';
 
 export async function buildFormalWorld({scene,layout,groups,renderer,device,onProgress}){
- const assets=await fetch('./assets.json?v=20261025-40').then(r=>r.json()),manager=new T.LoadingManager(),loader=new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
+ const assets=await fetch('./assets.json?v=20261101-45').then(r=>r.json()),manager=new T.LoadingManager(),loader=new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
  const prototypes=new Map(),seatedPrototypes=new Map(),actors=[],attachments=[],staticEntries=[],dynamicEntries=[],batchMeshes=[],mounted=new Map(),pendingAssets=new Map();
  const heldOwners=new Set(layout.instances.filter(i=>i.heldBy).map(i=>i.heldBy));
  const isPhone=device==='iphone',range=isPhone?48:device==='ipad'?64:90,loadRadius=isPhone?32:device==='ipad'?38:44,unloadRadius=loadRadius+18;
@@ -27,7 +28,8 @@ export async function buildFormalWorld({scene,layout,groups,renderer,device,onPr
   if(key==='wall'&&wallPreview||key.endsWith('-seated')&&seatedPrototypes.has(key.slice(0,3))||prototypes.has(key))return;
   if(pendingAssets.has(key))return pendingAssets.get(key);
   const task=(async()=>{const id=key.slice(0,3),url=key==='wall'?'./environment/city-wall-preview.glb':key.endsWith('-seated')?'./models/'+key+'.glb':assets[key].url;
-   const gltf=await loader.loadAsync(url+'?v=20261025-40');setup(gltf.scene,id);
+   // GLB content revisions are independent of UI/code cache revisions.
+   const gltf=await loader.loadAsync(url+'?v='+(assets[id]?.revision||'20261025-40'));setup(gltf.scene,id);
    if(key==='wall')wallPreview=gltf;else if(key.endsWith('-seated')){gltf.animations[0].name=id+'_SitPicnic';seatedPrototypes.set(id,gltf);}else prototypes.set(key,gltf);
    loaded++;fetched.add(key);document.body.dataset.assetFetchHistory=JSON.stringify([...fetched]);document.body.dataset.loadedAssetTypes=String(prototypes.size+seatedPrototypes.size);return gltf;
   })();pendingAssets.set(key,task);try{return await task;}finally{pendingAssets.delete(key);}
@@ -163,13 +165,13 @@ export async function buildFormalWorld({scene,layout,groups,renderer,device,onPr
  }
  function streamTick(state){lastState=state;if(!job&&(performance.now()>nextPlan)){nextPlan=performance.now()+1600;const x=state.player.x,z=state.player.z;if(!wide||!lastAll)ensureAround(x,z).catch(()=>{});}}
  function canEnter(x,z){const key=Math.floor(x/5)+','+Math.floor(z/5);if(readyCache.has(key))return readyCache.get(key);const okay=layout.instances.every(i=>{if(!renderable(i)||!['B','S','N'].includes(i.asset[0]))return true;const [px,pz]=position(i);return Math.hypot(px-x,pz-z)>13||mounted.has(i.instance);});readyCache.set(key,okay);return okay;}
- async function setWideView(value,progress){wide=value;if(value&&lastState)await ensureAround(lastState.player.x,lastState.player.z,{all:true,onProgress:progress});else {lastCentre=null;lastAll=false;}}
+ async function setWideView(value,progress){wide=value;if(value)await ensureAround(lastState?.player.x??layout.spawn[0],lastState?.player.z??layout.spawn[2],{all:true,onProgress:progress});else {lastCentre=null;lastAll=false;}}
  const p=new T.Vector3(),q=new T.Vector3(),forward=new T.Vector3(),matrix=new T.Matrix4(),frustum=new T.Frustum(),sphere=new T.Sphere();
  function update(dt,time,state){
   streamTick(state);lightTimer-=dt;scene.updateMatrixWorld();state.camera.updateMatrixWorld();frustum.setFromProjectionMatrix(matrix.multiplyMatrices(state.camera.projectionMatrix,state.camera.matrixWorldInverse));
   for(const actor of actors){
    const {root,object,item}=actor;root.getWorldPosition(p);const d=Math.hypot(p.x-state.camera.position.x,p.z-state.camera.position.z);sphere.center.copy(p).add(new T.Vector3(0,1,0));sphere.radius=item.asset.startsWith('V')?4:2;
-   const visible=item.asset==='C01'||d<range&&frustum.intersectsSphere(sphere);object.visible=visible;
+   const visible=item.asset==='C01'||d<(state.cinema?120:range)&&frustum.intersectsSphere(sphere);object.visible=visible;
    let speed=actor.lastPosition?p.distanceTo(actor.lastPosition)/Math.max(dt,.001):0;
    actor.lastPosition??=p.clone();actor.lastPosition.copy(p);actor.pending+=dt;
    if(!visible)continue;
@@ -193,7 +195,7 @@ export async function buildFormalWorld({scene,layout,groups,renderer,device,onPr
   scene.updateMatrixWorld();
   for(const attachment of attachments){if(attachment.kind==='head')continue;if(attachment.item.asset.startsWith('L')){const prop=groups.get(attachment.item.instance),parent=prop.parent,h=assets[attachment.item.asset].dimensions[1]*prop.userData.model.scale.y;attachment.hand.getWorldPosition(p);p.y+=.025-h;prop.position.copy(parent.worldToLocal(p));const owner=groups.get(attachment.item.heldBy);prop.quaternion.copy(parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(owner.getWorldQuaternion(new T.Quaternion())));prop.updateWorldMatrix(false,true);continue;}if(!['P12','P16'].includes(attachment.item.asset))continue;const owner=groups.get(attachment.item.heldBy),actor=owner.userData.actor,left=actor.object.getObjectByName('handL'),right=actor.object.getObjectByName('handR'),prop=groups.get(attachment.item.instance);if(!left||!right)continue;left.getWorldPosition(p);right.getWorldPosition(q);const worldQ=new T.Quaternion();if(attachment.item.asset==='P12'){const axis=p.clone().sub(q).normalize();worldQ.setFromUnitVectors(new T.Vector3(1,0,0),axis);p.add(q).multiplyScalar(.5);}else{const carried=layout.instances.find(i=>i.heldBy===attachment.item.heldBy&&['L03','L09','L10','L11'].includes(i.asset));const tip=carried?groups.get(carried.instance).localToWorld(new T.Vector3(0,carried.asset==='L09'?.03:carried.asset==='L03'?assets.L03.dimensions[1]*.4:.06,carried.asset==='L09'?.28:0)):p;const up=tip.clone().sub(q).normalize();if(carried){const targetHeight=q.distanceTo(tip)+.18;prop.userData.model.scale.y=targetHeight/assets.P16.dimensions[1];}worldQ.setFromUnitVectors(new T.Vector3(0,1,0),up);p.copy(q).addScaledVector(up,-.18);}const parent=prop.parent;prop.position.copy(parent.worldToLocal(p));prop.quaternion.copy(parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(worldQ));prop.updateWorldMatrix(false,true);}
   for(const b of batchMeshes){
-   if(!b.dynamic){const centre=b.mesh.boundingSphere?.center;b.mesh.visible=state.overview||!centre||Math.hypot(centre.x-state.camera.position.x,centre.z-state.camera.position.z)<range+b.mesh.boundingSphere.radius;continue;}
+   if(!b.dynamic){const centre=b.mesh.boundingSphere?.center;b.mesh.visible=state.overview||state.cinema||!centre||Math.hypot(centre.x-state.camera.position.x,centre.z-state.camera.position.z)<range+b.mesh.boundingSphere.radius;continue;}
    let n=0;for(const e of b.list){let visible=true;for(let parent=e.mesh;parent&&parent!==scene;parent=parent.parent)if(!parent.visible){visible=false;break;}if(!visible)continue;if(!e.mesh.geometry.boundingSphere)e.mesh.geometry.computeBoundingSphere();sphere.copy(e.mesh.geometry.boundingSphere).applyMatrix4(e.mesh.matrixWorld);if(!frustum.intersectsSphere(sphere))continue;b.mesh.setMatrixAt(n++,e.mesh.matrixWorld);}b.mesh.count=n;b.mesh.instanceMatrix.needsUpdate=true;
   }
   const horse=groups.get('V03-001'),lift=horse.position.y;
@@ -219,7 +221,8 @@ export async function buildFormalWorld({scene,layout,groups,renderer,device,onPr
   document.body.dataset.animationClip=actors.find(a=>a.item.asset==='C01')?.clip||'';
   document.body.dataset.animatedActors=actors.filter(a=>a.object.visible).length;
  }
- return {update,prototypes,actors,assets,attachments,batches:batchMeshes,environment,ensureAround,canEnter,setWideView};
+ function occludes(from,to){const delta=to.clone().sub(from),distance=delta.length();const ray=new T.Raycaster(from,delta.normalize(),.08,Math.max(.08,distance-.25));return ray.intersectObjects(batchMeshes.filter(b=>!b.dynamic&&/^[BS]/.test(b.list[0].item.asset)).map(b=>b.mesh),false).length>0;}
+ return {update,prototypes,actors,assets,attachments,batches:batchMeshes,environment,ensureAround,canEnter,setWideView,occludes};
 }
 
 async function buildRoad(scene,layout,manager){
@@ -236,9 +239,9 @@ async function buildRoad(scene,layout,manager){
  for(const bridge of layout.bridges)for(const side of [-1,1]){
   const p=[],u=[],w=2.17;for(let n=0;n<5;n++){const z0=side*(11+n*.25),z1=side*(11+(n+1)*.25),h0=bridgeHeight(layout,bridge.x,z0)+.012,h1=bridgeHeight(layout,bridge.x,z1)+.012;
    const corners=[[-w,h0,z0],[w,h0,z0],[w,h1,z1],[-w,h1,z1]];for(const k of (side>0?[0,2,1,0,3,2]:[0,1,2,0,2,3])){const c=corners[k];p.push(bridge.x+c[0],c[1],c[2]);u.push(bridge.x+c[0],c[2]);}}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.computeVertexNormals();const m=new T.Mesh(g,new T.MeshStandardMaterial({map,roughness:.95,side:T.DoubleSide,color:'#b6a58a'}));scene.add(m);
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.computeVertexNormals();const m=new T.Mesh(g,stoneRoadMaterial(map));scene.add(m);
  }
- const mat=new T.MeshStandardMaterial({map,color:'#b6a58a',roughness:.95});const mesh=new T.Mesh(geo,mat);mesh.receiveShadow=true;scene.add(mesh);return mesh;
+ const mat=stoneRoadMaterial(map);const mesh=new T.Mesh(geo,mat);mesh.receiveShadow=true;scene.add(mesh);return mesh;
 }
 
 async function buildEnvironment(scene,layout,device,manager){
@@ -247,7 +250,7 @@ async function buildEnvironment(scene,layout,device,manager){
  const waterMaterial=new T.MeshStandardMaterial({color:'#183d48',roughness:.22,metalness:.65});
  const water=new T.Mesh(new T.PlaneGeometry(260,18,100,14),waterMaterial);water.rotation.x=-Math.PI/2;water.position.y=-.7;scene.add(water);
  let waterShader;waterMaterial.onBeforeCompile=shader=>{shader.uniforms.nightTime={value:0};shader.vertexShader='uniform float nightTime;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.z+=sin(position.x*1.6+nightTime*.8)*.023+cos(position.y*2.4+nightTime*.55)*.018;');waterShader=shader;};
- const loader=new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder),grass=await loader.loadAsync('./environment/grass-tuft.glb'),scatter=await fetch('./environment/grass-scatter.json?v=20261025-40').then(r=>r.json());
+ const loader=new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder),grass=await loader.loadAsync('./environment/grass-tuft.glb'),scatter=await fetch('./environment/grass-scatter.json?v=20261101-45').then(r=>r.json());
  let source;grass.scene.updateMatrixWorld(true);grass.scene.traverse(o=>{if(o.isMesh)source=o;});const geometry=source.geometry.clone().applyMatrix4(source.matrixWorld),grassMat=new T.MeshStandardMaterial({color:'#4b6841',roughness:1,side:T.DoubleSide});
  let grassShader;grassMat.onBeforeCompile=shader=>{shader.uniforms.nightTime={value:0};shader.vertexShader='uniform float nightTime;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=sin(nightTime*1.1+instanceMatrix[3].x*.4+instanceMatrix[3].z*.3)*position.y*.16;');grassShader=shader;};
  const cells=new Map();for(const v of scatter){const key=Math.floor(v[0]/12)+','+Math.floor(v[2]/12);if(!cells.has(key))cells.set(key,[]);cells.get(key).push(v);}

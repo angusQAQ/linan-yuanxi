@@ -1,14 +1,16 @@
-import {colliderFor,walkable} from './spatial.js?v=20261025-40';
+import {bridgeLanePath} from './crowd-routing.js?v=20261101-45';
+import {colliderFor,walkable} from './spatial.js?v=20261101-45';
 
 export const speeds={npc:1.45,child:1.25,carriage:2.8,walk:3.6,run:7.6,doubleTapMs:320};
 export const cityStops=[
- {point:[-46,35],task:'賞燈',wait:6}, {point:[-42,24],task:'購買小吃',wait:8},
- {point:[-46,-24],task:'飲茶',wait:7}, {point:[0,-32],task:'觀看魚龍舞',wait:10},
- {point:[46,-26],task:'挑選頭飾',wait:8}, {point:[29,16],task:'河畔賞月',wait:8},
- {point:[14,17],task:'逛橋市攤位',wait:7}, {point:[42,32],task:'沿街閒逛',wait:4},
- {point:[-14,40],task:'與街坊閒談',wait:6}, {point:[2,-16],task:'沿河賞燈',wait:6},
- {point:[53,-49],task:'塔下小園賞月',wait:9},
+ {point:[-46,35],task:'在燈市賞燈',wait:8},{point:[-60,48],task:'逛南城小街',wait:9},
+ {point:[-46,-24],task:'在西街飲茶',wait:8},{point:[-61,-48],task:'散步看街景',wait:8},
+ {point:[0,-32],task:'觀看魚龍舞',wait:10},{point:[-20,-50],task:'在舞場外看花燈',wait:9},
+ {point:[46,-26],task:'挑選頭飾',wait:10},{point:[53,-49],task:'塔下小園賞月',wait:12},
+ {point:[42,32],task:'在東街看攤販',wait:9},{point:[61,29],task:'逛東城小街',wait:8},
+ {point:[-14,40],task:'與街坊閒談',wait:10},{point:[22,51],task:'沿南城賞燈',wait:8},
 ];
+
 function blockedSegment(from,to,avoid){
  if(!avoid)return false;
  const steps=Math.max(1,Math.ceil(Math.hypot(to[0]-from[0],to[1]-from[1])/.25));
@@ -29,11 +31,14 @@ export function createNavigator(layout,radius=.33,options={}){
  const coords=k=>[k%width+x0,Math.floor(k/width)+z0];
  for(let z=z0;z<z0+height;z++)for(let x=x0;x<x0+width;x++){
   const k=key(x,z);cells[k]=walkable(layout,obstacles,x,z,radius)?1:0;cost[k]=3;
+  if(options.pedestrian&&x>50&&z>44)cells[k]=0;
+  if(options.pedestrian&&Math.abs(z)<20.05){const b=layout.bridges.find(b=>Math.abs(x-b.x)<b.walkHalfWidth);if(b&&(Math.abs(x-b.x)<.9||options.bridgeX!==undefined&&b.x!==options.bridgeX))cells[k]=0;}
   if(options.roadIds&&!layout.roads.some(road=>options.roadIds.includes(road.id)&&x>=Math.min(road.a[0],road.b[0])-road.width/2+radius&&x<=Math.max(road.a[0],road.b[0])+road.width/2-radius&&z>=Math.min(road.a[1],road.b[1])-road.width/2+radius&&z<=Math.max(road.a[1],road.b[1])+road.width/2-radius))cells[k]=0;
   for(const road of layout.roads){
    const [ax,az]=road.a,[bx,bz]=road.b;
    if(x>=Math.min(ax,bx)-road.width/2&&x<=Math.max(ax,bx)+road.width/2&&z>=Math.min(az,bz)-road.width/2&&z<=Math.max(az,bz)+road.width/2)cost[k]=1;
   }
+  if(options.pedestrian&&Math.abs(z)>10&&Math.abs(z)<18)cost[k]+=4;
   // Prefer walking bands beside the vehicle lane, while still allowing crossings.
   if(Math.abs(x+44)<1.8||Math.abs(x-44)<1.8||Math.abs(z+34)<1.8||Math.abs(z-40)<1.8)cost[k]+=1.8;
  }
@@ -49,7 +54,11 @@ export function createNavigator(layout,radius=.33,options={}){
  function path(from,to,avoid){
   avoid=avoid?.point||avoid;
   // A path query checks the same quarter-grid points from adjacent edges repeatedly.
-  const predicate=avoid,checks=new Map();if(predicate)avoid=(x,z)=>{
+  const predicate=avoid,checks=new Map(),lane=to[1]<from[1]?1:-1;if(predicate)avoid=(x,z)=>{
+   // Test the same fractional bridge lane that the returned route will use.
+   // Testing the integer grid at ±1 m falsely blocks the safe ±1.6 m lane.
+   if(options.pedestrian&&Math.abs(z)<20.05){const b=layout.bridges.find(b=>Math.abs(x-b.x)<b.walkHalfWidth+.35);if(b)x=b.x+lane*1.6;}
+
    // Far-away pedestrians move before arrival; use the static road graph there,
    // then replan locally when someone actually obstructs the next steps.
    if((x-from[0])**2+(z-from[1])**2>36&&(x-to[0])**2+(z-to[1])**2>6.25)return false;
@@ -69,7 +78,7 @@ export function createNavigator(layout,radius=.33,options={}){
   }
   if(start!==goal&&parent[goal]===-1)return [];
   const out=[];for(let k=goal;k!==-1;k=parent[k]){out.push(coords(k));if(k===start)break;}
-  return out.reverse();
+  const ordered=out.reverse();return options.pedestrian?bridgeLanePath(layout,ordered,from,to):ordered;
  }
  return {path,obstacles};
 }
@@ -105,7 +114,10 @@ export function pedestrianBlocked(current,look,speed,from,x,z,family=false){
  const oldGap=Math.min(...offsets.map(([ox,oz])=>clearance(current,from[0]+ox,from[1]+oz)));
  const newGap=Math.min(...offsets.map(([ox,oz])=>clearance(current,x+ox,z+oz)));
  // Someone already inside the comfort buffer can step away from the stopped vehicle.
- if(newGap<.62&&!(oldGap<.62&&newGap>oldGap+1e-5&&newGap>.34))return true;
+ // A pedestrian already in the comfort buffer must be able to step sideways:
+ // a rectangle's signed clearance stays constant until its corner is cleared.
+ if(oldGap<.72&&newGap>=oldGap-1e-5&&newGap>.34)return false;
+ if(newGap<.62)return true;
  return speed>.2&&offsets.some(([ox,oz])=>carriageSwept(current,look,x+ox,z+oz,.62));
 }
 export function carriageSwept(from,to,x,z,r=.36){
@@ -115,9 +127,16 @@ export function carriageSwept(from,to,x,z,r=.36){
 }
 export function stepTraffic(distance,speed,dt,people){
  const current=carriagePose(distance),nextSpeed=Math.min(speeds.carriage,speed+dt*1.6);
- const braking=carriagePose(distance+nextSpeed*nextSpeed/4+.5);
- const waiting=people.some(p=>carriageSwept(current,braking,p[0],p[1],.45));
- return waiting?{distance,speed:0,waiting}:{distance:distance+nextSpeed*dt,speed:nextSpeed,waiting};
+ const reach=nextSpeed*dt+.12,ahead=Array.from({length:4},(_,n)=>carriagePose(distance+reach*n/3));
+ const waiting=people.some(p=>ahead.some(pose=>carriageContains(pose,p[0],p[1],(p[2]??.48)+.04)));
+ if(waiting){
+  // Keep priority with a short, safe slow approach while a pedestrian clears
+  // the comfort buffer; retain a hard guard for actual occupied space.
+  const slow=Math.min(nextSpeed,.45),next=carriagePose(distance+slow*dt);
+  if(!people.some(p=>carriageContains(next,p[0],p[1],(p[2]??.48)+.01)))return {distance:distance+slow*dt,speed:slow,waiting:false};
+  return {distance,speed:0,waiting:true};
+ }
+ return {distance:distance+nextSpeed*dt,speed:nextSpeed,waiting:false};
 }
 export function stepWalker(state,dt,nav,stop,blocked){
  if(state.repathWait>0){state.repathWait=Math.max(0,state.repathWait-dt);state.moving=false;return 'yield';}
