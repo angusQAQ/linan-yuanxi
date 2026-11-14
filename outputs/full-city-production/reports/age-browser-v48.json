@@ -1,0 +1,370 @@
+[
+  {
+    "build": "20261114-48",
+    "busVolumes": {
+      "ambience": 0.6000000238418579,
+      "effects": 0.6499999761581421,
+      "master": 1,
+      "music": 0.4000000059604645,
+      "voices": 0.8500000238418579
+    },
+    "case": "elder-man-and-children",
+    "context": "running",
+    "errors": [],
+    "history": [
+      {
+        "context": "street",
+        "file": "voices/vendor-c19-1.mp3",
+        "key": "vendor-c19-1",
+        "kind": "vendor",
+        "npc": "C19-001",
+        "profile": "man",
+        "text": "蒸包出籠，皮鬆餡香，請趁熱品嘗。",
+        "voiceRevision": 47
+      },
+      {
+        "context": "street",
+        "file": "voices-v48/vendor-c17-1.mp3",
+        "key": "vendor-c17-1",
+        "kind": "vendor",
+        "npc": "C17-001",
+        "profile": "elder_man",
+        "text": "魚燈兔燈，新製花燈，請來挑選。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "child",
+        "file": "voices-v48/chat-child-boy-1.mp3",
+        "key": "chat-child-boy-1",
+        "kind": "chat",
+        "npc": "C05-001",
+        "profile": "boy",
+        "text": "快看，那盞兔子燈的耳朵真長。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "child",
+        "file": "voices-v48/chat-child-girl-2.mp3",
+        "key": "chat-child-girl-2",
+        "kind": "chat",
+        "npc": "C06-001",
+        "profile": "girl",
+        "text": "我還想看看魚燈，等會兒一起過去吧。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "street",
+        "file": "voices/vendor-c19-2.mp3",
+        "key": "vendor-c19-2",
+        "kind": "vendor",
+        "npc": "C19-001",
+        "profile": "man",
+        "text": "熱包子新蒸好，賞燈走累了，來嘗一個。",
+        "voiceRevision": 47
+      },
+      {
+        "context": "street",
+        "file": "voices-v48/vendor-c17-2.mp3",
+        "key": "vendor-c17-2",
+        "kind": "vendor",
+        "npc": "C17-001",
+        "profile": "elder_man",
+        "text": "花燈明亮，提一盞同遊元夕。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "street",
+        "file": "voices/vendor-c19-3.mp3",
+        "key": "vendor-c19-3",
+        "kind": "vendor",
+        "npc": "C19-001",
+        "profile": "man",
+        "text": "蒸籠正冒熱氣，請來選一份點心。",
+        "voiceRevision": 47
+      },
+      {
+        "context": "street",
+        "file": "voices-v48/vendor-c17-3.mp3",
+        "key": "vendor-c17-3",
+        "kind": "vendor",
+        "npc": "C17-001",
+        "profile": "elder_man",
+        "text": "彩繪花燈，竹骨精巧，請慢慢看。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "street",
+        "file": "voices/vendor-c19-1.mp3",
+        "key": "vendor-c19-1",
+        "kind": "vendor",
+        "npc": "C19-001",
+        "profile": "man",
+        "text": "蒸包出籠，皮鬆餡香，請趁熱品嘗。",
+        "voiceRevision": 47
+      },
+      {
+        "context": "street",
+        "file": "voices/chat-street-young_woman-1.mp3",
+        "key": "chat-street-young_woman-1",
+        "kind": "chat",
+        "npc": "C08-006",
+        "profile": "young_woman",
+        "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。",
+        "voiceRevision": 47
+      },
+      {
+        "context": "street",
+        "file": "voices/chat-street-man-2.mp3",
+        "key": "chat-street-man-2",
+        "kind": "chat",
+        "npc": "C10-004",
+        "profile": "man",
+        "text": "難得元夕佳節，不妨沿街慢慢走一走。",
+        "voiceRevision": 47
+      }
+    ],
+    "levels": {
+      "carriage": 0,
+      "flute": 0,
+      "market": 0.3,
+      "river": 0
+    },
+    "musicDuck": 0.3788850605487823,
+    "musicDuration": 3600.068005,
+    "musicPlaying": true,
+    "musicTime": 72.9,
+    "narrationVolume": 0.8,
+    "revision": 48,
+    "settings": {
+      "ambience": 0.6,
+      "effects": 0.65,
+      "master": 1,
+      "music": 0.4,
+      "voices": 0.85,
+      "volume": 0.8
+    },
+    "unlocked": true,
+    "voiceCache": 10,
+    "voices": [
+      {
+        "key": "chat-street-man-2",
+        "npc": "C10-004",
+        "profile": "man"
+      }
+    ]
+  },
+  {
+    "build": "20261114-48",
+    "busVolumes": {
+      "ambience": 0.6000000238418579,
+      "effects": 0.6499999761581421,
+      "master": 1,
+      "music": 0.4000000059604645,
+      "voices": 0.8500000238418579
+    },
+    "case": "elder-woman-vendor",
+    "context": "running",
+    "errors": [],
+    "history": [
+      {
+        "context": "street",
+        "file": "voices/vendor-c19-1.mp3",
+        "key": "vendor-c19-1",
+        "kind": "vendor",
+        "npc": "C19-001",
+        "profile": "man",
+        "text": "蒸包出籠，皮鬆餡香，請趁熱品嘗。",
+        "voiceRevision": 47
+      },
+      {
+        "context": "street",
+        "file": "voices-v48/vendor-c17-1.mp3",
+        "key": "vendor-c17-1",
+        "kind": "vendor",
+        "npc": "C17-001",
+        "profile": "elder_man",
+        "text": "魚燈兔燈，新製花燈，請來挑選。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "child",
+        "file": "voices-v48/chat-child-boy-1.mp3",
+        "key": "chat-child-boy-1",
+        "kind": "chat",
+        "npc": "C05-001",
+        "profile": "boy",
+        "text": "快看，那盞兔子燈的耳朵真長。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "child",
+        "file": "voices-v48/chat-child-girl-2.mp3",
+        "key": "chat-child-girl-2",
+        "kind": "chat",
+        "npc": "C06-001",
+        "profile": "girl",
+        "text": "我還想看看魚燈，等會兒一起過去吧。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "street",
+        "file": "voices/vendor-c19-2.mp3",
+        "key": "vendor-c19-2",
+        "kind": "vendor",
+        "npc": "C19-001",
+        "profile": "man",
+        "text": "熱包子新蒸好，賞燈走累了，來嘗一個。",
+        "voiceRevision": 47
+      },
+      {
+        "context": "street",
+        "file": "voices-v48/vendor-c17-2.mp3",
+        "key": "vendor-c17-2",
+        "kind": "vendor",
+        "npc": "C17-001",
+        "profile": "elder_man",
+        "text": "花燈明亮，提一盞同遊元夕。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "street",
+        "file": "voices/vendor-c19-3.mp3",
+        "key": "vendor-c19-3",
+        "kind": "vendor",
+        "npc": "C19-001",
+        "profile": "man",
+        "text": "蒸籠正冒熱氣，請來選一份點心。",
+        "voiceRevision": 47
+      },
+      {
+        "context": "street",
+        "file": "voices-v48/vendor-c17-3.mp3",
+        "key": "vendor-c17-3",
+        "kind": "vendor",
+        "npc": "C17-001",
+        "profile": "elder_man",
+        "text": "彩繪花燈，竹骨精巧，請慢慢看。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "street",
+        "file": "voices/vendor-c19-1.mp3",
+        "key": "vendor-c19-1",
+        "kind": "vendor",
+        "npc": "C19-001",
+        "profile": "man",
+        "text": "蒸包出籠，皮鬆餡香，請趁熱品嘗。",
+        "voiceRevision": 47
+      },
+      {
+        "context": "street",
+        "file": "voices/chat-street-young_woman-1.mp3",
+        "key": "chat-street-young_woman-1",
+        "kind": "chat",
+        "npc": "C08-006",
+        "profile": "young_woman",
+        "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。",
+        "voiceRevision": 47
+      },
+      {
+        "context": "street",
+        "file": "voices/chat-street-man-2.mp3",
+        "key": "chat-street-man-2",
+        "kind": "chat",
+        "npc": "C10-004",
+        "profile": "man",
+        "text": "難得元夕佳節，不妨沿街慢慢走一走。",
+        "voiceRevision": 47
+      },
+      {
+        "context": "street",
+        "file": "voices-v48/vendor-c18-1.mp3",
+        "key": "vendor-c18-1",
+        "kind": "vendor",
+        "npc": "C18-001",
+        "profile": "elder_woman",
+        "text": "熱圓子剛煮好，軟糯香甜，請來嘗一碗。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "street",
+        "file": "voices-v48/vendor-c17-1.mp3",
+        "key": "vendor-c17-1",
+        "kind": "vendor",
+        "npc": "C17-001",
+        "profile": "elder_man",
+        "text": "魚燈兔燈，新製花燈，請來挑選。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "street",
+        "file": "voices-v48/vendor-c18-2.mp3",
+        "key": "vendor-c18-2",
+        "kind": "vendor",
+        "npc": "C18-001",
+        "profile": "elder_woman",
+        "text": "元夕吃圓子，暖身又暖心。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "street",
+        "file": "voices-v48/vendor-c17-2.mp3",
+        "key": "vendor-c17-2",
+        "kind": "vendor",
+        "npc": "C17-001",
+        "profile": "elder_man",
+        "text": "花燈明亮，提一盞同遊元夕。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "street",
+        "file": "voices-v48/vendor-c18-3.mp3",
+        "key": "vendor-c18-3",
+        "kind": "vendor",
+        "npc": "C18-001",
+        "profile": "elder_woman",
+        "text": "圓子熱湯正好，賞燈之前先暖暖身。",
+        "voiceRevision": 48
+      },
+      {
+        "context": "street",
+        "file": "voices/chat-street-young_woman-1.mp3",
+        "key": "chat-street-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-011",
+        "profile": "young_woman",
+        "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。",
+        "voiceRevision": 47
+      }
+    ],
+    "levels": {
+      "carriage": 0,
+      "flute": 0,
+      "market": 0.308,
+      "river": 0.045
+    },
+    "musicDuck": 0.3625020384788513,
+    "musicDuration": 3600.068005,
+    "musicPlaying": true,
+    "musicTime": 123.3,
+    "narrationVolume": 0.8,
+    "revision": 48,
+    "settings": {
+      "ambience": 0.6,
+      "effects": 0.65,
+      "master": 1,
+      "music": 0.4,
+      "voices": 0.85,
+      "volume": 0.8
+    },
+    "unlocked": true,
+    "voiceCache": 13,
+    "voices": [
+      {
+        "key": "chat-street-young_woman-1",
+        "npc": "C09-011",
+        "profile": "young_woman"
+      }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "version": 48,
+  "ageAndSexMappings": {
+    "C02": "elder_man",
+    "C11": "elder_man",
+    "C17": "elder_man",
+    "C18": "elder_woman",
+    "C05": "boy",
+    "C06": "girl"
+  },
+  "contextCastingChecks": 96,
+  "activityChecks": 864,
+  "unknownContextKeepsProfile": 12,
+  "wrongAgeFallbacks": 0,
+  "referencedClips": 121,
+  "newAgeClips": 63,
+  "traditionalWrittenScripts": true
+}

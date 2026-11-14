@@ -1,9 +1,9 @@
-import {sourceMix,riverPoint,marketField,voiceProfile,chatterContext} from './audio-model.js?v=20261114-47-final';
+import {sourceMix,riverPoint,marketField,voiceProfile,chatterContext,chatterKeys} from './audio-model.js?v=20261114-48';
 const ROOT='./audio/world/';
 const DEFAULTS={master:1,music:.4,ambience:.6,effects:.65,voices:.85,volume:.85};
 const clamp=n=>Math.max(0,Math.min(1,Number(n)||0));
 export async function createSoundscape({layout,getPosition}){
- const response=await fetch(ROOT+'manifest.json?v=20261114-47-final');if(!response.ok)throw new Error('無法載入聲音資源清單');const manifest=await response.json();
+ const response=await fetch(ROOT+'manifest.json?v=20261114-48');if(!response.ok)throw new Error('無法載入聲音資源清單');const manifest=await response.json();
  const people=layout.instances.filter(i=>i.asset.startsWith('C')&&!['C01','C16'].includes(i.asset)&&!i.mountedOn),vendors=people.filter(i=>manifest.vendors[i.asset]),citizens=people.filter(i=>!manifest.vendors[i.asset]&&!['C12','C13','C14'].includes(i.asset));
  let context=null,master=null,buses={},unlocked=false,settings={...DEFAULTS},state=null,clock=0,nextCheck=0,mixAt=0,fetchingVoice=false,reviewMute=false;
  const marketPlaces=layout.instances.filter(i=>i.asset.startsWith('S')||['B01','B02','B03','B05','B06'].includes(i.asset));
@@ -36,12 +36,12 @@ export async function createSoundscape({layout,getPosition}){
   const buffer=await decode(manifest.lines[key].file);voiceCache.set(key,buffer);while(voiceCache.size>20)voiceCache.delete(voiceCache.keys().next().value);return buffer;
  }
  function currentMix(item,near=2,far=13){const p=getPosition(item);return sourceMix(state.listener,[p[0],p[1]+1.4,p[2]],state.yaw,near,far);}
- function keysFor(contextName,profile){const group=manifest.chats[contextName]||manifest.chats.street;return group[profile]||group[profile.includes('woman')?'woman':'man']||group[profile==='girl'?'girl':'boy']||Object.values(group)[0];}
+ function keysFor(contextName,profile){return chatterKeys(manifest,contextName,profile);}
  async function speak(item,key,kind){
   if(fetchingVoice||active.length||!key||!state?.speechAllowed||settings.voices===0)return false;fetchingVoice=true;
   try{const buffer=await voiceBuffer(key);if(!state?.speechAllowed||currentMix(item).gain<.01)return false;
    const source=context.createBufferSource(),c=channel('voices');source.buffer=buffer;source.connect(c.gain);const line={item,key,kind,source,...c,started:clock};active.push(line);source.onended=()=>{const i=active.indexOf(line);if(i>=0)active.splice(i,1);source.disconnect();c.gain.disconnect();c.pan.disconnect();};source.start();
-   cooldowns.set(item.instance,clock+(kind==='vendor'?20:26));turns.set(item.instance,(turns.get(item.instance)||0)+1);history.push({npc:item.instance,key,kind,context:chatterContext(item,state.taskOf(item)),profile:manifest.lines[key].profile,text:manifest.lines[key].text});if(history.length>20)history.shift();return true;
+   cooldowns.set(item.instance,clock+(kind==='vendor'?20:26));turns.set(item.instance,(turns.get(item.instance)||0)+1);history.push({npc:item.instance,key,kind,context:chatterContext(item,state.taskOf(item)),profile:manifest.lines[key].profile,file:manifest.lines[key].file,voiceRevision:manifest.lines[key].audioRevision||47,text:manifest.lines[key].text});if(history.length>20)history.shift();return true;
   }catch(error){fail(key,error);cooldowns.set(item.instance,clock+20);return false;}finally{fetchingVoice=false;}
  }
  function schedule(){
@@ -65,7 +65,7 @@ export async function createSoundscape({layout,getPosition}){
   for(const [key,loop] of loops){const mix=sourceMix(state.listener,positions[key],state.yaw,...radii[key]),gain=live?levels[key]*(key==='market'?1:mix.gain)*duck:0;loop.level=gain;smooth(loop.gain.gain,gain,.28);smooth(loop.pan.pan,mix.pan,.15);if(key==='carriage')smooth(loop.source.playbackRate,Math.max(.55,Math.min(1.15,state.vehicleSpeed/2.8)),.2);}
   for(const line of active){const mix=currentMix(line.item),gain=live&&!next.quiet?mix.gain*.92:0;smooth(line.gain.gain,gain,.12);smooth(line.pan.pan,mix.pan,.12);if((mix.distance>14||!state.speechAllowed)&&!line.stopping){line.stopping=true;smooth(line.gain.gain,0,.04);line.source.stop(context.currentTime+.2);}}
   if(!state.speechAllowed)pendingReply=null;
-  if(clock>=nextCheck){nextCheck=clock+.35;schedule();document.body.dataset.soundscape=JSON.stringify({unlocked,context:context.state,musicPlaying:!music.paused,musicTime:+music.currentTime.toFixed(1),musicDuration:Number.isFinite(music.duration)?music.duration:null,settings,levels:Object.fromEntries([...loops].map(([k,l])=>[k,+l.level.toFixed(3)])),voices:active.map(v=>({npc:v.item.instance,key:v.key,profile:manifest.lines[v.key].profile})),history,voiceCache:voiceCache.size,busVolumes:{master:master.gain.value,...Object.fromEntries(Object.entries(buses).map(([k,b])=>[k,b.gain.value]))},narrationVolume:document.getElementById('poem-audio').volume,musicDuck:musicGain.gain.value,errors});}
+  if(clock>=nextCheck){nextCheck=clock+.35;schedule();document.body.dataset.soundscape=JSON.stringify({revision:manifest.version,unlocked,context:context.state,musicPlaying:!music.paused,musicTime:+music.currentTime.toFixed(1),musicDuration:Number.isFinite(music.duration)?music.duration:null,settings,levels:Object.fromEntries([...loops].map(([k,l])=>[k,+l.level.toFixed(3)])),voices:active.map(v=>({npc:v.item.instance,key:v.key,profile:manifest.lines[v.key].profile})),history,voiceCache:voiceCache.size,busVolumes:{master:master.gain.value,...Object.fromEntries(Object.entries(buses).map(([k,b])=>[k,b.gain.value]))},narrationVolume:document.getElementById('poem-audio').volume,musicDuck:musicGain.gain.value,errors});}
  }
  return {unlock,setSettings,update,manifest};
 }

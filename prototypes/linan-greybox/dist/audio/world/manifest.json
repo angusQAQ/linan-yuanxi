@@ -1,5 +1,5 @@
 {
-  "version": 47,
+  "version": 48,
   "locale": "zh-HK",
   "profiles": {
     "man": {
@@ -14,7 +14,17 @@
       "rate": "-13%",
       "pitch": "-10Hz",
       "gender": "男",
-      "age": "長者"
+      "age": "長者",
+      "ageProcessing": {
+        "method": "Praat PSOLA and voiced-only texture",
+        "formant": 0.94,
+        "median": 122,
+        "pace": 1.035,
+        "roughness": 0.085,
+        "air": 0.025,
+        "warmth": 0.2,
+        "description": "沉厚、略帶氣聲與沙啞，從容而清楚"
+      }
     },
     "woman": {
       "voice": "zh-HK-HiuMaanNeural",
@@ -35,21 +45,51 @@
       "rate": "-15%",
       "pitch": "-9Hz",
       "gender": "女",
-      "age": "長者"
+      "age": "長者",
+      "ageProcessing": {
+        "method": "Praat PSOLA and voiced-only texture",
+        "formant": 0.95,
+        "median": 185,
+        "pace": 1.035,
+        "roughness": 0.075,
+        "air": 0.03,
+        "warmth": 0.14,
+        "description": "較低沉、溫厚，略帶氣聲與沙啞"
+      }
     },
     "boy": {
       "voice": "zh-HK-WanLungNeural",
       "rate": "+12%",
       "pitch": "+25Hz",
       "gender": "男",
-      "age": "孩童"
+      "age": "孩童",
+      "ageProcessing": {
+        "method": "Praat PSOLA and voiced-only texture",
+        "formant": 1.18,
+        "median": 285,
+        "pace": 0.98,
+        "roughness": 0,
+        "air": 0,
+        "warmth": 0,
+        "description": "輕亮稚嫩，保留男童身分與語句節奏"
+      }
     },
     "girl": {
       "voice": "zh-HK-HiuGaaiNeural",
       "rate": "+10%",
       "pitch": "+16Hz",
       "gender": "女",
-      "age": "孩童"
+      "age": "孩童",
+      "ageProcessing": {
+        "method": "Praat PSOLA and voiced-only texture",
+        "formant": 1.12,
+        "median": 320,
+        "pace": 0.98,
+        "roughness": 0,
+        "air": 0,
+        "warmth": 0,
+        "description": "清亮稚嫩，語調活潑而清楚"
+      }
     }
   },
   "vendors": {
@@ -116,6 +156,18 @@
       "young_woman": [
         "chat-street-young_woman-1",
         "chat-street-young_woman-2"
+      ],
+      "elder_woman": [
+        "chat-street-elder_woman-1",
+        "chat-street-elder_woman-2"
+      ],
+      "boy": [
+        "chat-street-boy-1",
+        "chat-street-boy-2"
+      ],
+      "girl": [
+        "chat-street-girl-1",
+        "chat-street-girl-2"
       ]
     },
     "performance": {
@@ -142,6 +194,10 @@
       "girl": [
         "chat-performance-girl-1",
         "chat-performance-girl-2"
+      ],
+      "elder_woman": [
+        "chat-performance-elder_woman-1",
+        "chat-performance-elder_woman-2"
       ]
     },
     "tea": {
@@ -160,6 +216,18 @@
       "young_woman": [
         "chat-tea-young_woman-1",
         "chat-tea-young_woman-2"
+      ],
+      "elder_woman": [
+        "chat-tea-elder_woman-1",
+        "chat-tea-elder_woman-2"
+      ],
+      "boy": [
+        "chat-tea-boy-1",
+        "chat-tea-boy-2"
+      ],
+      "girl": [
+        "chat-tea-girl-1",
+        "chat-tea-girl-2"
       ]
     },
     "park": {
@@ -186,6 +254,10 @@
       "girl": [
         "chat-park-girl-1",
         "chat-park-girl-2"
+      ],
+      "elder_woman": [
+        "chat-park-elder_woman-1",
+        "chat-park-elder_woman-2"
       ]
     },
     "river": {
@@ -204,6 +276,18 @@
       "young_woman": [
         "chat-river-young_woman-1",
         "chat-river-young_woman-2"
+      ],
+      "elder_woman": [
+        "chat-river-elder_woman-1",
+        "chat-river-elder_woman-2"
+      ],
+      "boy": [
+        "chat-river-boy-1",
+        "chat-river-boy-2"
+      ],
+      "girl": [
+        "chat-river-girl-1",
+        "chat-river-girl-2"
       ]
     },
     "ornaments": {
@@ -214,6 +298,10 @@
       "woman": [
         "chat-ornaments-woman-1",
         "chat-ornaments-woman-2"
+      ],
+      "elder_woman": [
+        "chat-ornaments-elder_woman-1",
+        "chat-ornaments-elder_woman-2"
       ]
     },
     "food": {
@@ -232,6 +320,18 @@
       "young_woman": [
         "chat-food-young_woman-1",
         "chat-food-young_woman-2"
+      ],
+      "elder_woman": [
+        "chat-food-elder_woman-1",
+        "chat-food-elder_woman-2"
+      ],
+      "boy": [
+        "chat-food-boy-1",
+        "chat-food-boy-2"
+      ],
+      "girl": [
+        "chat-food-girl-1",
+        "chat-food-girl-2"
       ]
     },
     "child": {
@@ -249,20 +349,23 @@
     "vendor-c02-1": {
       "text": "花燈新製，竹骨紮得牢，請慢慢挑選。",
       "profile": "elder_man",
-      "file": "voices/vendor-c02-1.mp3",
-      "kind": "vendor"
+      "file": "voices-v48/vendor-c02-1.mp3",
+      "kind": "vendor",
+      "audioRevision": 48
     },
     "vendor-c02-2": {
       "text": "魚燈兔燈，各有巧思，帶一盞回家賞玩。",
       "profile": "elder_man",
-      "file": "voices/vendor-c02-2.mp3",
-      "kind": "vendor"
+      "file": "voices-v48/vendor-c02-2.mp3",
+      "kind": "vendor",
+      "audioRevision": 48
     },
     "vendor-c02-3": {
       "text": "紙薄燈明，願這一盞花燈照得長久。",
       "profile": "elder_man",
-      "file": "voices/vendor-c02-3.mp3",
-      "kind": "vendor"
+      "file": "voices-v48/vendor-c02-3.mp3",
+      "kind": "vendor",
+      "audioRevision": 48
     },
     "vendor-c03-1": {
       "text": "熱茶新沏，賞燈走累了，請坐下歇息。",
@@ -303,38 +406,44 @@
     "vendor-c17-1": {
       "text": "魚燈兔燈，新製花燈，請來挑選。",
       "profile": "elder_man",
-      "file": "voices/vendor-c17-1.mp3",
-      "kind": "vendor"
+      "file": "voices-v48/vendor-c17-1.mp3",
+      "kind": "vendor",
+      "audioRevision": 48
     },
     "vendor-c17-2": {
       "text": "花燈明亮，提一盞同遊元夕。",
       "profile": "elder_man",
-      "file": "voices/vendor-c17-2.mp3",
-      "kind": "vendor"
+      "file": "voices-v48/vendor-c17-2.mp3",
+      "kind": "vendor",
+      "audioRevision": 48
     },
     "vendor-c17-3": {
       "text": "彩繪花燈，竹骨精巧，請慢慢看。",
       "profile": "elder_man",
-      "file": "voices/vendor-c17-3.mp3",
-      "kind": "vendor"
+      "file": "voices-v48/vendor-c17-3.mp3",
+      "kind": "vendor",
+      "audioRevision": 48
     },
     "vendor-c18-1": {
       "text": "熱圓子剛煮好，軟糯香甜，請來嘗一碗。",
       "profile": "elder_woman",
-      "file": "voices/vendor-c18-1.mp3",
-      "kind": "vendor"
+      "file": "voices-v48/vendor-c18-1.mp3",
+      "kind": "vendor",
+      "audioRevision": 48
     },
     "vendor-c18-2": {
       "text": "元夕吃圓子，暖身又暖心。",
       "profile": "elder_woman",
-      "file": "voices/vendor-c18-2.mp3",
-      "kind": "vendor"
+      "file": "voices-v48/vendor-c18-2.mp3",
+      "kind": "vendor",
+      "audioRevision": 48
     },
     "vendor-c18-3": {
       "text": "圓子熱湯正好，賞燈之前先暖暖身。",
       "profile": "elder_woman",
-      "file": "voices/vendor-c18-3.mp3",
-      "kind": "vendor"
+      "file": "voices-v48/vendor-c18-3.mp3",
+      "kind": "vendor",
+      "audioRevision": 48
     },
     "vendor-c19-1": {
       "text": "蒸包出籠，皮鬆餡香，請趁熱品嘗。",
@@ -423,14 +532,16 @@
     "chat-street-elder_man-1": {
       "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。",
       "profile": "elder_man",
-      "file": "voices/chat-street-elder_man-1.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-street-elder_man-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-street-elder_man-2": {
       "text": "難得元夕佳節，不妨沿街慢慢走一走。",
       "profile": "elder_man",
-      "file": "voices/chat-street-elder_man-2.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-street-elder_man-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-street-woman-1": {
       "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。",
@@ -471,14 +582,16 @@
     "chat-performance-elder_man-1": {
       "text": "那邊的魚龍舞又開始了，燈影隨著樂聲起伏。",
       "profile": "elder_man",
-      "file": "voices/chat-performance-elder_man-1.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-performance-elder_man-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-performance-elder_man-2": {
       "text": "看那龍首轉過來了，持燈的人配合得真好。",
       "profile": "elder_man",
-      "file": "voices/chat-performance-elder_man-2.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-performance-elder_man-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-performance-woman-1": {
       "text": "那邊的魚龍舞又開始了，燈影隨著樂聲起伏。",
@@ -507,26 +620,30 @@
     "chat-performance-boy-1": {
       "text": "那邊的魚龍舞又開始了，燈影隨著樂聲起伏。",
       "profile": "boy",
-      "file": "voices/chat-performance-boy-1.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-performance-boy-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-performance-boy-2": {
       "text": "看那龍首轉過來了，持燈的人配合得真好。",
       "profile": "boy",
-      "file": "voices/chat-performance-boy-2.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-performance-boy-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-performance-girl-1": {
       "text": "那邊的魚龍舞又開始了，燈影隨著樂聲起伏。",
       "profile": "girl",
-      "file": "voices/chat-performance-girl-1.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-performance-girl-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-performance-girl-2": {
       "text": "看那龍首轉過來了，持燈的人配合得真好。",
       "profile": "girl",
-      "file": "voices/chat-performance-girl-2.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-performance-girl-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-tea-man-1": {
       "text": "這碗茶還暖著，坐下賞燈，倒也從容。",
@@ -543,14 +660,16 @@
     "chat-tea-elder_man-1": {
       "text": "這碗茶還暖著，坐下賞燈，倒也從容。",
       "profile": "elder_man",
-      "file": "voices/chat-tea-elder_man-1.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-tea-elder_man-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-tea-elder_man-2": {
       "text": "走過幾條長街，正好在這裡歇一歇。",
       "profile": "elder_man",
-      "file": "voices/chat-tea-elder_man-2.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-tea-elder_man-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-tea-woman-1": {
       "text": "這碗茶還暖著，坐下賞燈，倒也從容。",
@@ -591,14 +710,16 @@
     "chat-park-elder_man-1": {
       "text": "月色這樣明亮，席上坐一會兒，慢慢品嘗點心。",
       "profile": "elder_man",
-      "file": "voices/chat-park-elder_man-1.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-park-elder_man-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-park-elder_man-2": {
       "text": "孩子提著小燈走來走去，今夜真是歡喜。",
       "profile": "elder_man",
-      "file": "voices/chat-park-elder_man-2.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-park-elder_man-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-park-woman-1": {
       "text": "月色這樣明亮，席上坐一會兒，慢慢品嘗點心。",
@@ -627,26 +748,30 @@
     "chat-park-boy-1": {
       "text": "月色這樣明亮，席上坐一會兒，慢慢品嘗點心。",
       "profile": "boy",
-      "file": "voices/chat-park-boy-1.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-park-boy-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-park-boy-2": {
       "text": "孩子提著小燈走來走去，今夜真是歡喜。",
       "profile": "boy",
-      "file": "voices/chat-park-boy-2.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-park-boy-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-park-girl-1": {
       "text": "月色這樣明亮，席上坐一會兒，慢慢品嘗點心。",
       "profile": "girl",
-      "file": "voices/chat-park-girl-1.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-park-girl-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-park-girl-2": {
       "text": "孩子提著小燈走來走去，今夜真是歡喜。",
       "profile": "girl",
-      "file": "voices/chat-park-girl-2.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-park-girl-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-river-man-1": {
       "text": "河上的蓮花燈漂過來了，水裡也映著燈影。",
@@ -663,14 +788,16 @@
     "chat-river-elder_man-1": {
       "text": "河上的蓮花燈漂過來了，水裡也映著燈影。",
       "profile": "elder_man",
-      "file": "voices/chat-river-elder_man-1.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-river-elder_man-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-river-elder_man-2": {
       "text": "橋邊風輕，站在這裡賞月，倒十分清靜。",
       "profile": "elder_man",
-      "file": "voices/chat-river-elder_man-2.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-river-elder_man-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-river-woman-1": {
       "text": "河上的蓮花燈漂過來了，水裡也映著燈影。",
@@ -735,14 +862,16 @@
     "chat-food-elder_man-1": {
       "text": "這份點心仍然溫熱，香氣很濃。",
       "profile": "elder_man",
-      "file": "voices/chat-food-elder_man-1.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-food-elder_man-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-food-elder_man-2": {
       "text": "前面還有幾家小攤，待會兒一起去看看。",
       "profile": "elder_man",
-      "file": "voices/chat-food-elder_man-2.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-food-elder_man-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-food-woman-1": {
       "text": "這份點心仍然溫熱，香氣很濃。",
@@ -771,26 +900,240 @@
     "chat-child-boy-1": {
       "text": "快看，那盞兔子燈的耳朵真長。",
       "profile": "boy",
-      "file": "voices/chat-child-boy-1.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-child-boy-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-child-boy-2": {
       "text": "我還想看看魚燈，等會兒一起過去吧。",
       "profile": "boy",
-      "file": "voices/chat-child-boy-2.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-child-boy-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-child-girl-1": {
       "text": "快看，那盞兔子燈的耳朵真長。",
       "profile": "girl",
-      "file": "voices/chat-child-girl-1.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-child-girl-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     },
     "chat-child-girl-2": {
       "text": "我還想看看魚燈，等會兒一起過去吧。",
       "profile": "girl",
-      "file": "voices/chat-child-girl-2.mp3",
-      "kind": "chat"
+      "file": "voices-v48/chat-child-girl-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-street-elder_woman-1": {
+      "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-street-elder_woman-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-street-elder_woman-2": {
+      "text": "難得元夕佳節，不妨沿街慢慢走一走。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-street-elder_woman-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-street-boy-1": {
+      "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。",
+      "profile": "boy",
+      "file": "voices-v48/chat-street-boy-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-street-boy-2": {
+      "text": "難得元夕佳節，不妨沿街慢慢走一走。",
+      "profile": "boy",
+      "file": "voices-v48/chat-street-boy-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-street-girl-1": {
+      "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。",
+      "profile": "girl",
+      "file": "voices-v48/chat-street-girl-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-street-girl-2": {
+      "text": "難得元夕佳節，不妨沿街慢慢走一走。",
+      "profile": "girl",
+      "file": "voices-v48/chat-street-girl-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-performance-elder_woman-1": {
+      "text": "那邊的魚龍舞又開始了，燈影隨著樂聲起伏。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-performance-elder_woman-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-performance-elder_woman-2": {
+      "text": "看那龍首轉過來了，持燈的人配合得真好。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-performance-elder_woman-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-tea-elder_woman-1": {
+      "text": "這碗茶還暖著，坐下賞燈，倒也從容。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-tea-elder_woman-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-tea-elder_woman-2": {
+      "text": "走過幾條長街，正好在這裡歇一歇。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-tea-elder_woman-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-tea-boy-1": {
+      "text": "這碗茶還暖著，坐下賞燈，倒也從容。",
+      "profile": "boy",
+      "file": "voices-v48/chat-tea-boy-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-tea-boy-2": {
+      "text": "走過幾條長街，正好在這裡歇一歇。",
+      "profile": "boy",
+      "file": "voices-v48/chat-tea-boy-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-tea-girl-1": {
+      "text": "這碗茶還暖著，坐下賞燈，倒也從容。",
+      "profile": "girl",
+      "file": "voices-v48/chat-tea-girl-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-tea-girl-2": {
+      "text": "走過幾條長街，正好在這裡歇一歇。",
+      "profile": "girl",
+      "file": "voices-v48/chat-tea-girl-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-park-elder_woman-1": {
+      "text": "月色這樣明亮，席上坐一會兒，慢慢品嘗點心。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-park-elder_woman-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-park-elder_woman-2": {
+      "text": "孩子提著小燈走來走去，今夜真是歡喜。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-park-elder_woman-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-river-elder_woman-1": {
+      "text": "河上的蓮花燈漂過來了，水裡也映著燈影。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-river-elder_woman-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-river-elder_woman-2": {
+      "text": "橋邊風輕，站在這裡賞月，倒十分清靜。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-river-elder_woman-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-river-boy-1": {
+      "text": "河上的蓮花燈漂過來了，水裡也映著燈影。",
+      "profile": "boy",
+      "file": "voices-v48/chat-river-boy-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-river-boy-2": {
+      "text": "橋邊風輕，站在這裡賞月，倒十分清靜。",
+      "profile": "boy",
+      "file": "voices-v48/chat-river-boy-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-river-girl-1": {
+      "text": "河上的蓮花燈漂過來了，水裡也映著燈影。",
+      "profile": "girl",
+      "file": "voices-v48/chat-river-girl-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-river-girl-2": {
+      "text": "橋邊風輕，站在這裡賞月，倒十分清靜。",
+      "profile": "girl",
+      "file": "voices-v48/chat-river-girl-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-ornaments-elder_woman-1": {
+      "text": "你髮上的雪柳映著燈光，真是清雅。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-ornaments-elder_woman-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-ornaments-elder_woman-2": {
+      "text": "我們再往前看看，聽說橋邊也有許多花燈。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-ornaments-elder_woman-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-food-elder_woman-1": {
+      "text": "這份點心仍然溫熱，香氣很濃。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-food-elder_woman-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-food-elder_woman-2": {
+      "text": "前面還有幾家小攤，待會兒一起去看看。",
+      "profile": "elder_woman",
+      "file": "voices-v48/chat-food-elder_woman-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-food-boy-1": {
+      "text": "這份點心仍然溫熱，香氣很濃。",
+      "profile": "boy",
+      "file": "voices-v48/chat-food-boy-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-food-boy-2": {
+      "text": "前面還有幾家小攤，待會兒一起去看看。",
+      "profile": "boy",
+      "file": "voices-v48/chat-food-boy-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-food-girl-1": {
+      "text": "這份點心仍然溫熱，香氣很濃。",
+      "profile": "girl",
+      "file": "voices-v48/chat-food-girl-1.mp3",
+      "kind": "chat",
+      "audioRevision": 48
+    },
+    "chat-food-girl-2": {
+      "text": "前面還有幾家小攤，待會兒一起去看看。",
+      "profile": "girl",
+      "file": "voices-v48/chat-food-girl-2.mp3",
+      "kind": "chat",
+      "audioRevision": 48
     }
   },
   "loops": {

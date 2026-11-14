@@ -5,6 +5,11 @@ export function riverPoint(layout,listener){return [Math.max(layout.bounds.x[0],
 export function voiceProfile(item){
  const id=item.asset;if(id==='C05')return 'boy';if(id==='C06')return 'girl';if(['C02','C11','C17'].includes(id))return 'elder_man';if(id==='C18')return 'elder_woman';if(['C04','C08','C09','C21'].includes(id))return 'young_woman';if(['C07','C22'].includes(id))return 'woman';return 'man';
 }
+// Keep the speaker's age and sex even when their activity changes.
+export function chatterKeys(manifest,contextName,profile){
+ const group=manifest.chats[contextName];
+ return group?.[profile]||manifest.chats[profile==='boy'||profile==='girl'?'child':'street']?.[profile]||[];
+}
 export function chatterContext(item,task=''){
  if(item.socialGroup?.id==='four-maidens')return 'ornaments';
  const child=['C05','C06'].includes(item.asset);

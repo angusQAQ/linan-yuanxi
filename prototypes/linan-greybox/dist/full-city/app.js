@@ -1,5 +1,5 @@
-import {createSoundscape} from './soundscape.js?v=20261114-47-final';
-import {finalStudyStartsReview} from './audio-model.js?v=20261114-47-final';
+import {createSoundscape} from './soundscape.js?v=20261114-48';
+import {finalStudyStartsReview} from './audio-model.js?v=20261114-48';
 import {stepPartyCrossing,advanceBridgeTransit} from './party-crossing.js?v=20261101-45';
 import {createBridgeFlow,distributedStops,pedestrianBandClear,pedestrianStepClear,bridgeAt} from './crowd-routing.js?v=20261101-45';
 import {controlsFor} from './device-copy.js?v=20261101-45';
@@ -14,7 +14,7 @@ import {buildFormalWorld} from './formal-world-stream.js?v=20261101-46-final';
 import {bindGameUI} from './game-ui.js?v=20261114-47-final';
 import {planFollowCamera,keepCameraClear,angleDelta} from './follow-camera.js?v=20261101-45';
 import {chooseDevice,bindTouchControls} from './touch-controls.js?v=20261101-45';
-const device=chooseDevice({override:new URLSearchParams(location.search).get('device'),touch:window.navigator.maxTouchPoints>0,width:innerWidth,height:innerHeight,agent:window.navigator.userAgent+' '+window.navigator.platform});document.body.dataset.device=device;const copy=controlsFor(device);document.body.dataset.build='20261114-47-final';
+const device=chooseDevice({override:new URLSearchParams(location.search).get('device'),touch:window.navigator.maxTouchPoints>0,width:innerWidth,height:innerHeight,agent:window.navigator.userAgent+' '+window.navigator.platform});document.body.dataset.device=device;const copy=controlsFor(device);document.body.dataset.build='20261114-48';
 import {sizeOf,colliderFor,walkable,bridgeHeight} from './spatial.js?v=20261101-45';
 import {observationIds,recordObservation,endingCheck,activeObservation} from './story.js?v=20261101-45';
 import {dragonPose,facing} from './dragon.js?v=20261101-45';
