@@ -1,0 +1,824 @@
+[
+  {
+    "busVolumes": {
+      "ambience": 0.6000000238418579,
+      "effects": 0.6499999761581421,
+      "master": 1,
+      "music": 0.4000000059604645,
+      "voices": 0.8500000238418579
+    },
+    "case": "flute-near",
+    "context": "running",
+    "errors": [],
+    "history": [
+      {
+        "context": "street",
+        "key": "vendor-c22-2",
+        "kind": "vendor",
+        "npc": "C22-001",
+        "profile": "woman",
+        "text": "夜風微涼，喝碗茶湯再去賞燈。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-011",
+        "profile": "young_woman",
+        "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-man-2",
+        "kind": "chat",
+        "npc": "C10-003",
+        "profile": "man",
+        "text": "難得元夕佳節，不妨沿街慢慢走一走。"
+      },
+      {
+        "context": "child",
+        "key": "chat-child-girl-1",
+        "kind": "chat",
+        "npc": "C06-001",
+        "profile": "girl",
+        "text": "快看，那盞兔子燈的耳朵真長。"
+      },
+      {
+        "context": "child",
+        "key": "chat-child-boy-2",
+        "kind": "chat",
+        "npc": "C05-001",
+        "profile": "boy",
+        "text": "我還想看看魚燈，等會兒一起過去吧。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c21-3",
+        "kind": "vendor",
+        "npc": "C21-001",
+        "profile": "young_woman",
+        "text": "果脯蜜餞，各有滋味，請慢慢選。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c22-3",
+        "kind": "vendor",
+        "npc": "C22-001",
+        "profile": "woman",
+        "text": "熱茶湯已備好，請在燈下稍坐。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-008",
+        "profile": "young_woman",
+        "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-woman-2",
+        "kind": "chat",
+        "npc": "C07-001",
+        "profile": "woman",
+        "text": "難得元夕佳節，不妨沿街慢慢走一走。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-woman-1",
+        "kind": "chat",
+        "npc": "C07-005",
+        "profile": "woman",
+        "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-man-2",
+        "kind": "chat",
+        "npc": "C10-003",
+        "profile": "man",
+        "text": "難得元夕佳節，不妨沿街慢慢走一走。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c21-1",
+        "kind": "vendor",
+        "npc": "C21-001",
+        "profile": "young_woman",
+        "text": "酸甜蜜餞，果香清甜，請來挑選。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c22-1",
+        "kind": "vendor",
+        "npc": "C22-001",
+        "profile": "woman",
+        "text": "茶湯新煮，香甜暖胃，請來喝一碗。"
+      },
+      {
+        "context": "child",
+        "key": "chat-child-girl-1",
+        "kind": "chat",
+        "npc": "C06-001",
+        "profile": "girl",
+        "text": "快看，那盞兔子燈的耳朵真長。"
+      },
+      {
+        "context": "child",
+        "key": "chat-child-boy-2",
+        "kind": "chat",
+        "npc": "C05-001",
+        "profile": "boy",
+        "text": "我還想看看魚燈，等會兒一起過去吧。"
+      },
+      {
+        "context": "performance",
+        "key": "chat-performance-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-001",
+        "profile": "young_woman",
+        "text": "那邊的魚龍舞又開始了，燈影隨著樂聲起伏。"
+      },
+      {
+        "context": "performance",
+        "key": "chat-performance-young_woman-2",
+        "kind": "chat",
+        "npc": "C08-001",
+        "profile": "young_woman",
+        "text": "看那龍首轉過來了，持燈的人配合得真好。"
+      },
+      {
+        "context": "performance",
+        "key": "chat-performance-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-001",
+        "profile": "young_woman",
+        "text": "那邊的魚龍舞又開始了，燈影隨著樂聲起伏。"
+      },
+      {
+        "context": "performance",
+        "key": "chat-performance-young_woman-2",
+        "kind": "chat",
+        "npc": "C08-001",
+        "profile": "young_woman",
+        "text": "看那龍首轉過來了，持燈的人配合得真好。"
+      },
+      {
+        "context": "performance",
+        "key": "chat-performance-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-003",
+        "profile": "young_woman",
+        "text": "那邊的魚龍舞又開始了，燈影隨著樂聲起伏。"
+      }
+    ],
+    "levels": {
+      "carriage": 0,
+      "flute": 0.42,
+      "market": 0,
+      "river": 0
+    },
+    "musicDuck": 0.3970288932323456,
+    "musicDuration": 3600.068005,
+    "musicPlaying": true,
+    "musicTime": 301.7,
+    "narrationVolume": 0.8,
+    "player": "5.000,0.000,-49.500",
+    "settings": {
+      "ambience": 0.6,
+      "effects": 0.65,
+      "master": 1,
+      "music": 0.4,
+      "voices": 0.85,
+      "volume": 0.8
+    },
+    "unlocked": true,
+    "voiceCache": 18,
+    "voices": [
+      {
+        "key": "chat-performance-young_woman-1",
+        "npc": "C09-003",
+        "profile": "young_woman"
+      }
+    ]
+  },
+  {
+    "busVolumes": {
+      "ambience": 0.6000000238418579,
+      "effects": 0.6499999761581421,
+      "master": 1,
+      "music": 0.4000000059604645,
+      "voices": 0.8500000238418579
+    },
+    "case": "quiet-alley",
+    "context": "running",
+    "errors": [],
+    "history": [
+      {
+        "context": "street",
+        "key": "vendor-c22-2",
+        "kind": "vendor",
+        "npc": "C22-001",
+        "profile": "woman",
+        "text": "夜風微涼，喝碗茶湯再去賞燈。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-011",
+        "profile": "young_woman",
+        "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-man-2",
+        "kind": "chat",
+        "npc": "C10-003",
+        "profile": "man",
+        "text": "難得元夕佳節，不妨沿街慢慢走一走。"
+      },
+      {
+        "context": "child",
+        "key": "chat-child-girl-1",
+        "kind": "chat",
+        "npc": "C06-001",
+        "profile": "girl",
+        "text": "快看，那盞兔子燈的耳朵真長。"
+      },
+      {
+        "context": "child",
+        "key": "chat-child-boy-2",
+        "kind": "chat",
+        "npc": "C05-001",
+        "profile": "boy",
+        "text": "我還想看看魚燈，等會兒一起過去吧。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c21-3",
+        "kind": "vendor",
+        "npc": "C21-001",
+        "profile": "young_woman",
+        "text": "果脯蜜餞，各有滋味，請慢慢選。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c22-3",
+        "kind": "vendor",
+        "npc": "C22-001",
+        "profile": "woman",
+        "text": "熱茶湯已備好，請在燈下稍坐。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-008",
+        "profile": "young_woman",
+        "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-woman-2",
+        "kind": "chat",
+        "npc": "C07-001",
+        "profile": "woman",
+        "text": "難得元夕佳節，不妨沿街慢慢走一走。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-woman-1",
+        "kind": "chat",
+        "npc": "C07-005",
+        "profile": "woman",
+        "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-man-2",
+        "kind": "chat",
+        "npc": "C10-003",
+        "profile": "man",
+        "text": "難得元夕佳節，不妨沿街慢慢走一走。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c21-1",
+        "kind": "vendor",
+        "npc": "C21-001",
+        "profile": "young_woman",
+        "text": "酸甜蜜餞，果香清甜，請來挑選。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c22-1",
+        "kind": "vendor",
+        "npc": "C22-001",
+        "profile": "woman",
+        "text": "茶湯新煮，香甜暖胃，請來喝一碗。"
+      },
+      {
+        "context": "child",
+        "key": "chat-child-girl-1",
+        "kind": "chat",
+        "npc": "C06-001",
+        "profile": "girl",
+        "text": "快看，那盞兔子燈的耳朵真長。"
+      },
+      {
+        "context": "child",
+        "key": "chat-child-boy-2",
+        "kind": "chat",
+        "npc": "C05-001",
+        "profile": "boy",
+        "text": "我還想看看魚燈，等會兒一起過去吧。"
+      },
+      {
+        "context": "performance",
+        "key": "chat-performance-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-001",
+        "profile": "young_woman",
+        "text": "那邊的魚龍舞又開始了，燈影隨著樂聲起伏。"
+      },
+      {
+        "context": "performance",
+        "key": "chat-performance-young_woman-2",
+        "kind": "chat",
+        "npc": "C08-001",
+        "profile": "young_woman",
+        "text": "看那龍首轉過來了，持燈的人配合得真好。"
+      },
+      {
+        "context": "performance",
+        "key": "chat-performance-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-001",
+        "profile": "young_woman",
+        "text": "那邊的魚龍舞又開始了，燈影隨著樂聲起伏。"
+      },
+      {
+        "context": "performance",
+        "key": "chat-performance-young_woman-2",
+        "kind": "chat",
+        "npc": "C08-001",
+        "profile": "young_woman",
+        "text": "看那龍首轉過來了，持燈的人配合得真好。"
+      },
+      {
+        "context": "performance",
+        "key": "chat-performance-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-003",
+        "profile": "young_woman",
+        "text": "那邊的魚龍舞又開始了，燈影隨著樂聲起伏。"
+      }
+    ],
+    "levels": {
+      "carriage": 0,
+      "flute": 0,
+      "market": 0,
+      "river": 0
+    },
+    "musicDuck": 0.5994278192520142,
+    "musicDuration": 3600.068005,
+    "musicPlaying": true,
+    "musicTime": 372.2,
+    "narrationVolume": 0.8,
+    "player": "56.000,0.000,62.000",
+    "settings": {
+      "ambience": 0.6,
+      "effects": 0.65,
+      "master": 1,
+      "music": 0.4,
+      "voices": 0.85,
+      "volume": 0.8
+    },
+    "unlocked": true,
+    "voiceCache": 18,
+    "voices": []
+  },
+  {
+    "busVolumes": {
+      "ambience": 0.6000000238418579,
+      "effects": 0.6499999761581421,
+      "master": 1,
+      "music": 0.4000000059604645,
+      "voices": 0.8500000238418579
+    },
+    "case": "river-chat-near",
+    "context": "running",
+    "errors": [],
+    "history": [
+      {
+        "context": "river",
+        "key": "chat-river-woman-1",
+        "kind": "chat",
+        "npc": "C07-017",
+        "profile": "woman",
+        "text": "河上的蓮花燈漂過來了，水裡也映著燈影。"
+      },
+      {
+        "context": "river",
+        "key": "chat-river-man-2",
+        "kind": "chat",
+        "npc": "C10-025",
+        "profile": "man",
+        "text": "橋邊風輕，站在這裡賞月，倒十分清靜。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c22-2",
+        "kind": "vendor",
+        "npc": "C22-004",
+        "profile": "woman",
+        "text": "夜風微涼，喝碗茶湯再去賞燈。"
+      },
+      {
+        "context": "river",
+        "key": "chat-river-woman-1",
+        "kind": "chat",
+        "npc": "C07-017",
+        "profile": "woman",
+        "text": "河上的蓮花燈漂過來了，水裡也映著燈影。"
+      },
+      {
+        "context": "river",
+        "key": "chat-river-man-2",
+        "kind": "chat",
+        "npc": "C10-025",
+        "profile": "man",
+        "text": "橋邊風輕，站在這裡賞月，倒十分清靜。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c22-3",
+        "kind": "vendor",
+        "npc": "C22-004",
+        "profile": "woman",
+        "text": "熱茶湯已備好，請在燈下稍坐。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c22-1",
+        "kind": "vendor",
+        "npc": "C22-004",
+        "profile": "woman",
+        "text": "茶湯新煮，香甜暖胃，請來喝一碗。"
+      },
+      {
+        "context": "river",
+        "key": "chat-river-woman-1",
+        "kind": "chat",
+        "npc": "C07-017",
+        "profile": "woman",
+        "text": "河上的蓮花燈漂過來了，水裡也映著燈影。"
+      },
+      {
+        "context": "river",
+        "key": "chat-river-man-2",
+        "kind": "chat",
+        "npc": "C10-025",
+        "profile": "man",
+        "text": "橋邊風輕，站在這裡賞月，倒十分清靜。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c22-2",
+        "kind": "vendor",
+        "npc": "C22-004",
+        "profile": "woman",
+        "text": "夜風微涼，喝碗茶湯再去賞燈。"
+      },
+      {
+        "context": "river",
+        "key": "chat-river-woman-1",
+        "kind": "chat",
+        "npc": "C07-017",
+        "profile": "woman",
+        "text": "河上的蓮花燈漂過來了，水裡也映著燈影。"
+      },
+      {
+        "context": "river",
+        "key": "chat-river-man-2",
+        "kind": "chat",
+        "npc": "C10-025",
+        "profile": "man",
+        "text": "橋邊風輕，站在這裡賞月，倒十分清靜。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c22-3",
+        "kind": "vendor",
+        "npc": "C22-004",
+        "profile": "woman",
+        "text": "熱茶湯已備好，請在燈下稍坐。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c22-1",
+        "kind": "vendor",
+        "npc": "C22-004",
+        "profile": "woman",
+        "text": "茶湯新煮，香甜暖胃，請來喝一碗。"
+      },
+      {
+        "context": "river",
+        "key": "chat-river-woman-1",
+        "kind": "chat",
+        "npc": "C07-017",
+        "profile": "woman",
+        "text": "河上的蓮花燈漂過來了，水裡也映著燈影。"
+      },
+      {
+        "context": "river",
+        "key": "chat-river-man-2",
+        "kind": "chat",
+        "npc": "C10-025",
+        "profile": "man",
+        "text": "橋邊風輕，站在這裡賞月，倒十分清靜。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c22-2",
+        "kind": "vendor",
+        "npc": "C22-004",
+        "profile": "woman",
+        "text": "夜風微涼，喝碗茶湯再去賞燈。"
+      },
+      {
+        "context": "river",
+        "key": "chat-river-woman-1",
+        "kind": "chat",
+        "npc": "C07-017",
+        "profile": "woman",
+        "text": "河上的蓮花燈漂過來了，水裡也映著燈影。"
+      },
+      {
+        "context": "river",
+        "key": "chat-river-man-2",
+        "kind": "chat",
+        "npc": "C10-025",
+        "profile": "man",
+        "text": "橋邊風輕，站在這裡賞月，倒十分清靜。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c22-3",
+        "kind": "vendor",
+        "npc": "C22-004",
+        "profile": "woman",
+        "text": "熱茶湯已備好，請在燈下稍坐。"
+      }
+    ],
+    "levels": {
+      "carriage": 0,
+      "flute": 0,
+      "market": 0.16,
+      "river": 0.278
+    },
+    "musicDuck": 0.5994278192520142,
+    "musicDuration": 3600.068005,
+    "musicPlaying": true,
+    "musicTime": 637.5,
+    "narrationVolume": 0.8,
+    "player": "38.000,0.000,12.000",
+    "settings": {
+      "ambience": 0.6,
+      "effects": 0.65,
+      "master": 1,
+      "music": 0.4,
+      "voices": 0.85,
+      "volume": 0.8
+    },
+    "unlocked": true,
+    "voiceCache": 20,
+    "voices": []
+  },
+  {
+    "case": "iphone-browser-preview",
+    "build": "20261114-47-final",
+    "masterMute": 0,
+    "narrationMute": 0,
+    "introHasDeviceInstructions": true
+  },
+  {
+    "build": "20261114-47-final",
+    "case": "ipad-browser-preview",
+    "intro": "點選人物便會走近交談；靠近「！」後點「記下見聞」。 右上角書冊開啟行程，地圖圖示開啟全城地圖，齒輪開啟選單。",
+    "volumes": {
+      "ambience": 0.6,
+      "effects": 0.65,
+      "master": 1,
+      "music": 0.4,
+      "voices": 0.85,
+      "volume": 0.8
+    }
+  },
+  {
+    "case": "single-verse-playback",
+    "duration": 9.5,
+    "ended": true
+  },
+  {
+    "busVolumes": {
+      "ambience": 0.6000000238418579,
+      "effects": 0.6499999761581421,
+      "master": 1,
+      "music": 0.4000000059604645,
+      "voices": 0.8500000238418579
+    },
+    "case": "moving-carriage-near",
+    "context": "running",
+    "errors": [],
+    "history": [
+      {
+        "context": "street",
+        "key": "vendor-c21-1",
+        "kind": "vendor",
+        "npc": "C21-001",
+        "profile": "young_woman",
+        "text": "酸甜蜜餞，果香清甜，請來挑選。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c20-1",
+        "kind": "vendor",
+        "npc": "C20-001",
+        "profile": "man",
+        "text": "炊餅新出爐，香氣正濃，請來品嘗。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c18-1",
+        "kind": "vendor",
+        "npc": "C18-001",
+        "profile": "elder_woman",
+        "text": "熱圓子剛煮好，軟糯香甜，請來嘗一碗。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c18-1",
+        "kind": "vendor",
+        "npc": "C18-002",
+        "profile": "elder_woman",
+        "text": "熱圓子剛煮好，軟糯香甜，請來嘗一碗。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c20-1",
+        "kind": "vendor",
+        "npc": "C20-002",
+        "profile": "man",
+        "text": "炊餅新出爐，香氣正濃，請來品嘗。"
+      },
+      {
+        "context": "performance",
+        "key": "chat-performance-boy-1",
+        "kind": "chat",
+        "npc": "C05-005",
+        "profile": "boy",
+        "text": "那邊的魚龍舞又開始了，燈影隨著樂聲起伏。"
+      },
+      {
+        "context": "performance",
+        "key": "chat-performance-woman-2",
+        "kind": "chat",
+        "npc": "C07-014",
+        "profile": "woman",
+        "text": "看那龍首轉過來了，持燈的人配合得真好。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-007",
+        "profile": "young_woman",
+        "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-man-2",
+        "kind": "chat",
+        "npc": "C10-010",
+        "profile": "man",
+        "text": "難得元夕佳節，不妨沿街慢慢走一走。"
+      },
+      {
+        "context": "ornaments",
+        "key": "chat-ornaments-young_woman-1",
+        "kind": "chat",
+        "npc": "C09-013",
+        "profile": "young_woman",
+        "text": "你髮上的雪柳映著燈光，真是清雅。"
+      },
+      {
+        "context": "ornaments",
+        "key": "chat-ornaments-young_woman-2",
+        "kind": "chat",
+        "npc": "C08-013",
+        "profile": "young_woman",
+        "text": "我們再往前看看，聽說橋邊也有許多花燈。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c20-1",
+        "kind": "vendor",
+        "npc": "C20-003",
+        "profile": "man",
+        "text": "炊餅新出爐，香氣正濃，請來品嘗。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-young_woman-1",
+        "kind": "chat",
+        "npc": "C08-010",
+        "profile": "young_woman",
+        "text": "今夜花燈如此明亮，連小巷也熱鬧起來了。"
+      },
+      {
+        "context": "street",
+        "key": "chat-street-woman-2",
+        "kind": "chat",
+        "npc": "C07-004",
+        "profile": "woman",
+        "text": "難得元夕佳節，不妨沿街慢慢走一走。"
+      },
+      {
+        "context": "street",
+        "key": "vendor-c20-2",
+        "kind": "vendor",
+        "npc": "C20-003",
+        "profile": "man",
+        "text": "熱炊餅，剛剛做好，帶一份沿街賞燈。"
+      }
+    ],
+    "levels": {
+      "carriage": 0,
+      "flute": 0,
+      "market": 0.158,
+      "river": 0
+    },
+    "musicDuck": 0.3602861166000366,
+    "musicDuration": 3600.068005,
+    "musicPlaying": true,
+    "musicTime": 178.7,
+    "narrationVolume": 0.8,
+    "player": "41.764,0.000,-31.000",
+    "settings": {
+      "ambience": 0.6,
+      "effects": 0.65,
+      "master": 1,
+      "music": 0.4,
+      "voices": 0.85,
+      "volume": 0.8
+    },
+    "unlocked": true,
+    "voiceCache": 11,
+    "voices": [
+      {
+        "key": "vendor-c20-2",
+        "npc": "C20-003",
+        "profile": "man"
+      }
+    ]
+  },
+  {
+    "case": "final-E-started-review-without-T",
+    "ending": true,
+    "levels": {
+      "carriage": 0,
+      "flute": 0,
+      "market": 0,
+      "river": 0
+    },
+    "markers": "0",
+    "musicDuck": 0,
+    "storyOpen": false,
+    "time": 16.930516
+  },
+  {
+    "case": "review-natural-end",
+    "duration": 52.088163,
+    "film": {
+      "fishSeen": "L03-002,L03-004",
+      "moonSeen": "true",
+      "visitedShots": "city,tree,stars,carriage,flute,moon,dance,ornaments,maidens,crowd,turn,woman"
+    },
+    "paused": true,
+    "time": 52.088163
+  },
+  {
+    "case": "carriage-moving-source",
+    "errors": [],
+    "levels": {
+      "carriage": 0.167,
+      "flute": 0,
+      "market": 0.3,
+      "river": 0
+    },
+    "player": "-46.880,0.000,30.841",
+    "speed": "2.800"
+  }
+]

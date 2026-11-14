@@ -3,7 +3,7 @@ import {clone as cloneSkinned} from './utils/SkeletonUtils.js';
 import {studies} from './learning.js?v=20261101-45';
 
 const $=id=>document.getElementById(id),JOURNAL_KEY='linan-full-city-journal-v1'+(new URLSearchParams(location.search).has('qa')?'-qa':'');
-export function bindGameUI({THREE:T,renderer,formal,layout,start,resume,save,goHome,getState,showMap,captureScene,releaseLook,resumeLook,review}){
+export function bindGameUI({THREE:T,renderer,formal,layout,start,resume,save,goHome,getState,showMap,captureScene,releaseLook,resumeLook,review,onAudioSettings}){
  const device=document.body.dataset.device,copy=controlsFor(device);$('settings-instructions-copy').textContent=[copy.move,copy.look,copy.interact,copy.menus].join('\n');$('settings-instructions-title').textContent=copy.name+' 操作說明';if(device!=='desktop'){for(const k of document.querySelectorAll('.hud-buttons kbd'))k.hidden=true;$('book-button').setAttribute('aria-label','開啟主線行程');$('map-hud-button').setAttribute('aria-label','開啟地圖');$('book-button').title='主線行程';$('map-hud-button').title='臨安地圖';}
  let entries=[];try{entries=JSON.parse(localStorage.getItem(JOURNAL_KEY))||[];}catch{}
  let category='people',selected=null,titleRenderer=null,titleScene,titleCamera,titleTime=0,titleActors=[],titleBoats=[],sky=[];
@@ -47,16 +47,18 @@ export function bindGameUI({THREE:T,renderer,formal,layout,start,resume,save,goH
  for(const b of document.querySelectorAll('[data-journal-category]'))b.onclick=()=>{category=b.dataset.journalCategory;selected=null;renderJournal();};
  $('settings-close').onclick=$('settings-resume').onclick=closeSettings;$('settings-home').onclick=()=>{$('settings-dialog').close();goHome();};
  $('settings-map').onclick=()=>{$('settings-dialog').close();showMap();};
- let settings={volume:.85,quality:'standard',textSize:1,sensitivity:1};try{settings={...settings,...JSON.parse(localStorage.getItem('linan-settings-v1'))};}catch{}
+ let settings={master:1,music:.4,ambience:.6,effects:.65,voices:.85,volume:.85,quality:'standard',textSize:1,sensitivity:1};try{settings={...settings,...JSON.parse(localStorage.getItem('linan-settings-v1'))};}catch{}
  function applySettings(){
-  for(const audio of document.querySelectorAll('audio'))audio.volume=settings.volume;
+  onAudioSettings?.(settings);
+  for(const key of ['master','music','ambience','effects','voices','volume']){$(key+'-setting').value=settings[key];$(key+'-value').textContent=Math.round(settings[key]*100)+'％';}
   renderer.setPixelRatio(Math.min(devicePixelRatio,settings.quality==='economy'?.75:1));
   document.documentElement.style.setProperty('--text-scale',settings.textSize);
   document.body.dataset.lookSensitivity=String(settings.sensitivity);$('sensitivity-setting').value=settings.sensitivity;$('sensitivity-value').textContent=Number(settings.sensitivity).toFixed(2)+' 倍';
   $('volume-setting').value=settings.volume;$('quality-setting').value=settings.quality;$('text-setting').value=settings.textSize;
   try{localStorage.setItem('linan-settings-v1',JSON.stringify(settings));}catch{}
  }
- $('sensitivity-setting').oninput=e=>{settings.sensitivity=Number(e.target.value);applySettings();};$('volume-setting').oninput=e=>{settings.volume=Number(e.target.value);applySettings();};$('quality-setting').onchange=e=>{settings.quality=e.target.value;applySettings();};$('text-setting').onchange=e=>{settings.textSize=Number(e.target.value);applySettings();};applySettings();
+ for(const key of ['master','music','ambience','effects','voices','volume'])$(key+'-setting').oninput=e=>{settings[key]=Number(e.target.value);applySettings();};
+ $('sensitivity-setting').oninput=e=>{settings.sensitivity=Number(e.target.value);applySettings();};$('quality-setting').onchange=e=>{settings.quality=e.target.value;applySettings();};$('text-setting').onchange=e=>{settings.textSize=Number(e.target.value);applySettings();};applySettings();
  function createTitle(){
   if(titleRenderer)return;
   titleRenderer=new T.WebGLRenderer({canvas:$('title-world'),alpha:true,antialias:true,powerPreference:'low-power'});titleRenderer.setPixelRatio(Math.min(devicePixelRatio,1));titleRenderer.setClearColor(0,0);titleRenderer.outputColorSpace=T.SRGBColorSpace;titleRenderer.toneMapping=T.ACESFilmicToneMapping;titleRenderer.toneMappingExposure=1.08;

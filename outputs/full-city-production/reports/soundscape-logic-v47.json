@@ -1,0 +1,20 @@
+{
+  "falloffSamples": 401,
+  "nearRiverGain": 1,
+  "farRiverGain": 0,
+  "panTracksViewDirection": true,
+  "vendors": 29,
+  "vendorTypes": 9,
+  "vendorLinesPerType": 3,
+  "unmappedVendors": 0,
+  "voiceClips": 91,
+  "allVoicesHongKongCantonese": true,
+  "traditionalWrittenScripts": true,
+  "contextChecks": [
+    "performance",
+    "river",
+    "ornaments"
+  ],
+  "quietDistrictSilent": true,
+  "finalObservationTriggersReviewWithoutConversation": true
+}

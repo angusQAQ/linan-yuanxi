@@ -1,18 +1,20 @@
+import {createSoundscape} from './soundscape.js?v=20261114-47-final';
+import {finalStudyStartsReview} from './audio-model.js?v=20261114-47-final';
 import {stepPartyCrossing,advanceBridgeTransit} from './party-crossing.js?v=20261101-45';
 import {createBridgeFlow,distributedStops,pedestrianBandClear,pedestrianStepClear,bridgeAt} from './crowd-routing.js?v=20261101-45';
 import {controlsFor} from './device-copy.js?v=20261101-45';
 import {steerYaw,pathHeading} from './camera-steering.js?v=20261101-45';
 import {createCityMap} from './city-map.js?v=20261101-45';
-import {bindQuestUI,currentGoal} from './quest-ui.js?v=20261101-45';
+import {bindQuestUI,currentGoal} from './quest-ui.js?v=20261114-47-final';
 import {createRouteGuide} from './route-guide.js?v=20261101-45';
 import {showLoading,hideLoading,failLoading} from './loading-screen.js?v=20261101-45';
 import * as THREE from 'three';
 import {convoyCorridor,convoyReserved,yieldToConvoy,createCrowdGrid,closestCorridor} from './traffic-evasion.js?v=20261101-45';
 import {buildFormalWorld} from './formal-world-stream.js?v=20261101-46-final';
-import {bindGameUI} from './game-ui.js?v=20261101-45';
+import {bindGameUI} from './game-ui.js?v=20261114-47-final';
 import {planFollowCamera,keepCameraClear,angleDelta} from './follow-camera.js?v=20261101-45';
 import {chooseDevice,bindTouchControls} from './touch-controls.js?v=20261101-45';
-const device=chooseDevice({override:new URLSearchParams(location.search).get('device'),touch:window.navigator.maxTouchPoints>0,width:innerWidth,height:innerHeight,agent:window.navigator.userAgent+' '+window.navigator.platform});document.body.dataset.device=device;const copy=controlsFor(device);document.body.dataset.build='20261101-46-final';
+const device=chooseDevice({override:new URLSearchParams(location.search).get('device'),touch:window.navigator.maxTouchPoints>0,width:innerWidth,height:innerHeight,agent:window.navigator.userAgent+' '+window.navigator.platform});document.body.dataset.device=device;const copy=controlsFor(device);document.body.dataset.build='20261114-47-final';
 import {sizeOf,colliderFor,walkable,bridgeHeight} from './spatial.js?v=20261101-45';
 import {observationIds,recordObservation,endingCheck,activeObservation} from './story.js?v=20261101-45';
 import {dragonPose,facing} from './dragon.js?v=20261101-45';
@@ -674,7 +676,7 @@ function assetTable(){
 }
 function openAssets(){releaseDesktopLook();keys.clear();sprint=false;lastWPress=-Infinity;assetTable();$('asset-dialog').showModal();}
 function updateQuest(){
-  $('quest-status').textContent=endingComplete?'夜遊已畢 · 可繼續自由閒逛':alleyDiscovered?(device==='desktop'?'走近素衣女子，按 T 交談':'點選素衣女子，與她交談'):`見聞 ${records.size}／5 · 下一處：${layout.zones.find(z=>z.id===activeObservation(records,endingComplete||alleyDiscovered))?.name||'完成'}`;
+  $('quest-status').textContent=endingComplete?'夜遊已畢 · 可繼續自由閒逛':alleyDiscovered?'最後見聞已記下，正在準備全詞回顧':`見聞 ${records.size}／5 · 下一處：${layout.zones.find(z=>z.id===activeObservation(records,endingComplete||alleyDiscovered))?.name||'完成'}`;
 }
 function nearestNPC(){
   const forward=[-Math.sin(yaw),-Math.cos(yaw)];
@@ -690,7 +692,7 @@ function showRemark(id){
 function finishStudy(){
   if(!activeStory)return;const id=activeStory.zone;activeStory=null;document.body.classList.remove('moon-observation');if(moonStudyLook){yaw=moonStudyLook.yaw;pitch=moonStudyLook.pitch;moonStudyLook=null;}
   $('poem-audio').pause();$('story-dialog').close();showRemark(id);canvas.focus();
-  if(id==='alley')toast(copy.talk);lockDesktopLook();
+  lockDesktopLook();
 }
 let moonStudyLook=null;
 function moonObservationView(){cameraUpdate(.016,true);const target=moon.position.clone();target.y-=12;camera.lookAt(target);camera.updateMatrixWorld(true);const v=moon.position.clone().project(camera);document.body.dataset.observationMoon=v.toArray().map(n=>n.toFixed(3)).join(',');}
@@ -708,7 +710,9 @@ function openStudy(zone){
   $('story-poem').textContent=studies[zone.id].poem;$('story-translation').textContent=studies[zone.id].translation;
   $('education-source').href=educationSource;$('poem-audio').src='./audio/'+zone.id+'.wav';$('audio-status').textContent='教育局粵語誦讀 · 僅播放本段詞句';$('poem-play').textContent='播放粵語讀音';
   if(zone.id==='moon'){moonStudyLook={yaw,pitch};document.body.classList.add('moon-observation');moonObservationView();}
-  gameUI?.capture(zone.id,zone.name,studies[zone.id].poem,studies[zone.id].translation);saveProgress();updateQuest();$('story-dialog').showModal();
+  gameUI?.capture(zone.id,zone.name,studies[zone.id].poem,studies[zone.id].translation);
+  if(finalStudyStartsReview(zone.id,records,alleyDiscovered)){activeStory=null;endingComplete=true;saveProgress();updateQuest();$('ending-revisit').hidden=false;void startEnding();return;}
+  saveProgress();updateQuest();$('story-dialog').showModal();
 }
 function currentHint(item){
   const id=activeObservation(records,endingComplete||alleyDiscovered),zone=layout.zones.find(q=>q.id===id);if(!zone)return null;
@@ -720,7 +724,7 @@ function currentHint(item){
 }
 function renderChat(){
   const item=chatContext.item,g=worldGroups.get(item.instance),turn=chatTurns.get(item.instance)||0;
-  player.vx=player.vz=0;const data=chatContext.finalEncounter?finalConversation():conversationTurn(item,item.zone,turn,null,{task:g.userData.task,moving:g.userData.moving,hint:currentHint(item)});chatTurns.set(item.instance,turn+1);
+  player.vx=player.vz=0;const data=conversationTurn(item,item.zone,turn,null,{task:g.userData.task,moving:g.userData.moving,hint:currentHint(item)});chatTurns.set(item.instance,turn+1);
   chatContext.opening=data.text;$('npc-opening').hidden=true;$('npc-dialog').dataset.phase='choice';$('npc-text').textContent=data.text;$('npc-choices').replaceChildren();
   for(const choice of data.choices){
     const button=document.createElement('button');button.textContent=choice.text;
@@ -734,7 +738,7 @@ function renderChat(){
 function openChat(item){
   releaseDesktopLook();
   keys.clear();touchInput?.reset();approach=null;sprint=false;lastWPress=-Infinity;
-  const g=worldGroups.get(item.instance);chatContext={item,rotation:g.quaternion.clone(),heroRotation:hero.quaternion.clone(),finalEncounter:item.asset==='C16'&&alleyDiscovered&&!endingComplete};
+  const g=worldGroups.get(item.instance);chatContext={item,rotation:g.quaternion.clone(),heroRotation:hero.quaternion.clone()};
   const p=positionOf(item);hero.rotation.y=Math.atan2(player.x-p[0],player.z-p[2]);
   const worldFacing=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.atan2(p[0]-player.x,p[2]-player.z));
   if(!['drive','picnic'].includes(item.behavior?.kind)&&!['dance','fishDance'].includes(item.motion?.kind))g.quaternion.copy(g.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(worldFacing));
@@ -744,9 +748,8 @@ function openChat(item){
 }
 function closeChat(){
   if(!chatContext)return;worldGroups.get(chatContext.item.instance).quaternion.copy(chatContext.rotation);hero.quaternion.copy(chatContext.heroRotation);
-  const finish=chatContext.finalEncounter&&$('npc-dialog').dataset.phase==='finished';
   chatContext=null;$('npc-dialog').close();document.body.classList.remove('in-conversation');canvas.focus();
-  if(finish){endingComplete=true;saveProgress();$('ending-revisit').hidden=false;updateQuest();startEnding();}else lockDesktopLook();
+  lockDesktopLook();
 }
 function interact(){updateInspection();if(nearest)return openStudy(nearest);toast(device==='desktop'?'靠近漂浮感嘆號，按 E 記下見聞。':'靠近漂浮感嘆號，點「記下見聞」。');}
 function talkNearby(){const npc=nearestNPC();if(npc)return openChat(npc);toast(device==='desktop'?'面向附近人物，按 T 交談。':'點選附近人物，便會走近交談。');}
@@ -760,13 +763,6 @@ $('poem-play').addEventListener('click',async()=>{
  const audio=$('poem-audio');if(!audio.paused){audio.pause();$('poem-play').textContent='播放粵語讀音';$('audio-status').textContent='已停止播放';return;}
  audio.currentTime=0;try{await audio.play();}catch{$('audio-status').textContent='錄音暫時無法載入，請再試一次。';}
 });
-function finalConversation(){
- return {text:'滿城燈火自有熱鬧，我卻願在此聽一會兒風聲；先生走過長街，可有甚麼放不下的心事？',choices:[
-  {text:'燈市如此繁華，卻使我想起未復的山河。',response:'熱鬧可以暫解倦意，心中的牽掛卻未必隨之散去；先生若有所感，便把今夜寫進詞中。'},
-  {text:'尋過千重人影，才知清靜處也值得停留。',response:'人各有所守，不必都隨著燈市的喧聲前行；願先生記得這一片疏燈，也記得自己心中所望。'},
-  {text:'這一夜的笑語與月色，我想一同記下。',response:'既記眾人的歡欣，也留住此刻的沉思，今夜才算沒有白走；先生且把這些光景，慢慢寫成詞句。'},
- ]};
-}
 const endingAudio=$('ending-audio');endingAudio.src='./audio/qingyuanyuanxi-cantonese.mp3';
 let cinemaSubjects=null,cinemaPhase='',endingFromTitle=false,reviewStarting=false,reviewElapsed=0,filmMaidenSnapshot=null;
 // QA-only timeline control gives reproducible visual checks without changing saves.
@@ -820,7 +816,7 @@ function navigationBlocker(){const people=nearbyPeople(),boxes=dynamicColliders(
 function updateGuide(dt){if(!guide){routeGuide.update([],player,false);return;}if(guide!==currentGoal({records,alleyDiscovered,endingComplete})){cancelGuide();return;}guideRepath-=dt;if(guideRepath<=0&&!approach){const p=guideTarget();guidePath=playerNavigator.path([player.x,player.z],guideDestination(guide,p));guideRepath=1.2;}routeGuide.update(guidePath,player,!inputBlocked());document.body.dataset.navigation=guide;document.body.dataset.navigationMode=approach?.kind==='quest-guide'?'automatic':'arrows';}
 
 const playerNavigator=createNavigator(layout,playerRadius);
-const inputBlocked=()=>!started||overview||endingActive||$('journal-dialog').open||$('settings-dialog').open||$('story-dialog').open||$('npc-dialog').open||$('asset-dialog').open||questUI?.isOpen();
+const inputBlocked=()=>!started||overview||endingActive||$('journal-dialog').open||$('settings-dialog').open||$('story-dialog').open||$('npc-dialog').open||$('welcome-dialog').open||$('asset-dialog').open||questUI?.isOpen();
 const touchInput=device==='desktop'?null:bindTouchControls({canvas,pad:$('touch-pad'),knob:$('touch-knob'),mode:device,getYaw:()=>yaw,onLook:(dx,dy)=>{phoneCamera.manualUntil=elapsed+3;phoneCamera.nextPlan=0;const sensitivity=Number(document.body.dataset.lookSensitivity||1);yaw-=Math.max(-36,Math.min(36,dx))*.0020*sensitivity;pitch=THREE.MathUtils.clamp(pitch+Math.max(-36,Math.min(36,dy))*.0018*sensitivity,-1.35,1.35);},onTap:tapAt,blocked:inputBlocked});
 if(device==='ipad')$('touch-pad').hidden=false;
 $('touch-look').hidden=true;$('touch-look').onclick=()=>{const value=!touchInput.lookMode;touchInput.setLookMode(value);phoneCamera.followUntil=0;navFacing=null;$('touch-look').textContent=value?'行走':'環視';$('touch-look').setAttribute('aria-pressed',String(value));toast(value?'環視：單指上下左右拖曳，觀看四周。':'行走：單指拉近步行，拉遠跑步。');};
@@ -902,8 +898,8 @@ $('orientation-button').addEventListener('click',orientationToggle);
 $('labels-button').addEventListener('click',labelsToggle);$('pause-button').addEventListener('click',pauseToggle);
 layout.zones.forEach((z,i)=>{const b=document.createElement('button');b.append(document.createTextNode(`${i+1}　${z.name}`));const s=document.createElement('span');s.textContent='定位至觀察路段';b.append(s);b.addEventListener('click',()=>{jumpZone(z);toast('已定位：'+z.name+'。可沿街繼續漫遊。');});$('zone-buttons').append(b);});
 window.addEventListener('keydown',e=>{
-  if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();keys.clear();if(questUI?.close()){}else if($('settings-dialog').open)gameUI?.closeSettings();else if($('journal-dialog').open)$('journal-dialog').close();else if($('asset-dialog').open)$('asset-dialog').close();else if($('story-dialog').open)$('story-close').click();else if($('npc-dialog').open)closeChat();else if(overview)setOverview(false);else if(started&&!endingActive)gameUI?.openSettings();return;}
-  if($('settings-dialog').open||$('journal-dialog').open||$('asset-dialog').open)return;
+  if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();keys.clear();if($('welcome-dialog').open)closeWelcome();else if(questUI?.close()){}else if($('settings-dialog').open)gameUI?.closeSettings();else if($('journal-dialog').open)$('journal-dialog').close();else if($('asset-dialog').open)$('asset-dialog').close();else if($('story-dialog').open)$('story-close').click();else if($('npc-dialog').open)closeChat();else if(overview)setOverview(false);else if(started&&!endingActive)gameUI?.openSettings();return;}
+  if($('welcome-dialog').open||$('settings-dialog').open||$('journal-dialog').open||$('asset-dialog').open)return;
   if(e.code==='KeyJ'&&overview){setOverview(false);}if(e.code==='KeyJ'&&started&&!endingActive&&!$('story-dialog').open&&!$('npc-dialog').open){e.preventDefault();questUI?.openQuest();return;}if(e.code==='KeyM'&&overview){setOverview(false);return;}if(e.code==='KeyM'&&started&&!endingActive&&!$('story-dialog').open&&!$('npc-dialog').open){e.preventDefault();questUI?.openMap();return;}
   if(questUI?.isOpen()||$('journal-dialog').open||$('settings-dialog').open||endingActive||e.target.matches('input,textarea')||$('asset-dialog').open||$('story-dialog').open||$('npc-dialog').open)return;
   if(['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();
@@ -917,7 +913,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='KeyW')sprint=false;});window.addEventListener('blur',()=>{keys.clear();drag=null;sprint=false;lastWPress=-Infinity;});
 canvas.addEventListener('pointerdown',()=>{if(device==='desktop'&&started&&!overview&&!endingActive){canvas.focus();lockDesktopLook();}});
-document.addEventListener('mousemove',e=>{if(device!=='desktop'||!started||overview||endingActive||$('asset-dialog').open||$('story-dialog').open||$('npc-dialog').open||$('journal-dialog').open||$('settings-dialog').open||questUI?.isOpen())return;if(document.pointerLockElement!==canvas&&e.target!==canvas)return;document.body.dataset.freeLookEvents=String(Number(document.body.dataset.freeLookEvents||0)+1);navFacing=null;const sensitivity=Number(document.body.dataset.lookSensitivity||1);yaw-=(e.movementX||0)*.0024*sensitivity;pitch=THREE.MathUtils.clamp(pitch+(e.movementY||0)*.0019*sensitivity,-1.35,1.35);});
+document.addEventListener('mousemove',e=>{if(device!=='desktop'||!started||overview||endingActive||$('welcome-dialog').open||$('asset-dialog').open||$('story-dialog').open||$('npc-dialog').open||$('journal-dialog').open||$('settings-dialog').open||questUI?.isOpen())return;if(document.pointerLockElement!==canvas&&e.target!==canvas)return;document.body.dataset.freeLookEvents=String(Number(document.body.dataset.freeLookEvents||0)+1);navFacing=null;const sensitivity=Number(document.body.dataset.lookSensitivity||1);yaw-=(e.movementX||0)*.0024*sensitivity;pitch=THREE.MathUtils.clamp(pitch+(e.movementY||0)*.0019*sensitivity,-1.35,1.35);});
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(endingActive)return;if(overview){overviewCamera.zoom=THREE.MathUtils.clamp(overviewCamera.zoom-e.deltaY*.001,.6,1.5);overviewCamera.updateProjectionMatrix();}else {camera.fov=THREE.MathUtils.clamp(camera.fov+e.deltaY*.012,52,78);camera.updateProjectionMatrix();};},{passive:false});
 function resize(){
   renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
@@ -934,14 +930,18 @@ $('loading').textContent='正在準備全城畫面……';const warmTarget=new T
 
 $('loading').hidden=true;$('catalog-count').textContent=`${catalog.size} 項模型已載入，全城共有 ${layout.instances.length} 個擺位實例。`;
 $('stats').textContent=`${catalog.size} 項正式資產 · 全城自由漫遊`;
-window.addEventListener('keydown',e=>{if(!new URLSearchParams(location.search).has('qa')&&!document.body.classList.contains('debug-ui'))return;if(endingActive||!started||questUI?.isOpen()||$('settings-dialog').open||$('journal-dialog').open||$('asset-dialog').open||$('story-dialog').open||$('npc-dialog').open||e.target.matches('input,textarea'))return;const n=Number(e.key);if(n>=1&&n<=6){const z=layout.zones[n-1];jumpZone(z);toast('已定位：'+z.name);}});
+window.addEventListener('keydown',e=>{if(!new URLSearchParams(location.search).has('qa')&&!document.body.classList.contains('debug-ui'))return;if(endingActive||!started||$('welcome-dialog').open||questUI?.isOpen()||$('settings-dialog').open||$('journal-dialog').open||$('asset-dialog').open||$('story-dialog').open||$('npc-dialog').open||e.target.matches('input,textarea'))return;const n=Number(e.key);if(n>=1&&n<=6){const z=layout.zones[n-1];jumpZone(z);toast('已定位：'+z.name);}});
 
 let gameUI=null,questUI=null;
+const soundscape=await createSoundscape({layout,getPosition:positionOf});
+function showWelcome(){releaseDesktopLook();keys.clear();touchInput?.reset();$('welcome-controls').textContent=copy.interact+' '+copy.menus;$('welcome-dialog').showModal();}
+function closeWelcome(){$('welcome-dialog').close();canvas.focus();lockDesktopLook();}
+$('welcome-begin').onclick=closeWelcome;$('welcome-dialog').addEventListener('cancel',e=>{e.preventDefault();closeWelcome();});
 const SAVE_KEY='linan-full-city-progress-v1'+(new URLSearchParams(location.search).has('qa')?'-qa':'');
 function progressData(){return {version:1,player:{x:player.x,z:player.z,yaw},records:[...records],alleyDiscovered,endingComplete,chatTurns:[...chatTurns],elapsed};}
 function saveProgress(){if(!started)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(progressData()));}catch{}}
-async function resumeProgress(){let saved;try{saved=JSON.parse(localStorage.getItem(SAVE_KEY));}catch{}if(!saved||saved.version!==1)return false;records.clear();for(const id of saved.records||[])if(observationIds.includes(id))records.add(id);alleyDiscovered=!!saved.alleyDiscovered;endingComplete=!!saved.endingComplete;elapsed=Number(saved.elapsed)||0;chatTurns.clear();for(const [k,v] of saved.chatTurns||[])chatTurns.set(k,v);jump(saved.player?.x??layout.spawn[0],saved.player?.z??layout.spawn[2],saved.player?.yaw??layout.spawnYaw);await start();updateQuest();$('ending-revisit').hidden=!endingComplete;return true;}
-gameUI=bindGameUI({THREE,renderer,formal,layout,start:async()=>{cancelGuide();records.clear();alleyDiscovered=false;endingComplete=false;chatTurns.clear();elapsed=0;jump(layout.spawn[0],layout.spawn[2],layout.spawnYaw);await start();updateQuest();saveProgress();},resume:resumeProgress,save:saveProgress,review:startEnding,goHome:()=>{if(started)saveProgress();started=false;keys.clear();document.body.dataset.playing='false';gameUI.showTitle();},captureScene:()=>{renderer.render(scene,overview?overviewCamera:camera);return canvas.toDataURL('image/webp',.65);},getState:()=>({records,alleyDiscovered,endingComplete}),resumeLook:lockDesktopLook,releaseLook:()=>{releaseDesktopLook();keys.clear();sprint=false;touchInput?.reset();},showMap:()=>questUI?.openMap()});
+async function resumeProgress(){let saved;try{saved=JSON.parse(localStorage.getItem(SAVE_KEY));}catch{}if(!saved||saved.version!==1)return false;records.clear();for(const id of saved.records||[])if(observationIds.includes(id))records.add(id);alleyDiscovered=!!saved.alleyDiscovered;const pendingFinal=finalStudyStartsReview('alley',records,alleyDiscovered)&&!saved.endingComplete;endingComplete=!!saved.endingComplete||pendingFinal;elapsed=Number(saved.elapsed)||0;chatTurns.clear();for(const [k,v] of saved.chatTurns||[])chatTurns.set(k,v);jump(saved.player?.x??layout.spawn[0],saved.player?.z??layout.spawn[2],saved.player?.yaw??layout.spawnYaw);await start();updateQuest();$('ending-revisit').hidden=!endingComplete;if(pendingFinal){saveProgress();await startEnding();}return true;}
+gameUI=bindGameUI({THREE,renderer,formal,layout,onAudioSettings:soundscape.setSettings,start:async()=>{cancelGuide();records.clear();alleyDiscovered=false;endingComplete=false;chatTurns.clear();elapsed=0;jump(layout.spawn[0],layout.spawn[2],layout.spawnYaw);await start();updateQuest();saveProgress();if(started)showWelcome();},resume:resumeProgress,save:saveProgress,review:startEnding,goHome:()=>{if(started)saveProgress();started=false;keys.clear();document.body.dataset.playing='false';gameUI.showTitle();},captureScene:()=>{renderer.render(scene,overview?overviewCamera:camera);return canvas.toDataURL('image/webp',.65);},getState:()=>({records,alleyDiscovered,endingComplete}),resumeLook:lockDesktopLook,releaseLook:()=>{releaseDesktopLook();keys.clear();sprint=false;touchInput?.reset();},showMap:()=>questUI?.openMap()});
 document.body.dataset.ready='true';document.body.dataset.formalAssets='92';hideLoading();
 
 questUI=bindQuestUI({layout,showMap:()=>setOverview(true),getState:()=>({records,alleyDiscovered,endingComplete,guide,path:guidePath,target:guideTarget()||(currentGoal({records,alleyDiscovered,endingComplete})?questPoint(layout.zones.find(z=>z.id===currentGoal({records,alleyDiscovered,endingComplete}))):null),player,yaw}),onNavigate:beginGuide,onCancel:cancelGuide,releaseLook:()=>{releaseDesktopLook();keys.clear();touchInput?.reset();},resumeLook:lockDesktopLook});
@@ -957,7 +957,7 @@ function frame(now){
   const workStart=performance.now();pathBudget=1;
   const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;
   if(started)bridgeFlow.begin(npcItems.map(i=>{const p=positionOf(i);return {id:i.instance,x:p[0],z:p[2]};}),{player,vehicleDistance,vehicleSpeed});
-  if(started&&document.body.dataset.loading!=='true'&&!questUI?.isOpen()&&!endingActive&&!$('journal-dialog').open&&!$('settings-dialog').open&&!$('asset-dialog').open&&!$('story-dialog').open&&!$('npc-dialog').open){if(!paused)elapsed+=dt;if(!overview)move(dt);const peopleAt=performance.now();if(!$('npc-dialog').open&&!$('story-dialog').open)animatePeople(dt);$('performance-status').dataset.peopleMs=(performance.now()-peopleAt).toFixed(2);cameraUpdate(dt);}
+  if(started&&document.body.dataset.loading!=='true'&&!questUI?.isOpen()&&!endingActive&&!$('journal-dialog').open&&!$('settings-dialog').open&&!$('asset-dialog').open&&!$('story-dialog').open&&!$('npc-dialog').open&&!$('welcome-dialog').open){if(!paused)elapsed+=dt;if(!overview)move(dt);const peopleAt=performance.now();if(!$('npc-dialog').open&&!$('story-dialog').open)animatePeople(dt);$('performance-status').dataset.peopleMs=(performance.now()-peopleAt).toFixed(2);cameraUpdate(dt);}
   if(chatContext)cameraUpdate(dt);
   if(endingActive){if(!endingAudio.paused&&!endingFinished){elapsed+=dt;const saved=paused;paused=false;animatePeople(dt);paused=saved;}updateEnding(dt);}
   if(selected){const item=instances.get(selected),p=positionOf(item),d=sizeOf(item);selectedMarker.position.set(p[0],p[1]+d[1]/2,p[2]);const g=worldGroups.get(item.instance);if(g)g.getWorldQuaternion(selectedMarker.quaternion);else selectedMarker.rotation.set(0,item.yaw||0,0);}
@@ -966,11 +966,12 @@ function frame(now){
   if(now>=orientationNext){updateOrientation();orientationNext=now+66;}
   if(now>=mapNext&&!endingActive&&!overview){miniMap();mapNext=now+160;}
   updateFireworks(endingActive?endingAudio.currentTime-12.7:elapsed);dynamicBatches.update();
-  const modalPaused=!!chatContext||$('story-dialog').open||$('journal-dialog').open||$('settings-dialog').open||questUI?.isOpen();
+  const modalPaused=$('welcome-dialog').open||!!chatContext||$('story-dialog').open||$('journal-dialog').open||$('settings-dialog').open||questUI?.isOpen();
   if(started||endingActive)formal.update(dt,elapsed,{player,hero,running:sprint||touchInput?.state.run,paused:paused||modalPaused||overview,chat:chatContext?.item.instance,overview,camera:overview?overviewCamera:camera,vehicleSpeed,vehicleDistance,cinema:endingActive});
   if(activeStory?.zone==='moon')moonObservationView();
   if(started||endingActive){if(overview){const id=currentGoal({records,alleyDiscovered,endingComplete});cityMap.update({player,yaw,target:id?questPoint(layout.zones.find(z=>z.id===id)):null,name:id?layout.zones.find(z=>z.id===id).name:null},overviewCamera);renderer.render(cityMap.scene,overviewCamera);}else renderer.render(scene,camera);if(started&&!endingActive&&now>saveAt){saveProgress();saveAt=now+5000;}if(now>shadowAt){sun.position.set(player.x-18,35,player.z+18);sun.target.position.set(player.x,0,player.z);sun.target.updateMatrixWorld();sun.shadow.needsUpdate=true;shadowAt=now+1600;}}
   document.body.classList.toggle('ui-pointer',!started||inputBlocked());document.body.dataset.pointerHidden=String(device==='desktop'&&started&&!inputBlocked());
+  soundscape.update(dt,{playing:started,cinema:endingActive,quiet:!!chatContext||$('story-dialog').open||$('welcome-dialog').open||$('journal-dialog').open||questUI?.isOpen()||overview,narrating:!$('poem-audio').paused,listener:camera.position.toArray(),yaw,vehicleSpeed,taskOf:item=>worldGroups.get(item.instance)?.userData.task||item.behavior?.task||'',speechAllowed:false});
   gameUI?.update(dt,started||endingActive,{district:$('district').textContent,inspect:$('inspect-title').textContent,records,alleyDiscovered,endingComplete});
   perfFrames++;const work=performance.now()-workStart;perfWork+=work;perfSamples.push(work);
   if(now-perfWindow>=1000){const sorted=perfSamples.toSorted((a,b)=>a-b),stats={fps:Math.round(perfFrames*1000/(now-perfWindow)),cpuMs:Number((perfWork/perfFrames).toFixed(1)),p95Ms:Number(sorted[Math.floor(sorted.length*.95)].toFixed(1)),drawCalls:renderer.info.render.calls,dynamicParts:dynamicBatches.partCount,dynamicBatches:dynamicBatches.batchCount,triangles:renderer.info.render.triangles,dpr:renderer.getPixelRatio(),textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,loadedAssets:prototypesCount(),mountedInstances:Number(document.body.dataset.mountedInstances||0)};$('performance-status').textContent=`${stats.fps} FPS · 每幀 ${stats.cpuMs} ms · 繪製 ${stats.drawCalls} 次`;for(const [k,v] of Object.entries(stats))$('performance-status').dataset[k]=v;const crowd=npcItems.map(i=>({id:i.instance,p:positionOf(i),r:npcRadius(i),task:worldGroups.get(i.instance).userData.task||i.behavior?.task}));$('performance-status').dataset.crowd=JSON.stringify(crowd);const touching=[];for(let a=0;a<crowd.length;a++)for(let b=a+1;b<crowd.length;b++)if(Math.abs(crowd[a].p[1]-crowd[b].p[1])<.6&&Math.hypot(crowd[a].p[0]-crowd[b].p[0],crowd[a].p[2]-crowd[b].p[2])<crowd[a].r+crowd[b].r-.025)touching.push([crowd[a].id,crowd[b].id]);$('performance-status').dataset.bridgeCounts=JSON.stringify(bridgeFlow.counts());$('performance-status').dataset.walkerProgress=JSON.stringify(walkers.map(a=>({id:a.item.instance,travel:+a.travel.toFixed(1),visits:a.visits,bridge:a.bridgeX})));$('performance-status').dataset.overlaps=JSON.stringify(touching);for(const pair of touching)overlapSeen.add(pair.join('|'));$('performance-status').dataset.overlapHistory=JSON.stringify([...overlapSeen]);if(parent!==window)parent.postMessage({type:'linan-preview',stats,device,player:document.body.dataset.playerPosition,cameraYaw:document.body.dataset.cameraYaw,cameraMode:document.body.dataset.cameraMode,cameraPitch:pitch,touchStrength:touchInput?.state.strength||0,touchRunning:touchInput?.state.run||false,touchRegion:document.body.dataset.touchRegion||'',touchPeakStrength:Number(document.body.dataset.touchPeakStrength||0),touchRunEvents:Number(document.body.dataset.touchRunEvents||0),touchWalkEvents:Number(document.body.dataset.touchWalkEvents||0),guide:guide||'',navigationMode:document.body.dataset.navigationMode,quest:document.body.dataset.activeQuest,overlaps:touching,carriageDistance:vehicleDistance,carriageSpeed:vehicleSpeed},location.origin);perfWindow=now;perfFrames=0;perfWork=0;perfSamples=[];}

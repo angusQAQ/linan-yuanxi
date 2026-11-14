@@ -1,0 +1,11 @@
+{
+  "decodedShortFiles": 95,
+  "decodeErrors": 0,
+  "shortAudioBytes": 3340036,
+  "musicBytes": 36819685,
+  "rangeStatus": 206,
+  "rangeContent": "bytes 0-1023/36819685",
+  "rangeBytes": 1024,
+  "suffixRangePass": true,
+  "invalidRange416": true
+}
