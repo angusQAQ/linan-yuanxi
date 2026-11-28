@@ -48,7 +48,7 @@ class HashReader:
         return data
 
 
-def archive(destination, label, resume=False):
+def archive(destination, label, resume=False, local_first=False):
     destination = destination.resolve()
     if destination.is_relative_to(ROOT):
         raise ValueError('Keep source archives outside the project.')
@@ -66,6 +66,10 @@ def archive(destination, label, resume=False):
         saved = {item['path'] for item in manifest['files']}
         files = [path for path in files if path.relative_to(ROOT).as_posix() not in saved]
         manifest['resumeCommit'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip()
+    if local_first:
+        # macOS cloud placeholders can block on their first read. Start with
+        # resident files so completed volumes can upload during hydration.
+        files.sort(key=lambda path: bool(getattr(path.lstat(), 'st_flags', 0) & 0x40000000))
     groups, group, size = [], [], 0
     max_raw = 1500 * 1024 ** 2
     for path in files:
@@ -139,5 +143,6 @@ if __name__ == '__main__':
     parser.add_argument('--destination', type=Path, required=True)
     parser.add_argument('--label', default='linan-source-2026-11-28')
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--local-first', action='store_true')
     args = parser.parse_args()
-    archive(args.destination, args.label, args.resume)
+    archive(args.destination, args.label, args.resume, args.local_first)
