@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-28",
+  "site": "https://angusqaq.github.io/linan-yuanxi/",
+  "repository": "https://github.com/angusQAQ/linan-yuanxi",
+  "sourceRepository": "https://github.com/angusQAQ/linan-yuanxi-source",
+  "deployedCommit": "dfa696e7fc18a766f2d6fc3edc30c76df09907ec",
+  "successfulWorkflow": "https://github.com/angusQAQ/linan-yuanxi/actions/runs/46132537263",
+  "artifactFiles": 342,
+  "artifactBytes": 170801036,
+  "glbFiles": 98,
+  "localReferencesChecked": 324,
+  "missingReferences": 0,
+  "symlinksInArtifact": 0,
+  "onlineModelRangeChecks": 98,
+  "modelRangeStatus": 206,
+  "musicRangeStatus": 206,
+  "musicRangeBytes": 1024,
+  "desktopBrowser": {
+    "menu": true,
+    "movement": true,
+    "firstObservation": true,
+    "music": true,
+    "voiceErrors": []
+  },
+  "touchBrowserPreviews": [
+    "ipad",
+    "iphone"
+  ],
+  "physicalIOSChecked": false,
+  "sourceBackupStatus": "uploading private release volumes"
+}

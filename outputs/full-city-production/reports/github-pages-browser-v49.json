@@ -1,0 +1,70 @@
+{
+  "desktop": {
+    "firstObservation": true,
+    "loaded": "57",
+    "playing": "true",
+    "poem": "東風夜放花千樹，更吹落、星如雨。",
+    "ready": "true",
+    "sound": {
+      "busVolumes": {
+        "ambience": 0.6000000238418579,
+        "effects": 0.6499999761581421,
+        "master": 1,
+        "music": 0.4000000059604645,
+        "voices": 0.8500000238418579
+      },
+      "context": "running",
+      "errors": [],
+      "history": [
+        {
+          "context": "street",
+          "file": "voices/vendor-c21-1.mp3?v=dfa696e7fc18",
+          "key": "vendor-c21-1",
+          "kind": "vendor",
+          "npc": "C21-001",
+          "profile": "young_woman",
+          "text": "酸甜蜜餞，果香清甜，請來挑選。",
+          "voiceRevision": 47
+        }
+      ],
+      "levels": {
+        "carriage": 0.047,
+        "flute": 0,
+        "market": 0.061,
+        "river": 0
+      },
+      "musicDuck": 0.36622753739356995,
+      "musicDuration": 3600.068005,
+      "musicPlaying": true,
+      "musicTime": 39.2,
+      "narrationVolume": 0.85,
+      "revision": 48,
+      "settings": {
+        "ambience": 0.6,
+        "effects": 0.65,
+        "master": 1,
+        "music": 0.4,
+        "voices": 0.85,
+        "volume": 0.85
+      },
+      "unlocked": true,
+      "voiceCache": 1,
+      "voices": [
+        {
+          "key": "vendor-c21-1",
+          "npc": "C21-001",
+          "profile": "young_woman"
+        }
+      ]
+    }
+  },
+  "iphone": {
+    "settings": true,
+    "correctControls": true
+  },
+  "ipad": {
+    "settings": true,
+    "correctControls": true
+  },
+  "physicalIOS": false
+}

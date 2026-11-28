@@ -1,0 +1,498 @@
+{
+  "site": "https://angusqaq.github.io/linan-yuanxi/",
+  "checkedGLB": 98,
+  "errors": 0,
+  "totalGLBBytes": 95976348,
+  "files": [
+    {
+      "path": "full-city/environment/city-wall-preview.glb",
+      "status": 206,
+      "bytes": 426552
+    },
+    {
+      "path": "full-city/environment/grass-tuft.glb",
+      "status": 206,
+      "bytes": 1644
+    },
+    {
+      "path": "full-city/models/B01.glb",
+      "status": 206,
+      "bytes": 1205040
+    },
+    {
+      "path": "full-city/models/B02.glb",
+      "status": 206,
+      "bytes": 1860500
+    },
+    {
+      "path": "full-city/models/B03.glb",
+      "status": 206,
+      "bytes": 1092444
+    },
+    {
+      "path": "full-city/models/B04.glb",
+      "status": 206,
+      "bytes": 1504340
+    },
+    {
+      "path": "full-city/models/B05.glb",
+      "status": 206,
+      "bytes": 1081072
+    },
+    {
+      "path": "full-city/models/B06.glb",
+      "status": 206,
+      "bytes": 1018628
+    },
+    {
+      "path": "full-city/models/B07.glb",
+      "status": 206,
+      "bytes": 956692
+    },
+    {
+      "path": "full-city/models/B08.glb",
+      "status": 206,
+      "bytes": 1172100
+    },
+    {
+      "path": "full-city/models/B09.glb",
+      "status": 206,
+      "bytes": 1050964
+    },
+    {
+      "path": "full-city/models/B10.glb",
+      "status": 206,
+      "bytes": 1531408
+    },
+    {
+      "path": "full-city/models/B11.glb",
+      "status": 206,
+      "bytes": 1937604
+    },
+    {
+      "path": "full-city/models/B12.glb",
+      "status": 206,
+      "bytes": 1234432
+    },
+    {
+      "path": "full-city/models/B13.glb",
+      "status": 206,
+      "bytes": 1031548
+    },
+    {
+      "path": "full-city/models/C01.glb",
+      "status": 206,
+      "bytes": 1203700
+    },
+    {
+      "path": "full-city/models/C02.glb",
+      "status": 206,
+      "bytes": 1255212
+    },
+    {
+      "path": "full-city/models/C03.glb",
+      "status": 206,
+      "bytes": 1268032
+    },
+    {
+      "path": "full-city/models/C04.glb",
+      "status": 206,
+      "bytes": 1217856
+    },
+    {
+      "path": "full-city/models/C05.glb",
+      "status": 206,
+      "bytes": 1384144
+    },
+    {
+      "path": "full-city/models/C06.glb",
+      "status": 206,
+      "bytes": 1355444
+    },
+    {
+      "path": "full-city/models/C07-seated.glb",
+      "status": 206,
+      "bytes": 809592
+    },
+    {
+      "path": "full-city/models/C07.glb",
+      "status": 206,
+      "bytes": 1321004
+    },
+    {
+      "path": "full-city/models/C08-seated.glb",
+      "status": 206,
+      "bytes": 889500
+    },
+    {
+      "path": "full-city/models/C08.glb",
+      "status": 206,
+      "bytes": 1408660
+    },
+    {
+      "path": "full-city/models/C09.glb",
+      "status": 206,
+      "bytes": 1418752
+    },
+    {
+      "path": "full-city/models/C10-seated.glb",
+      "status": 206,
+      "bytes": 775296
+    },
+    {
+      "path": "full-city/models/C10.glb",
+      "status": 206,
+      "bytes": 1266868
+    },
+    {
+      "path": "full-city/models/C11-seated.glb",
+      "status": 206,
+      "bytes": 835600
+    },
+    {
+      "path": "full-city/models/C11.glb",
+      "status": 206,
+      "bytes": 1328044
+    },
+    {
+      "path": "full-city/models/C12.glb",
+      "status": 206,
+      "bytes": 1335640
+    },
+    {
+      "path": "full-city/models/C13.glb",
+      "status": 206,
+      "bytes": 1315656
+    },
+    {
+      "path": "full-city/models/C14.glb",
+      "status": 206,
+      "bytes": 1309812
+    },
+    {
+      "path": "full-city/models/C15.glb",
+      "status": 206,
+      "bytes": 1356936
+    },
+    {
+      "path": "full-city/models/C16.glb",
+      "status": 206,
+      "bytes": 1372704
+    },
+    {
+      "path": "full-city/models/C17.glb",
+      "status": 206,
+      "bytes": 1396864
+    },
+    {
+      "path": "full-city/models/C18.glb",
+      "status": 206,
+      "bytes": 1341740
+    },
+    {
+      "path": "full-city/models/C19.glb",
+      "status": 206,
+      "bytes": 1376608
+    },
+    {
+      "path": "full-city/models/C20.glb",
+      "status": 206,
+      "bytes": 1302928
+    },
+    {
+      "path": "full-city/models/C21.glb",
+      "status": 206,
+      "bytes": 1365896
+    },
+    {
+      "path": "full-city/models/C22.glb",
+      "status": 206,
+      "bytes": 1321940
+    },
+    {
+      "path": "full-city/models/E01.glb",
+      "status": 206,
+      "bytes": 393896
+    },
+    {
+      "path": "full-city/models/E02.glb",
+      "status": 206,
+      "bytes": 602228
+    },
+    {
+      "path": "full-city/models/E03.glb",
+      "status": 206,
+      "bytes": 616080
+    },
+    {
+      "path": "full-city/models/E04.glb",
+      "status": 206,
+      "bytes": 922352
+    },
+    {
+      "path": "full-city/models/E05.glb",
+      "status": 206,
+      "bytes": 662424
+    },
+    {
+      "path": "full-city/models/E06.glb",
+      "status": 206,
+      "bytes": 593056
+    },
+    {
+      "path": "full-city/models/E07.glb",
+      "status": 206,
+      "bytes": 714208
+    },
+    {
+      "path": "full-city/models/E08.glb",
+      "status": 206,
+      "bytes": 720828
+    },
+    {
+      "path": "full-city/models/E09.glb",
+      "status": 206,
+      "bytes": 796720
+    },
+    {
+      "path": "full-city/models/E10.glb",
+      "status": 206,
+      "bytes": 760580
+    },
+    {
+      "path": "full-city/models/E11.glb",
+      "status": 206,
+      "bytes": 701664
+    },
+    {
+      "path": "full-city/models/L01.glb",
+      "status": 206,
+      "bytes": 771868
+    },
+    {
+      "path": "full-city/models/L02.glb",
+      "status": 206,
+      "bytes": 554660
+    },
+    {
+      "path": "full-city/models/L03.glb",
+      "status": 206,
+      "bytes": 1126936
+    },
+    {
+      "path": "full-city/models/L04.glb",
+      "status": 206,
+      "bytes": 850132
+    },
+    {
+      "path": "full-city/models/L05.glb",
+      "status": 206,
+      "bytes": 707712
+    },
+    {
+      "path": "full-city/models/L06.glb",
+      "status": 206,
+      "bytes": 899764
+    },
+    {
+      "path": "full-city/models/L07.glb",
+      "status": 206,
+      "bytes": 951844
+    },
+    {
+      "path": "full-city/models/L08.glb",
+      "status": 206,
+      "bytes": 318940
+    },
+    {
+      "path": "full-city/models/L09.glb",
+      "status": 206,
+      "bytes": 1100840
+    },
+    {
+      "path": "full-city/models/L10.glb",
+      "status": 206,
+      "bytes": 690352
+    },
+    {
+      "path": "full-city/models/L11.glb",
+      "status": 206,
+      "bytes": 719484
+    },
+    {
+      "path": "full-city/models/N01.glb",
+      "status": 206,
+      "bytes": 2271956
+    },
+    {
+      "path": "full-city/models/N02.glb",
+      "status": 206,
+      "bytes": 1772972
+    },
+    {
+      "path": "full-city/models/N03.glb",
+      "status": 206,
+      "bytes": 1541372
+    },
+    {
+      "path": "full-city/models/N04.glb",
+      "status": 206,
+      "bytes": 832080
+    },
+    {
+      "path": "full-city/models/N05.glb",
+      "status": 206,
+      "bytes": 645608
+    },
+    {
+      "path": "full-city/models/P01.glb",
+      "status": 206,
+      "bytes": 635676
+    },
+    {
+      "path": "full-city/models/P02.glb",
+      "status": 206,
+      "bytes": 631356
+    },
+    {
+      "path": "full-city/models/P03.glb",
+      "status": 206,
+      "bytes": 850692
+    },
+    {
+      "path": "full-city/models/P04.glb",
+      "status": 206,
+      "bytes": 638320
+    },
+    {
+      "path": "full-city/models/P05.glb",
+      "status": 206,
+      "bytes": 456836
+    },
+    {
+      "path": "full-city/models/P06.glb",
+      "status": 206,
+      "bytes": 249664
+    },
+    {
+      "path": "full-city/models/P07.glb",
+      "status": 206,
+      "bytes": 592708
+    },
+    {
+      "path": "full-city/models/P08.glb",
+      "status": 206,
+      "bytes": 870980
+    },
+    {
+      "path": "full-city/models/P09.glb",
+      "status": 206,
+      "bytes": 655224
+    },
+    {
+      "path": "full-city/models/P10.glb",
+      "status": 206,
+      "bytes": 685484
+    },
+    {
+      "path": "full-city/models/P11.glb",
+      "status": 206,
+      "bytes": 974848
+    },
+    {
+      "path": "full-city/models/P12.glb",
+      "status": 206,
+      "bytes": 555064
+    },
+    {
+      "path": "full-city/models/P13.glb",
+      "status": 206,
+      "bytes": 611732
+    },
+    {
+      "path": "full-city/models/P14.glb",
+      "status": 206,
+      "bytes": 568688
+    },
+    {
+      "path": "full-city/models/P15.glb",
+      "status": 206,
+      "bytes": 671904
+    },
+    {
+      "path": "full-city/models/P16.glb",
+      "status": 206,
+      "bytes": 535388
+    },
+    {
+      "path": "full-city/models/P17.glb",
+      "status": 206,
+      "bytes": 793960
+    },
+    {
+      "path": "full-city/models/P18.glb",
+      "status": 206,
+      "bytes": 714616
+    },
+    {
+      "path": "full-city/models/Q01.glb",
+      "status": 206,
+      "bytes": 295096
+    },
+    {
+      "path": "full-city/models/S01.glb",
+      "status": 206,
+      "bytes": 1192856
+    },
+    {
+      "path": "full-city/models/S02.glb",
+      "status": 206,
+      "bytes": 850692
+    },
+    {
+      "path": "full-city/models/S03.glb",
+      "status": 206,
+      "bytes": 1009208
+    },
+    {
+      "path": "full-city/models/S04.glb",
+      "status": 206,
+      "bytes": 1040828
+    },
+    {
+      "path": "full-city/models/S05.glb",
+      "status": 206,
+      "bytes": 1090384
+    },
+    {
+      "path": "full-city/models/S06.glb",
+      "status": 206,
+      "bytes": 964544
+    },
+    {
+      "path": "full-city/models/V01.glb",
+      "status": 206,
+      "bytes": 1320528
+    },
+    {
+      "path": "full-city/models/V02.glb",
+      "status": 206,
+      "bytes": 968972
+    },
+    {
+      "path": "full-city/models/V03.glb",
+      "status": 206,
+      "bytes": 959512
+    },
+    {
+      "path": "full-city/models/V04.glb",
+      "status": 206,
+      "bytes": 1052668
+    },
+    {
+      "path": "full-city/models/V05.glb",
+      "status": 206,
+      "bytes": 657968
+    }
+  ]
+}
