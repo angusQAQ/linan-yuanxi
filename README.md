@@ -33,10 +33,11 @@ python3 tools/build_pages.py --output _site
 
 ## 完整製作資料
 
-大型原始模型與 Blender 製作檔不直接放入遊戲網站。來源備份庫的 Releases 保存完整專案分卷、每個檔案的 SHA-256 清單及 Git 歷史 bundle。下載同一個版本的所有 `.tar.gz` 分卷並依次解壓到同一個空資料夾，即可恢復製作資料；所有資產連結均以相對路徑儲存。Git 歷史也可由 bundle 恢復。
+大型原始模型與 Blender 製作檔不直接放入遊戲網站。來源備份庫的 Releases 保存完整專案分卷、每個檔案的 SHA-256 清單及 Git 歷史 bundle。較大的分卷會拆成較小的傳輸段，以便平行上傳及重試。下載同一個版本的所有附件後，可使用 `restore_sources.py` 自動組合分卷、解壓及逐檔校驗；所有資產連結均以相對路徑儲存。Git 歷史也可由 bundle 恢復。
 
 ```sh
 python3 tools/archive_sources.py --destination /path/outside/project
+python3 tools/restore_sources.py --downloads /path/to/downloads --destination /path/to/empty-folder
 ```
 
 新增或修改原始模型、Blender 檔案及參考圖時，也要建立新的來源備份版本。系統金鑰、登入狀態、依賴快取及 `.git` 內部設定不納入來源分卷。原始 `outputs/model-assets/` GLB 維持不變；修正模型應另存衍生檔。

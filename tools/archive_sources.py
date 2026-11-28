@@ -48,12 +48,24 @@ class HashReader:
         return data
 
 
-def archive(destination, label):
+def archive(destination, label, resume=False):
     destination = destination.resolve()
     if destination.is_relative_to(ROOT):
         raise ValueError('Keep source archives outside the project.')
     destination.mkdir(parents=True, exist_ok=True)
     files, excluded = sources()
+    manifest = {'label': label, 'baseCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip(), 'excluded': excluded, 'files': [], 'parts': []}
+    previous = destination / 'source-manifest.json'
+    if resume and previous.exists():
+        manifest = json.loads(previous.read_text())
+        if manifest['label'] != label:
+            raise ValueError('Archive label differs from the existing snapshot.')
+        if 'totalFiles' in manifest:
+            print('Source snapshot already completed.', flush=True)
+            return
+        saved = {item['path'] for item in manifest['files']}
+        files = [path for path in files if path.relative_to(ROOT).as_posix() not in saved]
+        manifest['resumeCommit'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip()
     groups, group, size = [], [], 0
     max_raw = 1500 * 1024 ** 2
     for path in files:
@@ -67,14 +79,16 @@ def archive(destination, label):
         size += length
     if group:
         groups.append(group)
-    manifest = {'label': label, 'baseCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip(), 'excluded': excluded, 'files': [], 'parts': []}
-    progress = 0
-    for index, group in enumerate(groups, 1):
+    progress = sum(item.get('bytes', 0) for item in manifest['files'])
+    first_index = len(manifest['parts']) + 1
+    total_parts = len(manifest['parts']) + len(groups)
+    for index, group in enumerate(groups, first_index):
         name = f'{label}-{index:03d}.tar.gz'
         output = destination / name
         with output.open('wb') as raw:
             with gzip.GzipFile(filename='', mode='wb', fileobj=raw, compresslevel=1, mtime=0) as compressed:
                 with tarfile.open(fileobj=compressed, mode='w|') as tar:
+                    tar.copybufsize = 1024 ** 2
                     for path in group:
                         relative = path.relative_to(ROOT).as_posix()
                         info = tar.gettarinfo(str(path), arcname=relative)
@@ -110,7 +124,7 @@ def archive(destination, label):
             raise ValueError('Release asset exceeds 2 GiB.')
         manifest['parts'].append({'name': name, 'bytes': output.stat().st_size, 'sha256': digest})
         (destination / 'source-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
-        print(f'Part {index}/{len(groups)} ready; {progress:,} source bytes archived; {output.stat().st_size:,} compressed bytes', flush=True)
+        print(f'Part {index}/{total_parts} ready; {progress:,} source bytes archived; {output.stat().st_size:,} compressed bytes', flush=True)
     manifest['totalSourceBytes'] = sum(item.get('bytes', 0) for item in manifest['files'])
     manifest['totalFiles'] = len(manifest['files'])
     manifest['totalArchiveBytes'] = sum(part['bytes'] for part in manifest['parts'])
@@ -124,5 +138,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--destination', type=Path, required=True)
     parser.add_argument('--label', default='linan-source-2026-11-28')
+    parser.add_argument('--resume', action='store_true')
     args = parser.parse_args()
-    archive(args.destination, args.label)
+    archive(args.destination, args.label, args.resume)
