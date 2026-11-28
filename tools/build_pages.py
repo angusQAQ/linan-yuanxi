@@ -1,6 +1,5 @@
 """Build a self-contained, case-sensitive GitHub Pages artifact from tracked files."""
 import argparse
-import hashlib
 import json
 import re
 import shutil
@@ -11,6 +10,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 FORMAL = Path('prototypes/linan-greybox/dist/full-city')
 AUDIO = Path('prototypes/linan-greybox/dist/audio')
+VENDOR = Path('prototypes/linan-greybox/dist/vendor')
 
 
 def build(output):
@@ -32,6 +32,8 @@ def build(output):
             relative = Path('full-city') / path.relative_to(FORMAL)
         elif path.is_relative_to(AUDIO):
             relative = Path('audio') / path.relative_to(AUDIO)
+        elif path.is_relative_to(VENDOR):
+            relative = Path('full-city/vendor') / path.relative_to(VENDOR)
         elif name == 'prototypes/linan-greybox/dist/expected-panorama.png':
             relative = Path('expected-panorama.png')
         else:
@@ -95,6 +97,9 @@ def build(output):
                 check_reference(file, ref)
             for ref in re.findall(r'import\(["\x27]([^"\x27]+)', text):
                 check_reference(file, ref)
+            for mapping in re.findall(r'<script type="importmap">(.*?)</script>', text, re.S):
+                for ref in json.loads(mapping).get('imports', {}).values():
+                    check_reference(file, ref)
         elif file.suffix == '.css':
             for ref in re.findall(r'url\(["\x27]?([^\)"\x27]+)', text):
                 check_reference(file, ref)

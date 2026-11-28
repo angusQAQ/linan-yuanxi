@@ -1,9 +1,9 @@
 {
-  "commit": "188d208437c972277b399ddf3fec18ad58be0ca0",
-  "files": 340,
-  "bytes": 168794468,
+  "commit": "10c309763a5bb33678393463807a389cede23ae2",
+  "files": 342,
+  "bytes": 170801036,
   "glbFiles": 98,
-  "referencesChecked": 322,
+  "referencesChecked": 324,
   "missingReferences": 0,
   "symlinks": 0,
   "date": "2026-11-28",
@@ -12,5 +12,14 @@
   "portableLinks": 98,
   "sourceBytesBeforePackaging": 12618379568,
   "publishing": "GitHub Actions to GitHub Pages",
-  "sourceStorage": "private release assets, no Git LFS"
+  "sourceStorage": "private release assets, no Git LFS",
+  "localBrowser": {
+    "subdirectoryRouting": true,
+    "mainMenu": true,
+    "modelStreaming": true,
+    "walking": true,
+    "firstObservation": true,
+    "musicPlaying": true,
+    "voiceErrors": []
+  }
 }

@@ -93,11 +93,19 @@ def archive(destination, label):
                                 reader = HashReader(stream)
                                 tar.addfile(info, reader)
                             after = path.stat()
-                            if before.st_size != after.st_size or before.st_mtime_ns != after.st_mtime_ns:
-                                raise ValueError(f'Source changed during backup: {relative}')
+                            if info.size != after.st_size:
+                                raise ValueError(f'Source size changed during backup: {relative}')
+                            if before.st_mtime_ns != after.st_mtime_ns:
+                                # Cloud hydration can restore an older timestamp on
+                                # first read. Verify content instead of rejecting it.
+                                with path.open('rb') as verified:
+                                    current_hash = hashlib.file_digest(verified, 'sha256').hexdigest()
+                                if current_hash != reader.hash.hexdigest():
+                                    raise ValueError(f'Source content changed during backup: {relative}')
                             manifest['files'].append({'path': relative, 'kind': 'file', 'bytes': info.size, 'sha256': reader.hash.hexdigest(), 'part': name})
                             progress += info.size
-        digest = hashlib.file_digest(output.open('rb'), 'sha256').hexdigest()
+        with output.open('rb') as verified:
+            digest = hashlib.file_digest(verified, 'sha256').hexdigest()
         if output.stat().st_size >= 2 * 1024 ** 3:
             raise ValueError('Release asset exceeds 2 GiB.')
         manifest['parts'].append({'name': name, 'bytes': output.stat().st_size, 'sha256': digest})
