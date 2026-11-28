@@ -43,6 +43,12 @@ def run(args):
         name = expected['name']
         for attempt in range(4):
             existing = assets().get(name, {})
+            settle_until = time.monotonic() + args.settle_existing_seconds
+            while existing.get('state') == 'starter' and time.monotonic() < settle_until:
+                # A previous uploader may still be streaming this same asset.
+                # Let it finish before retrying, rather than deleting its work.
+                time.sleep(15)
+                existing = assets().get(name, {})
             if existing.get('state') == 'uploaded' and not matches(existing, expected):
                 raise ValueError('Existing release asset has different content: ' + name)
             if not matches(existing, expected):
@@ -143,4 +149,5 @@ if __name__ == '__main__':
     parser.add_argument('--workers', type=int, default=8)
     parser.add_argument('--chunk-mib', type=int, default=128)
     parser.add_argument('--legacy-first', action='store_true')
+    parser.add_argument('--settle-existing-seconds', type=int, default=0)
     run(parser.parse_args())
