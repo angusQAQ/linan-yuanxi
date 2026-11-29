@@ -27,5 +27,29 @@
     "iphone"
   ],
   "physicalIOSChecked": false,
-  "sourceBackupStatus": "uploading private release volumes"
+  "sourceBackupStatus": "complete",
+  "fullSourceBackup": {
+    "verifiedAtUTC": "2026-11-28T11:18:47.575858+00:00",
+    "repository": "angusQAQ/linan-yuanxi-source",
+    "releaseTag": "source-2026-11-28",
+    "sourceEntries": 3240,
+    "sourceBytes": 12618880603,
+    "archiveBytes": 10536527235,
+    "logicalVolumes": 10,
+    "coreAssets": 73,
+    "metadataAssets": 6,
+    "verifiedAssets": 79,
+    "verifiedReleaseBytes": 10699845327,
+    "allSizesAndSHA256Matched": true,
+    "allLocalSourceContentsCompared": true,
+    "sourceSnapshotCommit": "d2ca320312e3af9f367fe3631151df98852b9bd4",
+    "private": true,
+    "publishedAtUTC": "2026-11-28T11:19:05Z",
+    "releaseURL": "https://github.com/angusQAQ/linan-yuanxi-source/releases/tag/source-2026-11-28",
+    "regularFiles": 2933,
+    "relativeLinks": 307,
+    "sourceOriginalsModified": false,
+    "restoreToolRoundTripPassed": true,
+    "fullRestoreOnSecondMachine": false
+  }
 }
