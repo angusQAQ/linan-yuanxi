@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 node_modules/
 /_site/
+/_surge-site/
 /_backups/
 .env
 .env.*

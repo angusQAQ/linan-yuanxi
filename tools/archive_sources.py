@@ -13,7 +13,7 @@ import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {'.git', '.openai', '.codex', '.agents', 'node_modules', '__pycache__', '_site', '_backups'}
+SKIP_DIRS = {'.git', '.openai', '.codex', '.agents', 'node_modules', '__pycache__', '_site', '_surge-site', '_backups'}
 SKIP_NAMES = {'.DS_Store', '.env'}
 
 

@@ -9,7 +9,9 @@
 - 回覆使用者時列出 commit 短碼及更新摘要。沒有遊戲變更的查詢、開啟網站等操作，不建立空 commit。
 - 禁止自行 amend、重寫歷史、強制推送或以破壞性 reset 清除其他工作。尚未完成的工作不得宣稱完成。
 - 使用者已於 2026-11-28 授權將此遊戲上傳 GitHub 並持續同步網站。正式版本庫為 `angusQAQ/linan-yuanxi`；每次遊戲更新完成驗證及 commit 後，必須推送至 `origin/main`，並確認 GitHub Pages 發布成功。推送前先檢查遠端變更，使用 fast-forward 或正常合併，不覆蓋遠端工作。
-- `.github/workflows/pages.yml` 負責自動發布同一個遊玩網址；不得自行更換正式版本庫或發布到其他服務。
+- 使用者已於 2026-12-05 授權增加 Surge 固定網址，並要求 GitHub Pages 與 Surge 同步更新。`.github/workflows/pages.yml` 負責把同一份建置結果發布至兩個網址；不得自行更換正式版本庫或這兩個發布目的地。
+- 兩個固定遊玩網址記於 `deploy/targets.json`，README 必須清楚列出兩條連結。GitHub Pages 為 `https://angusqaq.github.io/linan-yuanxi/`，Surge 為 `https://linan-yuanxi.surge.sh/`。
+- 每次更新推送後，須確認兩個網站的 `build-info.json` 都對應本次 commit；任一網站未更新，不能宣稱同步完成。Surge 使用 GitHub Actions 的 `SURGE_TOKEN` 秘密，權限僅限該網域；不得把權杖寫入程式、文件或提交。
 - 原始模型、Blender 檔案、參考圖及完整專案備份存於私密版本庫 `angusQAQ/linan-yuanxi-source` 的 Releases。這些大型來源有更新時，須建立新的來源備份版本；不得只更新網站而遺漏修改過的來源資料。
 
 ## 原始資產

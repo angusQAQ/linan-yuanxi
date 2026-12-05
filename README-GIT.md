@@ -17,8 +17,11 @@
 1. 查看工作區差異，完成本次變更與適當驗證。
 2. 同步納入本次使用的網頁模型及貼圖；新資源目錄應同步調整 `.gitignore`。
 3. 僅暫存相關檔案，建立一個描述具體更新的 commit。
-4. 檢查提交結果，在回覆列出 commit 短碼。
+4. 推送至 `origin/main`，等待 GitHub Actions 完成 GitHub Pages 與 Surge 發布。
+5. 確認兩個網站的 `build-info.json` 均對應本次 commit，在回覆列出 commit 短碼及兩條遊戲連結。
 
 可用 `git log --oneline` 查看存檔點、`git show --stat <commit>` 查看某次更新。回復舊版前，必須先保留尚未提交的修改，避免覆蓋工作。
 
 2026 年 11 月 28 日，使用者授權建立 GitHub 正式版本庫 `angusQAQ/linan-yuanxi`，並以 GitHub Actions 自動發布 Pages 網站。後續更新完成 commit 後須推送 `origin/main`，再確認發布成功。完整製作資料以分卷形式存於私密來源庫 `angusQAQ/linan-yuanxi-source` 的 Releases；來源分卷另外附有逐檔 SHA-256 清單及 Git 歷史 bundle。
+
+2026 年 12 月 5 日，使用者授權增加 Surge，要求兩站同步更新並在 README 列出兩條連結。固定網址為 <https://angusqaq.github.io/linan-yuanxi/> 及 <https://linan-yuanxi.surge.sh/>；同一份建置結果用於兩站，最後以來源 commit、模型與音訊分段回應核對。發布權杖保存在 GitHub Actions 秘密中，不納入 Git。
