@@ -84,3 +84,9 @@ body:not([data-device="desktop"]).map-mode #touch-pad,body:not([data-device="des
 @media(max-height:520px){body:not([data-device="desktop"]) .location{top:54px}body:not([data-device="desktop"]) .inspection{bottom:22px;left:190px}body:not([data-device="desktop"]) .start-card{max-width:650px;padding:18px}body:not([data-device="desktop"]) .start-card h2{font-size:22px;margin:6px 0}body:not([data-device="desktop"]) #npc-dialog{max-height:60dvh}}
 
 body:not([data-device="desktop"]) .topbar h1{color:#faf2d9;text-shadow:0 1px 4px #172732}
+
+/* Keep touch coordinates aligned with Safari's visible viewport and toolbar. */
+body:not([data-device="desktop"]){height:100dvh;overscroll-behavior:none}
+body:not([data-device="desktop"]) canvas#world{height:100dvh}
+body[data-device="iphone"] #touch-pad{pointer-events:none}
+body[data-device="iphone"][data-touch-running="true"] #touch-pad{border-color:#e5c782}

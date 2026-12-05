@@ -30,6 +30,7 @@ jobs:
           node --check prototypes/linan-greybox/dist/full-city/app.js
           node --check prototypes/linan-greybox/dist/full-city/soundscape.js
           node prototypes/linan-greybox/work/validate-age-voices-v48.mjs
+          node prototypes/linan-greybox/work/validate-phone-controls-v51.mjs
       - name: Build self-contained game
         run: python3 tools/build_pages.py --output _site
       - uses: actions/configure-pages@v6.0.0

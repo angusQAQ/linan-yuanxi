@@ -1,4 +1,4 @@
-import {controlsFor} from './device-copy.js?v=20261101-45';
+import {controlsFor} from './device-copy.js?v=20261205-51';
 import {clone as cloneSkinned} from './utils/SkeletonUtils.js';
 import {studies} from './learning.js?v=20261101-45';
 

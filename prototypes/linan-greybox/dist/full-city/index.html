@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>元夕・臨安｜一夜魚龍舞</title>
-  <link rel="stylesheet" href="./style.css?v=20261101-45">
+  <link rel="stylesheet" href="./style.css?v=20261205-51">
   <link rel="stylesheet" href="./game-ui.css?v=20261114-47-final">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
@@ -49,5 +49,5 @@
   <dialog id="asset-dialog"><div class="dialog-head"><div><p class="eyebrow">資產擺位檢查</p><h2>92 項資產擺位</h2></div><button class="close-dialog" aria-label="關閉資產清單"></button></div><p id="catalog-count"></p><p class="muted">全城載入經校正的正式模型。相同物件以共用幾何與材質繪製；角色使用獨立骨架。點選「定位」會前往正面檢查。俯覽中的 B04·04 代表實例 B04-004，亦可在此搜尋。</p><label class="search-label">搜尋編號、實例或名稱<input type="search" id="asset-search" placeholder="例如 B01、魚龍、那人"></label><div class="table-wrap"><table><thead><tr><th>資產</th><th>名稱</th><th>數量</th><th>所在街區</th><th>持有／掛接</th><th>正反面</th><th>GLB</th><th>檢查</th></tr></thead><tbody id="asset-table"></tbody></table></div></dialog>
   <section id="map-panel" hidden><div class="map-panel-head"><div><p class="eyebrow">六區連通 · 三座橋 · 可自由繞行</p><h2>全城佈局與觀察點</h2></div><button id="close-map">返回第一人稱 <kbd>M</kbd></button></div><div id="zone-buttons"></div><div class="map-note"><strong>本輪檢查</strong><p>① 主街約 8–10 米、幽巷約 4 米　② 水面只可由橋梁跨越　③ 馬車與行人分帶　④ 熱鬧街市至疏燈巷的漸變　⑤ C16 為素衣女子，站在主街轉角之外</p><small>棕箭頭指正面，藍點標背面；O 可開關。草地與河水使用 Blender 製作的母件、遮罩與材質；E01 道路位於草地上方，河道留空。魚龍頭身尾共用接點。月光移動為加速示意。「玉壺」在此指明月；「雪柳」按女子頭飾安排。南宋偏安與詞人憂思屬教學詮釋。<a href="https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/recommended-passages/KS4_17c.pdf" target="_blank" rel="noreferrer">查看教育局參考資料 ↗</a>　<a href="../expected-panorama.png" target="_blank" rel="noreferrer">預計美術全景（概念圖）↗</a>　<a href="../compare.html" target="_blank" rel="noreferrer">全景與灰盒截圖對照 ↗</a></small></div></section>
   <p id="toast" role="status" hidden></p>
-  <script type="module">import("./app.js?v=20261114-48").catch(error=>{document.querySelector("#resource-loader").hidden=false;document.querySelector("#resource-phase").textContent="載入暫未完成，請重新載入。";document.querySelector("#resource-retry").hidden=false;document.querySelector("#resource-retry").onclick=()=>location.reload();document.body.dataset.loadError=error.message;console.error(error);});</script>
+  <script type="module">import("./app.js?v=20261205-51").catch(error=>{document.querySelector("#resource-loader").hidden=false;document.querySelector("#resource-phase").textContent="載入暫未完成，請重新載入。";document.querySelector("#resource-retry").hidden=false;document.querySelector("#resource-retry").onclick=()=>location.reload();document.body.dataset.loadError=error.message;console.error(error);});</script>
 </body></html>

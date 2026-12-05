@@ -2,8 +2,8 @@ import {createSoundscape} from './soundscape.js?v=20261114-48';
 import {finalStudyStartsReview} from './audio-model.js?v=20261114-48';
 import {stepPartyCrossing,advanceBridgeTransit} from './party-crossing.js?v=20261101-45';
 import {createBridgeFlow,distributedStops,pedestrianBandClear,pedestrianStepClear,bridgeAt} from './crowd-routing.js?v=20261101-45';
-import {controlsFor} from './device-copy.js?v=20261101-45';
-import {steerYaw,pathHeading} from './camera-steering.js?v=20261101-45';
+import {controlsFor} from './device-copy.js?v=20261205-51';
+import {steerYaw,pathHeading,followPhoneYaw,phoneFollowTarget} from './camera-steering.js?v=20261205-51';
 import {createCityMap} from './city-map.js?v=20261101-45';
 import {bindQuestUI,currentGoal} from './quest-ui.js?v=20261114-47-final';
 import {createRouteGuide} from './route-guide.js?v=20261101-45';
@@ -11,10 +11,10 @@ import {showLoading,hideLoading,failLoading} from './loading-screen.js?v=2026110
 import * as THREE from 'three';
 import {convoyCorridor,convoyReserved,yieldToConvoy,createCrowdGrid,closestCorridor} from './traffic-evasion.js?v=20261101-45';
 import {buildFormalWorld} from './formal-world-stream.js?v=20261101-46-final';
-import {bindGameUI} from './game-ui.js?v=20261114-47-final';
+import {bindGameUI} from './game-ui.js?v=20261205-51';
 import {planFollowCamera,keepCameraClear,angleDelta} from './follow-camera.js?v=20261101-45';
-import {chooseDevice,bindTouchControls} from './touch-controls.js?v=20261101-45';
-const device=chooseDevice({override:new URLSearchParams(location.search).get('device'),touch:window.navigator.maxTouchPoints>0,width:innerWidth,height:innerHeight,agent:window.navigator.userAgent+' '+window.navigator.platform});document.body.dataset.device=device;const copy=controlsFor(device);document.body.dataset.build='20261114-48';
+import {chooseDevice,bindTouchControls,phoneMoveSpeed} from './touch-controls.js?v=20261205-51';
+const device=chooseDevice({override:new URLSearchParams(location.search).get('device'),touch:window.navigator.maxTouchPoints>0,width:innerWidth,height:innerHeight,agent:window.navigator.userAgent+' '+window.navigator.platform});document.body.dataset.device=device;const copy=controlsFor(device);document.body.dataset.build='20261205-51';
 import {sizeOf,colliderFor,walkable,bridgeHeight} from './spatial.js?v=20261101-45';
 import {observationIds,recordObservation,endingCheck,activeObservation} from './story.js?v=20261101-45';
 import {dragonPose,facing} from './dragon.js?v=20261101-45';
@@ -263,7 +263,7 @@ for(const b of colliders){if(!instances.get(b.instance)?.motion&&b.h>2)cameraBox
 const player={x:layout.spawn[0],z:layout.spawn[2],yaw:0,vx:0,vz:0};
 let dragonClock=0;const actorClocks=new Map();
 hero.rotation.y=layout.spawnYaw;
-const phoneCamera={manualUntil:0,followUntil:0,orbitYaw:layout.spawnYaw,nextPlan:0,plan:null};
+const phoneCamera={manualUntil:0,followUntil:0,targetYaw:null,orbitYaw:layout.spawnYaw,nextPlan:0,plan:null};
 const phoneCameraBoxes=cameraBoxes.map(b=>({min:[b.min.x,b.min.y,b.min.z],max:[b.max.x,b.max.y,b.max.z]}));
 let cameraGround=0;let yaw=layout.spawnYaw,pitch=0,distance=9.5,overview=false,started=false,paused=false,showLabels=false,showOrientation=false,selected=null,inspectOpen=false;
 const records=new Set();let endingComplete=false,alleyDiscovered=false,activeStory=null,endingActive=false,endingFinished=false;
@@ -404,18 +404,20 @@ function slide(dx,dz){
   }
 }
 function move(dt){
-  touchInput?.update();const touch=touchInput?.state,manual=keys.has('KeyW')||keys.has('KeyS')||keys.has('KeyA')||keys.has('KeyD')||touch&&(Math.abs(touch.forward)+Math.abs(touch.right)>.01);if(manual){approach=null;navFacing=null;}if(navFacing!==null&&!manual&&!approach){yaw=steerYaw(yaw,navFacing,dt,{rate:.65,damping:1.6,dead:.015});if(Math.abs(angleDelta(navFacing,yaw))<.02)navFacing=null;}
+  touchInput?.update(dt);const touch=touchInput?.state,manual=keys.has('KeyW')||keys.has('KeyS')||keys.has('KeyA')||keys.has('KeyD')||touch&&(Math.abs(touch.forward)+Math.abs(touch.right)>.01);if(manual){approach=null;navFacing=null;}if(navFacing!==null&&!manual&&!approach){yaw=steerYaw(yaw,navFacing,dt,{rate:.65,damping:1.6,dead:.015});if(Math.abs(angleDelta(navFacing,yaw))<.02)navFacing=null;}
   const auto=approachVector(dt);let forward=auto?.forward??(touch?.forward||0)+(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0),right=auto?.right??(touch?.right||0)+(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0);
-  const len=Math.hypot(forward,right),moving=len>0;
+  const len=Math.hypot(forward,right),moving=len>.001,phoneManual=device==='iphone'&&!auto&&touch?.strength>.001;
   player.vx=player.vz=0;
-  if(moving){const scale=Math.max(1,len);forward/=scale;right/=scale;const speed=sprint&&keys.has('KeyW')||touch?.run?speeds.run:speeds.walk;
-    const movementYaw=device==='iphone'&&touch?.basisYaw!=null?touch.basisYaw:yaw;
+  if(moving){const scale=phoneManual?len:Math.max(1,len);forward/=scale;right/=scale;const speed=phoneManual?phoneMoveSpeed(touch.strength,speeds.walk,speeds.run):sprint&&keys.has('KeyW')||touch?.run?speeds.run:speeds.walk;
+    const movementYaw=phoneManual&&touch.basisYaw!==null?touch.basisYaw:yaw;
     const dx=(-Math.sin(movementYaw)*forward+Math.cos(movementYaw)*right)*speed*dt,dz=(-Math.cos(movementYaw)*forward-Math.sin(movementYaw)*right)*speed*dt;
     player.vx=dx/dt;player.vz=dz/dt;const ox=player.x,oz=player.z;slide(dx,dz);
-    if(Math.hypot(player.x-ox,player.z-oz)>.001){player.yaw=Math.atan2(-(player.x-ox),-(player.z-oz));hero.rotation.y+=angleDelta(player.yaw,hero.rotation.y)*(1-Math.exp(-dt*16));}
+    if(Math.hypot(player.x-ox,player.z-oz)>.001){player.yaw=Math.atan2(-(player.x-ox),-(player.z-oz));hero.rotation.y+=angleDelta(player.yaw,hero.rotation.y)*(1-Math.exp(-dt*16));
+      if(phoneManual&&!touch.looking){const target=phoneFollowTarget(movementYaw,forward,right);if(target!==null){phoneCamera.targetYaw=target;phoneCamera.followUntil=elapsed+1.8;}}
+    }
   }
-  if(device==='iphone'&&moving&&!auto&&!touch?.looking)phoneCamera.followUntil=elapsed+.35;
-  if(device==='iphone'&&!auto&&!touch?.looking&&!touchInput?.lookMode&&elapsed<phoneCamera.followUntil&&elapsed>phoneCamera.manualUntil){yaw=steerYaw(yaw,player.yaw,dt,{rate:.55,damping:1.5,dead:.065});}
+  if(phoneManual&&forward<-.12)phoneCamera.followUntil=0;
+  if(device==='iphone'&&!auto&&!touch?.looking&&!touchInput?.lookMode&&phoneCamera.targetYaw!==null&&elapsed<phoneCamera.followUntil&&elapsed>phoneCamera.manualUntil){yaw=followPhoneYaw(yaw,phoneCamera.targetYaw,dt,touch?.run);if(phoneManual)pitch=THREE.MathUtils.damp(pitch,0,1.6,dt);}
   hero.position.set(player.x,THREE.MathUtils.damp(hero.position.y,bridgeHeight(layout,player.x,player.z),22,dt),player.z);
   const swing=moving?Math.sin(elapsed*(sprint||touch?.run?12:8))*.08:0;
   $('movement-status').textContent=moving?(sprint||touch?.run?'跑步 7.6 m/s':'步行 3.6 m/s'):copy.rest;
@@ -640,7 +642,7 @@ function jump(x,z,angle=0){
     if(walkable(layout,obstacles,nx,nz,playerRadius)&&playerClear(nx,nz,people))found=[nx,nz];
   }
   if(!found)return toast('此位置周圍沒有足夠的落腳空間，請從鄰近街道檢查。');
-  player.vx=player.vz=0;player.x=found[0];player.z=found[1];yaw=angle;hero.position.set(player.x,bridgeHeight(layout,player.x,player.z),player.z);hero.rotation.y=yaw;inspectOpen=false;setOverview(false);cameraUpdate(.016,true);
+  phoneCamera.targetYaw=null;phoneCamera.followUntil=0;phoneCamera.manualUntil=0;player.vx=player.vz=0;player.x=found[0];player.z=found[1];yaw=angle;hero.position.set(player.x,bridgeHeight(layout,player.x,player.z),player.z);hero.rotation.y=yaw;inspectOpen=false;setOverview(false);cameraUpdate(.016,true);
 }
 function selectAsset(id,instanceId){
   const item=instanceId?instances.get(instanceId):layout.instances.find(i=>i.asset===id);if(!item)return;
@@ -817,7 +819,7 @@ function updateGuide(dt){if(!guide){routeGuide.update([],player,false);return;}i
 
 const playerNavigator=createNavigator(layout,playerRadius);
 const inputBlocked=()=>!started||overview||endingActive||$('journal-dialog').open||$('settings-dialog').open||$('story-dialog').open||$('npc-dialog').open||$('welcome-dialog').open||$('asset-dialog').open||questUI?.isOpen();
-const touchInput=device==='desktop'?null:bindTouchControls({canvas,pad:$('touch-pad'),knob:$('touch-knob'),mode:device,getYaw:()=>yaw,onLook:(dx,dy)=>{phoneCamera.manualUntil=elapsed+3;phoneCamera.nextPlan=0;const sensitivity=Number(document.body.dataset.lookSensitivity||1);yaw-=Math.max(-36,Math.min(36,dx))*.0020*sensitivity;pitch=THREE.MathUtils.clamp(pitch+Math.max(-36,Math.min(36,dy))*.0018*sensitivity,-1.35,1.35);},onTap:tapAt,blocked:inputBlocked});
+const touchInput=device==='desktop'?null:bindTouchControls({canvas,pad:$('touch-pad'),knob:$('touch-knob'),mode:device,getYaw:()=>yaw,onReset:()=>{phoneCamera.targetYaw=null;phoneCamera.followUntil=0;},onLook:(dx,dy)=>{phoneCamera.manualUntil=elapsed+.8;phoneCamera.followUntil=0;phoneCamera.targetYaw=null;phoneCamera.nextPlan=0;const sensitivity=Number(document.body.dataset.lookSensitivity||1);yaw-=Math.max(-96,Math.min(96,dx))*.0020*sensitivity;pitch=THREE.MathUtils.clamp(pitch+Math.max(-96,Math.min(96,dy))*.0018*sensitivity,-1.35,1.35);},onTap:tapAt,blocked:inputBlocked});
 if(device==='ipad')$('touch-pad').hidden=false;
 $('touch-look').hidden=true;$('touch-look').onclick=()=>{const value=!touchInput.lookMode;touchInput.setLookMode(value);phoneCamera.followUntil=0;navFacing=null;$('touch-look').textContent=value?'行走':'環視';$('touch-look').setAttribute('aria-pressed',String(value));toast(value?'環視：單指上下左右拖曳，觀看四周。':'行走：單指拉近步行，拉遠跑步。');};
 if(device!=='desktop'){
@@ -827,7 +829,7 @@ if(device!=='desktop'){
 }
 
 $('touch-observe').addEventListener('click',interact);$('touch-map').addEventListener('click',()=>questUI?.openMap());$('touch-tools').addEventListener('click',()=>document.body.classList.toggle('tools-open'));
-$('touch-camera').addEventListener('click',()=>{yaw=hero.rotation.y;pitch=0;touchInput?.setLookMode(false);$('touch-look').textContent='環視';distance=6.4;phoneCamera.manualUntil=0;phoneCamera.nextPlan=0;});
+$('touch-camera').addEventListener('click',()=>{yaw=hero.rotation.y;pitch=0;touchInput?.setLookMode(false);$('touch-look').textContent='環視';distance=6.4;phoneCamera.manualUntil=0;phoneCamera.followUntil=0;phoneCamera.targetYaw=null;phoneCamera.nextPlan=0;});
 function tapAt(x,y){
  if(inputBlocked())return;
  // Pick against the whole visible character silhouette, rather than hidden proxy
@@ -916,7 +918,7 @@ canvas.addEventListener('pointerdown',()=>{if(device==='desktop'&&started&&!over
 document.addEventListener('mousemove',e=>{if(device!=='desktop'||!started||overview||endingActive||$('welcome-dialog').open||$('asset-dialog').open||$('story-dialog').open||$('npc-dialog').open||$('journal-dialog').open||$('settings-dialog').open||questUI?.isOpen())return;if(document.pointerLockElement!==canvas&&e.target!==canvas)return;document.body.dataset.freeLookEvents=String(Number(document.body.dataset.freeLookEvents||0)+1);navFacing=null;const sensitivity=Number(document.body.dataset.lookSensitivity||1);yaw-=(e.movementX||0)*.0024*sensitivity;pitch=THREE.MathUtils.clamp(pitch+(e.movementY||0)*.0019*sensitivity,-1.35,1.35);});
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(endingActive)return;if(overview){overviewCamera.zoom=THREE.MathUtils.clamp(overviewCamera.zoom-e.deltaY*.001,.6,1.5);overviewCamera.updateProjectionMatrix();}else {camera.fov=THREE.MathUtils.clamp(camera.fov+e.deltaY*.012,52,78);camera.updateProjectionMatrix();};},{passive:false});
 function resize(){
-  renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  const width=canvas.clientWidth||innerWidth,height=canvas.clientHeight||innerHeight;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();
   const h=160;Object.assign(overviewCamera,{left:-h*camera.aspect/2,right:h*camera.aspect/2,top:h/2,bottom:-h/2});
   overviewCamera.zoom=1;overviewCamera.updateProjectionMatrix();overviewCamera.updateMatrixWorld();
   const points=[];
